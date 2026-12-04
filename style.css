@@ -48,11 +48,8 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  /* ── مؤشر ماوس أحمر ملكي فخم (السهم الافتراضي) ── */
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fca5a5'/%3E%3Cstop offset='50%25' stop-color='%23ef4444'/%3E%3Cstop offset='100%25' stop-color='%23b91c1c'/%3E%3C/linearGradient%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='150%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='1' stdDeviation='1.2' flood-color='%23000' flood-opacity='0.6'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='2.5' flood-color='%23ef4444' flood-opacity='0.6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M4 3l13 7-6 2-3 7L4 3z' fill='url(%23g)' stroke='%23ffffff' stroke-width='1.2' stroke-linejoin='round' filter='url(%23f)'/%3E%3C/svg%3E") 4 3, auto;
 }
 
-/* ── مؤشر اليد الإشارة الأحمر الفخم والمستقيم (أنيق وطبيعي 100% عند الأزرار والروابط) ── */
 a,
 button,
 input[type="range"],
@@ -65,7 +62,7 @@ input[type="submit"],
 .toolbar-pill,
 .nav-surah-link,
 .bottom-nav-btn {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23ef4444' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round' d='M8 1a2 2 0 0 1 2 2v7.5a.5.5 0 0 0 1 0V4a2 2 0 0 1 4 0v6.5a.5.5 0 0 0 1 0V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7H8a7 7 0 0 1-7-7v-4a2 2 0 0 1 4 0v3.5a.5.5 0 0 0 1 0V3a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") 8 1, pointer !important;
+  cursor: pointer;
 }
 
 /* ── البطاقة الرئيسية العلوية ── */
@@ -569,4 +566,59 @@ a {
     height: 94px;
     font-size: 0.86rem;
   }
+}
+
+/*--------------------------- Splash Screen (from CODEV) -------------------------*/
+body.splash-active {
+  overflow: hidden !important;
+}
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #141416;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.app-splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.app-splash-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-splash-logo {
+  width: 145px;
+  height: auto;
+  animation: appSplashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.app-splash-footer {
+  padding-bottom: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.app-splash-from {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #525866;
+  letter-spacing: 0.6px;
+}
+.app-splash-codev {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+@keyframes appSplashPop {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
 }
