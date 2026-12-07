@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Exo+2:wght@400;600;700&display=swap");
 
 :root {
+  /* درجات اللون الأحمر الملكي الفاخر (Imperial / Royal Ruby Red) */
   --arjuwani-primary: #dc2626;
   --arjuwani-bright: #ef4444;
   --arjuwani-light: #f87171;
@@ -23,9 +24,21 @@
 body {
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(220, 38, 38, 0.28), transparent 55%),
-    radial-gradient(circle at 85% 30%, rgba(239, 68, 68, 0.16), transparent 45%),
-    radial-gradient(circle at 15% 70%, rgba(185, 28, 28, 0.14), transparent 50%);
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(220, 38, 38, 0.28),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(239, 68, 68, 0.16),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 15% 70%,
+      rgba(185, 28, 28, 0.14),
+      transparent 50%
+    );
   background-attachment: fixed;
   margin: 0;
   padding: 30px 10px 60px;
@@ -281,7 +294,7 @@ input[type="submit"],
   height: 52px;
   box-sizing: border-box;
   color: #fff5f5;
-  background-color: rgba(12, 12, 12, 0.88);
+  background-color: rgba(18, 8, 30, 0.8);
   border: 1px solid rgba(239, 68, 68, 0.35);
   border-radius: 16px;
   direction: rtl;
@@ -295,7 +308,7 @@ input[type="submit"],
 .search-box input:focus {
   outline: none;
   border-color: var(--arjuwani-light);
-  background-color: rgba(20, 20, 20, 0.96);
+  background-color: rgba(28, 12, 46, 0.95);
   box-shadow:
     0 0 24px var(--arjuwani-glow),
     inset 0 1px 4px rgba(0, 0, 0, 0.3);
@@ -372,10 +385,10 @@ a {
 .hikl {
   display: inline-flex;
   flex-direction: row;
-  background-color: rgba(18, 18, 18, 0.78);
+  background-color: rgba(28, 13, 46, 0.68);
   background-image: radial-gradient(
     circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(255, 255, 255, 0.06) 0%,
+    rgba(232, 121, 249, 0) 0%,
     transparent 70%
   );
   width: calc(25% - 20px);
@@ -428,17 +441,17 @@ a {
 .hikl:hover,
 .hikl:active,
 .hikl.is-tilting {
-  background-color: rgba(38, 38, 38, 0.88);
+  background-color: rgba(58, 20, 88, 0.7);
   background-image: radial-gradient(
     circle 90px at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
+    rgba(240, 171, 252, 0.38) 0%,
+    rgba(239, 68, 68, 0.2) 50%,
     transparent 100%
   );
   color: var(--arjuwani-hover);
   transform: perspective(600px) rotateX(var(--tilt-x, -4deg))
     rotateY(var(--tilt-y, 4deg)) translateZ(12px) scale3d(1.06, 1.06, 1.06);
-  border-color: rgba(239, 68, 68, 0.9);
+  border-color: rgba(240, 171, 252, 0.9);
   box-shadow:
     0 16px 36px -4px rgba(0, 0, 0, 0.65),
     0 0 26px var(--arjuwani-glow),

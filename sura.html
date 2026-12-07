@@ -130,17 +130,17 @@
         justify-content: center;
         z-index: 200;
         will-change: transform;
-        transition:
-          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-          padding 0.28s ease;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        animation-name: quran-navbar-scroll;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll();
+        animation-range: 0 80px;
       }
 
       .navbar.nav-hidden {
         transform: translateY(-120%);
-      }
-
-      .navbar.scrolled {
-        padding: 10px 16px 0;
       }
 
       .nav-container {
@@ -157,6 +157,12 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        animation-name: quran-nav-container-scroll;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll();
+        animation-range: 0 80px;
         transition:
           max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
           border-radius 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -164,16 +170,64 @@
           box-shadow 0.25s ease;
       }
 
-      .navbar.scrolled .nav-container {
-        max-width: 1120px;
-        min-height: 54px;
-        padding: 0 18px;
-        background: rgba(6, 4, 6, 0.86);
-        border-bottom-color: transparent;
-        border-radius: 999px;
-        box-shadow:
-          0 8px 30px rgba(0, 0, 0, 0.6),
-          0 0 0 1px rgba(255, 255, 255, 0.07);
+      @keyframes quran-navbar-scroll {
+        from {
+          top: 0;
+          padding: 0;
+        }
+        to {
+          top: 10px;
+          padding: 0 16px;
+        }
+      }
+
+      @keyframes quran-nav-container-scroll {
+        from {
+          max-width: 100%;
+          min-height: 58px;
+          padding: 0 24px;
+          background: rgba(8, 3, 5, 0.88);
+          border-bottom-color: rgba(255, 255, 255, 0.06);
+          border-radius: 0;
+          box-shadow: none;
+        }
+        to {
+          max-width: 1120px;
+          min-height: 54px;
+          padding: 0 18px;
+          background: rgba(6, 4, 6, 0.86);
+          border-bottom-color: transparent;
+          border-radius: 999px;
+          box-shadow:
+            0 8px 30px rgba(0, 0, 0, 0.6),
+            0 0 0 1px rgba(255, 255, 255, 0.07);
+        }
+      }
+
+      @keyframes quran-mobile-navbar-scroll {
+        from {
+          top: 0;
+          padding: 0;
+        }
+        to {
+          top: 8px;
+          padding: 8px 10px 0;
+        }
+      }
+
+      @keyframes quran-mobile-nav-container-scroll {
+        from {
+          background: rgba(8, 3, 5, 0.88);
+          border-bottom-color: rgba(255, 255, 255, 0.06);
+          border-radius: 0;
+          box-shadow: none;
+        }
+        to {
+          background: rgba(6, 4, 6, 0.86);
+          border-bottom-color: transparent;
+          border-radius: 22px;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
       }
 
       /* Brand: Logo + Surah Name */
@@ -318,31 +372,6 @@
         color: #fff5f5;
         white-space: nowrap;
         flex-shrink: 0;
-      }
-
-      .live-pulse-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background-color: var(--primary-bright);
-        box-shadow: 0 0 8px var(--primary-bright);
-        flex-shrink: 0;
-      }
-
-      .live-pulse-dot.playing {
-        animation: pulseAhmar 1.4s infinite ease-in-out;
-      }
-
-      @keyframes pulseAhmar {
-        0%,
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.4);
-          opacity: 0.55;
-        }
       }
 
       /* Left: Tools Cluster (Inline Search + Bookmark + Settings Gear) */
@@ -579,8 +608,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 9px 10px;
+        gap: 12px;
+        padding: 11px 12px;
         border-radius: 11px;
         color: #fff5f5;
         font-size: 0.84rem;
@@ -596,8 +625,8 @@
       .settings-row-stack {
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        padding: 8px 10px;
+        gap: 10px;
+        padding: 10px 12px;
         border-radius: 11px;
       }
 
@@ -725,9 +754,17 @@
 
       .settings-select {
         width: 100%;
-        padding: 7px 10px;
+        min-height: 40px;
+        margin-top: 2px;
+        padding: 9px 14px 9px 36px;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 14px center;
+        background-size: 13px;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.07);
+        background-color: rgba(255, 255, 255, 0.07);
         border: 1px solid rgba(239, 68, 68, 0.3);
         color: #ffffff;
         font-family: inherit;
@@ -785,6 +822,16 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 9px;
         padding: 2px;
+      }
+
+      #settings-ayah-status {
+        min-height: 30px;
+        padding: 5px 10px;
+        white-space: nowrap;
+      }
+
+      .bookmark-banner-wrap {
+        display: none;
       }
 
       .stepper-btn {
@@ -1175,154 +1222,22 @@
         transform: translateY(-2px);
       }
 
-      /* ── Targeted Purple-to-Black Palette Corrections ── */
-      body {
-        background-color: #0f0506;
-        background-image:
-          radial-gradient(ellipse at 50% -10%, rgba(220, 38, 38, 0.26), transparent 55%),
-          radial-gradient(circle at 90% 35%, rgba(239, 68, 68, 0.14), transparent 45%);
-      }
-
-      html { scrollbar-color: #5a5a5a #111111; }
-      .reading-progress-fill {
-        background: linear-gradient(90deg, #171717, #a3a3a3, #f5f5f5);
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.16);
-      }
-      body.focus-mode .quran-page,
-      .quran-page,
-      .bottom-nav-card,
-      .settings-popover {
-        background: rgba(18, 18, 18, 0.96);
-        border-color: rgba(255, 255, 255, 0.12);
-      }
-      .nav-container {
-        background: rgba(8, 3, 5, 0.88);
-        border-bottom-color: rgba(255, 255, 255, 0.06);
-      }
-      .navbar.scrolled .nav-container {
-        background: rgba(6, 4, 6, 0.86);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
-      }
-      .nav-play-btn,
-      .mode-seg-btn.active,
-      .bookmark-jump-btn {
-        background: linear-gradient(135deg, var(--primary-bright), var(--primary-dark));
-        box-shadow: 0 0 12px var(--primary-glow);
-      }
-      .nav-icon-btn:hover,
-      .nav-icon-btn.active,
-      .settings-nav-link:hover:not(.disabled),
-      .search-mini-btn:hover:not(:disabled),
-      .stepper-btn:hover,
-      .bookmark-remove-btn:hover,
-      .bottom-nav-btn:hover:not(.disabled) {
-        background: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.22);
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-      }
-      .nav-icon-btn.active { color: #ffffff; }
-      .nav-icon-btn.active {
-        background: rgba(220, 38, 38, 0.28);
-        border-color: rgba(239, 68, 68, 0.5);
-      }
-      .settings-popover {
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 24px rgba(255, 255, 255, 0.06);
-      }
-      .settings-surah-card,
-      .settings-select,
-      .settings-stepper,
-      .mode-segmented-ctrl {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.12);
-      }
-      .settings-nav-link { background: rgba(255, 255, 255, 0.05); }
-      .settings-row-label svg { fill: #d4d4d4; }
-      .switch-pill {
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        box-shadow: none;
-      }
-      .switch-pill.on {
-        background: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.5);
-        box-shadow: none;
-      }
-      .custom-progress::-webkit-slider-thumb,
-      .volume-slider::-webkit-slider-thumb {
-        border-color: #777777;
-        box-shadow: 0 0 8px rgba(255, 255, 255, 0.18);
-      }
-      .live-pulse-dot,
-      .live-pulse-dot.playing {
-        background-color: #d4d4d4;
-        box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
-      }
-      .aya-span.active-aya,
-      .aya-span.search-current-match,
-      .search-highlight {
-        background: rgba(255, 255, 255, 0.12);
-        color: #f5f5f5;
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
-      }
-      .aya-number,
-      .aya-span.active-aya .aya-number,
-      .aya-span.bookmarked-aya .aya-number {
-        background: #262626;
-        color: #ffffff;
-        border-color: rgba(255, 255, 255, 0.28);
-        box-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
-      }
-      .bookmark-banner,
-      .quran-toast {
-        background: rgba(18, 18, 18, 0.96);
-        border-color: rgba(255, 255, 255, 0.16);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-      }
-      .bookmark-banner-info svg,
-      .quran-toast svg { fill: #d4d4d4; }
-      .scroll-top-btn {
-        background: #050505;
-        border-color: rgba(255, 255, 255, 0.24);
-        color: #d4d4d4;
-      }
-      .scroll-top-btn:hover {
-        background: #111111;
-        border-color: #ffffff;
-        color: #ffffff;
-        box-shadow: 0 3px 9px 2px rgba(255, 255, 255, 0.12);
-      }
-
-      .quran-page,
-      body.focus-mode .quran-page {
-        background: rgba(18, 18, 18, 0.86);
-        border-color: rgba(239, 68, 68, 0.3);
-      }
-      .bottom-nav-card {
-        background: rgba(18, 18, 18, 0.78);
-      }
-      .bookmark-banner-wrap {
-        display: none !important;
-      }
-
       /* ── Responsive Mobile ── */
       @media (max-width: 760px) {
         body {
           padding: 112px 10px 44px;
         }
 
-        .navbar.scrolled {
-          padding: 8px 10px 0;
+        .navbar {
+          animation-name: quran-mobile-navbar-scroll;
         }
 
         .nav-container {
+          position: relative;
           flex-wrap: wrap;
           padding: 8px 12px;
           gap: 8px;
-        }
-
-        .navbar.scrolled .nav-container {
-          border-radius: 22px;
-          padding: 8px 12px;
+          animation-name: quran-mobile-nav-container-scroll;
         }
 
         .nav-brand {
@@ -1344,7 +1259,58 @@
         }
 
         .inline-search-wrap.open .inline-search-fields {
-          width: 150px;
+          position: absolute;
+          top: 48px;
+          left: 50%;
+          z-index: 270;
+          width: min(240px, calc(100vw - 24px));
+          height: 36px;
+          padding: 4px 6px;
+          overflow: visible;
+          border: 1px solid rgba(239, 68, 68, 0.45);
+          border-radius: 18px;
+          background: rgba(16, 7, 14, 0.98);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+          transform: translateX(-50%);
+        }
+
+        .inline-search-wrap.open {
+          padding-left: 0;
+        }
+
+        @media (max-width: 360px) {
+          .nav-container {
+            padding-right: 8px;
+            padding-left: 8px;
+            column-gap: 4px;
+          }
+
+          .nav-brand {
+            flex-shrink: 1;
+            min-width: 0;
+            gap: 4px;
+            font-size: 0.84rem;
+          }
+
+          .nav-brand img {
+            width: 24px;
+            height: 24px;
+          }
+
+          .nav-brand span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .nav-actions {
+            gap: 0;
+          }
+
+          .nav-icon-btn,
+          .inline-search-wrap {
+            width: 32px;
+            height: 32px;
+          }
         }
 
         .settings-popover {
@@ -1433,7 +1399,6 @@
             <span class="time-label" id="audio-duration-time">0:00</span>
           </div>
 
-          <span class="live-pulse-dot" id="live-pulse" aria-hidden="true"></span>
         </div>
 
         <!-- أدوات الناف بار: بحث منبثق بجانب الزر + حفظ الآية + ترس الإعدادات -->
@@ -2008,15 +1973,19 @@
       const initialAyahParam = parseInt(searchParams.get("ayah"), 10) || 0;
       const bismillah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
-      // ── Double-Buffered Gapless Audio Engine (بدون أي وقفة بين الآيات) ──
+      // ── Ayah Audio Pool ──
       const audioSlotA = new Audio();
       const audioSlotB = new Audio();
-      audioSlotA.preload = "auto";
-      audioSlotB.preload = "auto";
+      const audioSlots = [
+        audioSlotA,
+        audioSlotB,
+        ...Array.from({ length: 4 }, () => new Audio()),
+      ];
+      audioSlots.forEach((slot) => {
+        slot.preload = "auto";
+      });
       let activeAudio = audioSlotA;
-      let standbyAudio = audioSlotB;
-      let preloadedIndex = -1;
-      let preloadedReciter = "";
+      const preloadedAyahs = new Map();
 
       // DOM Elements
       const mainNavbar = document.getElementById("main-navbar");
@@ -2024,7 +1993,6 @@
       const playBtn = document.getElementById("play-btn");
       const playBtnIcon = document.getElementById("play-btn-icon");
       const audioStatus = document.getElementById("settings-ayah-status");
-      const livePulse = document.getElementById("live-pulse");
       const audioProgress = document.getElementById("audio-progress");
       const audioCurrentTime = document.getElementById("audio-current-time");
       const audioDurationTime = document.getElementById("audio-duration-time");
@@ -2106,7 +2074,7 @@
       const AUTO_SCROLL_SPEEDS = [
         { label: "بطيء", pxPerSec: 22 },
         { label: "متوسط", pxPerSec: 44 },
-        { label: "سريع", pxPerSec: 78 },
+        { label: "سريع", pxPerSec: 132 },
       ];
       let autoScrollSpeedIdx = parseInt(
         localStorage.getItem("quran-autoscroll-speed"),
@@ -2169,8 +2137,7 @@
         reciterSelect.value = currentReciterKey;
         speedValEl.textContent = `${playbackRate}x`;
         fontValEl.textContent = `${fontScale}%`;
-        applyAudioProps(audioSlotA);
-        applyAudioProps(audioSlotB);
+        audioSlots.forEach((slot) => applyAudioProps(slot));
         applyFontScale();
       }
 
@@ -2198,14 +2165,11 @@
 
         scrollTopBtn.classList.toggle("visible", scrollTop > 300);
 
-        const isAtTop = scrollTop <= 40;
-        mainNavbar.classList.toggle("scrolled", !isAtTop);
-
         const uiBusy =
           settingsPopover.classList.contains("open") ||
           inlineSearchWrap.classList.contains("open");
 
-        if (isAtTop || uiBusy) {
+        if (scrollTop <= 40 || uiBusy) {
           if (navHideTimer) {
             clearTimeout(navHideTimer);
             navHideTimer = null;
@@ -2294,8 +2258,7 @@
         if (!RECITERS[val]) return;
         currentReciterKey = val;
         localStorage.setItem("quran-reciter", val);
-        preloadedIndex = -1;
-        preloadedReciter = "";
+        clearAyahPreloads();
         updateToggleStates();
         const wasPlaying = !activeAudio.paused;
         if (fullSurahMode) {
@@ -2324,8 +2287,7 @@
       volumeSlider.addEventListener("input", (e) => {
         currentVolume = parseFloat(e.target.value);
         localStorage.setItem("quran-player-volume", String(currentVolume));
-        applyAudioProps(audioSlotA);
-        applyAudioProps(audioSlotB);
+        audioSlots.forEach((slot) => applyAudioProps(slot));
         updateVolIcon(currentVolume);
       });
 
@@ -2338,8 +2300,7 @@
         }
         volumeSlider.value = currentVolume;
         localStorage.setItem("quran-player-volume", String(currentVolume));
-        applyAudioProps(audioSlotA);
-        applyAudioProps(audioSlotB);
+        audioSlots.forEach((slot) => applyAudioProps(slot));
         updateVolIcon(currentVolume);
       });
 
@@ -2360,7 +2321,10 @@
         const dt = Math.min((ts - autoScrollLastTs) / 1000, 0.1);
         autoScrollLastTs = ts;
 
-        window.scrollBy(0, AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].pxPerSec * dt);
+        window.scrollBy({
+          top: AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].pxPerSec * dt,
+          behavior: "instant",
+        });
 
         if (
           window.innerHeight + window.scrollY >=
@@ -2865,35 +2829,52 @@
         return `https://download.quranicaudio.com/quran/${reciter.fullPath}/${sNum}.mp3`;
       }
 
-      // تحميل مسبق للآية التالية في الخلفية لمنع أي وقفة بين الآيات
-      function preloadNextAyah(nextIdx) {
-        if (
-          fullSurahMode ||
-          !currentSurah ||
-          nextIdx < 0 ||
-          nextIdx >= currentSurah.ayahs.length
-        ) {
-          preloadedIndex = -1;
-          return;
-        }
-        const url = getAyahAudioUrl(nextIdx);
-        if (!url) return;
-        if (preloadedIndex === nextIdx && preloadedReciter === currentReciterKey) {
-          return;
-        }
-        standbyAudio.pause();
-        standbyAudio.src = url;
-        applyAudioProps(standbyAudio);
-        standbyAudio.load();
-        preloadedIndex = nextIdx;
-        preloadedReciter = currentReciterKey;
+      function releasePreloadedAyah(index, slot) {
+        slot.pause();
+        slot.removeAttribute("src");
+        slot.load();
+        preloadedAyahs.delete(index);
       }
 
-      // ربط الأحداث بكلا المشغلين (Double Buffer)
+      function clearAyahPreloads() {
+        preloadedAyahs.forEach((slot, index) => {
+          releasePreloadedAyah(index, slot);
+        });
+      }
+
+      // Keep the next five ayahs ready while one ayah is playing.
+      function preloadNextAyah(currentIdx) {
+        if (fullSurahMode || !currentSurah) {
+          clearAyahPreloads();
+          return;
+        }
+
+        const firstIdx = currentIdx + 1;
+        const lastIdx = Math.min(firstIdx + 4, currentSurah.ayahs.length - 1);
+        preloadedAyahs.forEach((slot, index) => {
+          if (index < firstIdx || index > lastIdx) {
+            releasePreloadedAyah(index, slot);
+          }
+        });
+
+        const occupiedSlots = new Set([activeAudio, ...preloadedAyahs.values()]);
+        for (let index = firstIdx; index <= lastIdx; index++) {
+          if (preloadedAyahs.has(index)) continue;
+          const slot = audioSlots.find((candidate) => !occupiedSlots.has(candidate));
+          if (!slot) break;
+
+          slot.src = getAyahAudioUrl(index);
+          applyAudioProps(slot);
+          slot.load();
+          preloadedAyahs.set(index, slot);
+          occupiedSlots.add(slot);
+        }
+      }
+
+      // Bind events to every player in the pool.
       function bindAudioListeners(slot) {
         slot.addEventListener("play", () => {
           if (slot !== activeAudio) return;
-          livePulse.classList.add("playing");
           playBtnIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
           playBtn.setAttribute("aria-label", "إيقاف مؤقت");
           playBtn.title = "إيقاف مؤقت";
@@ -2901,7 +2882,6 @@
 
         slot.addEventListener("pause", () => {
           if (slot !== activeAudio) return;
-          livePulse.classList.remove("playing");
           playBtnIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
           playBtn.setAttribute("aria-label", "تشغيل");
           playBtn.title = "تشغيل";
@@ -2948,7 +2928,15 @@
         });
 
         slot.addEventListener("error", () => {
-          if (slot !== activeAudio) return;
+          if (slot !== activeAudio) {
+            for (const [index, preloadedSlot] of preloadedAyahs) {
+              if (preloadedSlot === slot) {
+                preloadedAyahs.delete(index);
+                break;
+              }
+            }
+            return;
+          }
           if (fullSurahMode) {
             fullSurahMode = false;
             syncModeUi();
@@ -2958,8 +2946,7 @@
         });
       }
 
-      bindAudioListeners(audioSlotA);
-      bindAudioListeners(audioSlotB);
+      audioSlots.forEach(bindAudioListeners);
 
       function initPlayer() {
         syncModeUi();
@@ -2993,22 +2980,15 @@
         audioProgress.value = 0;
         audioCurrentTime.textContent = "0:00";
 
-        // إذا كانت الآية محمّلة مسبقًا في المشغل الاحتياطي نبدّل فورًا بدون أي توقف!
-        if (
-          preloadedIndex === index &&
-          preloadedReciter === currentReciterKey &&
-          standbyAudio.src
-        ) {
-          activeAudio.pause();
-          const temp = activeAudio;
-          activeAudio = standbyAudio;
-          standbyAudio = temp;
-          preloadedIndex = -1;
+        const preloadedAudio = preloadedAyahs.get(index);
+        activeAudio.pause();
+        if (preloadedAudio) {
+          preloadedAyahs.delete(index);
+          activeAudio = preloadedAudio;
           activeAudio.currentTime = 0;
           applyAudioProps(activeAudio);
           audioDurationTime.textContent = formatTime(activeAudio.duration);
         } else {
-          activeAudio.pause();
           activeAudio.src = getAyahAudioUrl(index);
           applyAudioProps(activeAudio);
           activeAudio.load();
@@ -3019,15 +2999,13 @@
           activeAudio.play().catch(() => {});
         }
 
-        // بدء التحميل المسبق للآية التالية فورًا في الخلفية
-        preloadNextAyah(index + 1);
+        preloadNextAyah(index);
       }
 
       function loadFullSurah(autoPlay = false) {
         if (!currentSurah) return;
         clearAyahHighlight();
-        preloadedIndex = -1;
-        standbyAudio.pause();
+        clearAyahPreloads();
         activeAudio.pause();
         activeAudio.src = getFullSurahAudioUrl();
         applyAudioProps(activeAudio);
