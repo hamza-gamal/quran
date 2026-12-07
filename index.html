@@ -6,7 +6,7 @@
     <link rel="icon" href="images/Quran.png?v=4" type="image/png" />
     <link rel="apple-touch-icon" href="images/Quran.png?v=4" />
     <title>Quran</title>
-    <link rel="stylesheet" href="style.css?v=9" />
+    <link rel="stylesheet" href="style.css?v=10" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -73,6 +73,15 @@
           <i class="bi bi-search"></i>
         </div>
       </div>
+      <a
+        href="#"
+        class="resume-bookmark-pill"
+        id="resumeBookmarkPill"
+        style="display: none"
+      >
+        <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
+        <span id="resumeBookmarkText">متابعة القراءة</span>
+      </a>
       <div class="onecirkle"></div>
       <div class="towcirkle"></div>
     </div>
@@ -705,6 +714,22 @@
           sura.addEventListener("pointercancel", onPointerReset);
         });
       }
+    </script>
+      <script>
+      (function () {
+        try {
+          const last = JSON.parse(
+            localStorage.getItem("quran-last-bookmark") || "null",
+          );
+          const pill = document.getElementById("resumeBookmarkPill");
+          const text = document.getElementById("resumeBookmarkText");
+          if (last && last.surahId && last.ayahNumber && pill && text) {
+            pill.href = `sura.html?id=${last.surahId}&ayah=${last.ayahNumber}`;
+            text.textContent = `متابعة القراءة: سورة ${last.surahName} — الآية ${last.ayahNumber}`;
+            pill.style.display = "inline-flex";
+          }
+        } catch (e) {}
+      })();
     </script>
     <script>
       if (
