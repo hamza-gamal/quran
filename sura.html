@@ -39,7 +39,7 @@
 
       body {
         margin: 0;
-        padding: 24px 14px 60px;
+        padding: 86px 14px 60px;
         background-color: var(--bg-color);
         background-image:
           radial-gradient(
@@ -109,13 +109,13 @@
       }
 
       /* Focus / Quiet Reading Mode */
-      body.focus-mode .top-nav-bar,
+      body.focus-mode .navbar,
       body.focus-mode .bottom-nav-card {
         opacity: 0.25;
         transition: opacity 0.3s ease;
       }
 
-      body.focus-mode .top-nav-bar:hover,
+      body.focus-mode .navbar:hover,
       body.focus-mode .bottom-nav-card:hover {
         opacity: 1;
       }
@@ -126,89 +126,178 @@
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       }
 
-      /* ── Top Floating Navigation Bar ── */
-      .top-nav-bar {
+      /* ── Portfolio-Style Morphing Navbar ── */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 68px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 150;
+        transition: top 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .navbar.scrolled {
+        top: 12px;
+      }
+
+      .nav-container {
+        width: 100%;
+        max-width: 100%;
+        height: 56px;
+        margin: 0 auto;
+        padding: 0 28px;
+        background: rgba(10, 4, 6, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 0;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        transition:
+          width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+          max-width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-radius 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.32s ease,
+          box-shadow 0.32s ease,
+          border-color 0.32s ease;
+      }
+
+      .navbar.scrolled .nav-container {
+        width: 92%;
+        max-width: 1040px;
+        height: 52px;
+        padding: 0 20px;
+        background: rgba(4, 4, 4, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        box-shadow:
+          0 -1px 8px 6px rgba(255, 255, 255, 0.04),
+          0 6px 24px rgba(0, 0, 0, 0.6);
+      }
+
+      .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.08rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .nav-brand:hover {
+        opacity: 0.9;
+      }
+
+      .nav-brand img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+        border-radius: 10px;
+        transition: transform 0.25s ease;
+      }
+
+      .nav-brand:hover img {
+        transform: scale(1.08);
+      }
+
+      .nav-right-group {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        max-width: 820px;
-        margin: 0 auto 20px;
-        padding: 8px 16px;
-        background: rgba(26, 12, 42, 0.75);
-        border: 1px solid var(--card-border);
-        border-radius: 20px;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        gap: 14px;
+      }
+
+      .nav-surah-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
       }
 
       .nav-surah-link {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        color: var(--primary-hover);
+        gap: 5px;
+        color: rgba(255, 245, 245, 0.84);
         text-decoration: none;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         font-weight: 700;
-        padding: 7px 14px;
-        border-radius: 12px;
-        background: rgba(239, 68, 68, 0.12);
-        border: 1px solid rgba(239, 68, 68, 0.28);
-        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        padding: 5px 8px;
+        border-radius: 8px;
+        transition: color 0.2s ease, background 0.2s ease;
+        white-space: nowrap;
       }
 
       .nav-surah-link:hover:not(.disabled) {
-        background: rgba(239, 68, 68, 0.28);
-        border-color: var(--primary-light);
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 18px var(--primary-glow);
+        color: var(--primary-bright);
+        background: rgba(239, 68, 68, 0.1);
       }
 
       .nav-surah-link svg,
       .bottom-nav-btn svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         fill: currentColor;
         flex-shrink: 0;
         pointer-events: none;
       }
 
       .nav-surah-link.disabled {
-        opacity: 0.35;
+        opacity: 0.3;
         cursor: not-allowed;
         pointer-events: none;
       }
 
-      .home-icon-btn {
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-icon-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 48px;
-        height: 48px;
-        border-radius: 16px;
-        background: linear-gradient(
-          145deg,
-          rgba(88, 18, 26, 0.7),
-          rgba(42, 10, 16, 0.7)
-        );
-        border: 1.5px solid rgba(239, 68, 68, 0.45);
-        transition: all 0.25s ease;
-        text-decoration: none;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-        padding: 3px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: transparent;
+        border: 1px solid transparent;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 0;
       }
 
-      .home-icon-btn img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
+      .nav-icon-btn svg {
+        width: 19px;
+        height: 19px;
+        fill: currentColor;
+        transition: transform 0.25s ease;
       }
 
-      .home-icon-btn:hover {
-        transform: scale(1.12);
-        border-color: var(--primary-light);
-        box-shadow: 0 0 20px var(--primary-glow);
+      .nav-icon-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--primary-bright);
+      }
+
+      .nav-icon-btn.active {
+        background: rgba(220, 38, 38, 0.28);
+        border-color: rgba(239, 68, 68, 0.5);
+        color: #ffffff;
+      }
+
+      .nav-icon-btn.gear-open svg {
+        transform: rotate(60deg);
       }
 
       /* ── Surah Header Card ── */
@@ -1191,29 +1280,57 @@
         flex-shrink: 0;
       }
 
-      /* ── Floating Scroll-to-Top Button ── */
+      .settings-select {
+        width: 100%;
+        margin-top: 6px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(239, 68, 68, 0.32);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .settings-select option {
+        background: #140914;
+        color: #ffffff;
+      }
+
+      .settings-row-stack {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+
+      .settings-row-stack:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* ── Floating Scroll-to-Top Button (Portfolio Style) ── */
       .scroll-top-btn {
         position: fixed;
-        bottom: 24px;
-        left: 24px;
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        background: rgba(26, 12, 42, 0.88);
-        border: 1px solid rgba(239, 68, 68, 0.45);
-        color: #fff5f5;
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: #000000;
+        border: 1px solid rgba(226, 59, 59, 0.65);
+        color: #e23b3b;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         z-index: 250;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
         opacity: 0;
         visibility: hidden;
         transform: translateY(14px) scale(0.92);
-        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: all 0.3s ease-in-out;
       }
 
       .scroll-top-btn.visible {
@@ -1225,20 +1342,20 @@
       .scroll-top-btn svg {
         width: 22px;
         height: 22px;
-        fill: currentColor;
-        transition: transform 0.2s ease;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.25s ease;
       }
 
       .scroll-top-btn:hover {
-        background: linear-gradient(
-          135deg,
-          var(--primary-bright),
-          var(--primary-dark)
-        );
-        border-color: var(--primary-hover);
-        color: #ffffff;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 28px var(--primary-glow);
+        background-color: #000000;
+        border-color: #e23b3b;
+        color: #ff4b4b;
+        transform: translateY(-4px) scale(1);
+        box-shadow: 0 3px 9px 2px rgba(255, 75, 75, 0.6);
       }
 
       .scroll-top-btn:hover svg {
@@ -1385,23 +1502,30 @@
       /* ── Responsive Mobile ── */
       @media (max-width: 640px) {
         body {
-          padding: 16px 10px 40px;
+          padding: 76px 10px 40px;
         }
 
-        .top-nav-bar {
-          padding: 6px 12px;
-          border-radius: 16px;
+        .nav-container {
+          padding: 0 12px;
         }
 
-        .nav-surah-link {
-          font-size: 0.78rem;
-          padding: 6px 10px;
+        .navbar.scrolled .nav-container {
+          width: 95%;
+          padding: 0 12px;
         }
 
-        .home-icon-btn {
-          width: 42px;
-          height: 42px;
-          border-radius: 14px;
+        .nav-brand {
+          font-size: 0.92rem;
+          gap: 7px;
+        }
+
+        .nav-brand img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .nav-surah-links {
+          display: none;
         }
 
         .box-start {
@@ -1523,10 +1647,9 @@
 
         .scroll-top-btn {
           bottom: 16px;
-          left: 16px;
-          width: 42px;
-          height: 42px;
-          border-radius: 12px;
+          right: 16px;
+          width: 44px;
+          height: 44px;
         }
       }
     </style>
@@ -1538,177 +1661,42 @@
       <div class="reading-progress-fill" id="reading-progress-fill"></div>
     </div>
 
-    <!-- ── Top Floating Navigation Bar ── -->
-    <nav class="top-nav-bar" aria-label="تنقل السور">
-      <a href="#" class="nav-surah-link" id="top-prev-surah-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-        </svg>
-        <span id="top-prev-surah-name">السورة السابقة</span>
-      </a>
+    <!-- ── Portfolio-Style Morphing Navigation Bar ── -->
+    <nav class="navbar" id="main-navbar" aria-label="التنقل الرئيسي">
+      <div class="nav-container">
+        <!-- اللوجو واسم السورة (مثل HG Hamza Gamal في البورتفوليو) -->
+        <a
+          href="index.html"
+          class="nav-brand"
+          title="العودة لفهرس القرآن الكريم"
+        >
+          <img src="images/Quran.png?v=4" alt="القرآن" />
+          <span id="nav-surah-title">القرآن الكريم</span>
+        </a>
 
-      <a
-        href="index.html"
-        class="home-icon-btn"
-        title="العودة للفهرس الرئيسي"
-        aria-label="العودة للفهرس الرئيسي"
-      >
-        <img src="images/Quran.png?v=4" alt="القرآن" />
-      </a>
-
-      <a href="#" class="nav-surah-link" id="top-next-surah-btn">
-        <span id="top-next-surah-name">السورة التالية</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
-        </svg>
-      </a>
-    </nav>
-
-    <!-- ── Surah Title & Player Card ── -->
-    <header class="box-start">
-      <h1 class="sura-name" id="sura-name">جاري التحميل...</h1>
-      <div class="sura-meta-row">
-        <span class="sura-tag" id="sura-ayah-count">عدد الآيات: --</span>
-        <span class="sura-tag" id="sura-revelation">مكان النزول: --</span>
-      </div>
-
-      <!-- Modern Harmonized Royal Red Console -->
-      <div class="audio-box" id="audio-box">
-        <!-- 1. Header Deck: Reciter & Status Badge -->
-        <div class="player-header-deck">
-          <div class="reciter-badge">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"
-              />
-            </svg>
-            <span>الشيخ عبد الباسط عبد الصمد</span>
-          </div>
-
-          <div class="live-track-badge">
-            <span class="live-pulse-dot" id="live-pulse"></span>
-            <span id="audio-status"></span>
-            <span class="player-message" id="audio-message"></span>
-          </div>
-        </div>
-
-        <!-- 2. Timeline Deck: Integrated Progress & Dual Timestamps -->
-        <div class="timeline-deck">
-          <span class="time-label" id="audio-current-time">0:00</span>
-          <div class="progress-bar-wrapper">
-            <input
-              type="range"
-              class="custom-progress"
-              id="audio-progress"
-              min="0"
-              max="100"
-              value="0"
-              aria-label="شريط تقدم التلاوة"
-            />
-          </div>
-          <span class="time-label" id="audio-duration-time">0:00</span>
-        </div>
-
-        <!-- 3. Primary Controls Deck: 5 Clean Symmetrical Master Buttons -->
-        <div class="primary-controls-deck">
-          <!-- زر الانتقال للسورة السابقة -->
-          <button
-            type="button"
-            class="ctrl-btn surah-jump-btn"
-            id="prev-surah-btn"
-            title="الانتقال إلى السورة السابقة"
-            aria-label="السورة السابقة"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
-            </svg>
-          </button>
-
-          <!-- زر الآية السابقة أو إرجاع 10 ثوان -->
-          <button
-            type="button"
-            class="ctrl-btn ayah-step-btn"
-            id="prev-step-btn"
-            title="الآية السابقة"
-            aria-label="الآية السابقة"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z" />
-            </svg>
-          </button>
-
-          <!-- زر التشغيل / الإيقاف المؤقت الرئيسي -->
-          <button
-            type="button"
-            class="ctrl-btn play-master-btn"
-            id="play-btn"
-            title="تشغيل"
-            aria-label="تشغيل"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="play-btn-icon">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </button>
-
-          <!-- زر الآية التالية أو تقديم 10 ثوان -->
-          <button
-            type="button"
-            class="ctrl-btn ayah-step-btn"
-            id="next-step-btn"
-            title="الآية التالية"
-            aria-label="الآية التالية"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m4 18 8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
-            </svg>
-          </button>
-
-          <!-- زر الانتقال للسورة التالية -->
-          <button
-            type="button"
-            class="ctrl-btn surah-jump-btn"
-            id="next-surah-btn"
-            title="الانتقال إلى السورة التالية"
-            aria-label="السورة التالية"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- 4. Consolidated Utility Toolbar Dock (شريط الأدوات المنظّم الموحد) -->
-        <div class="player-toolbar-dock">
-          <!-- نمط التلاوة: آية بآية أو سورة كاملة -->
-          <div class="mode-segmented-ctrl">
-            <button
-              type="button"
-              class="mode-seg-btn active"
-              id="mode-ayah-btn"
-            >
+        <!-- روابط التنقل والأدوات والإعدادات -->
+        <div class="nav-right-group">
+          <div class="nav-surah-links">
+            <a href="#" class="nav-surah-link" id="top-prev-surah-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
-                />
+                <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
               </svg>
-              <span>آية بآية</span>
-            </button>
-            <button type="button" class="mode-seg-btn" id="mode-full-btn">
+              <span id="top-prev-surah-name">السورة السابقة</span>
+            </a>
+
+            <a href="#" class="nav-surah-link" id="top-next-surah-btn">
+              <span id="top-next-surah-name">السورة التالية</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"
-                />
+                <path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
               </svg>
-              <span>سورة كاملة</span>
-            </button>
+            </a>
           </div>
 
-          <!-- مجموعة الأدوات الذكية: بحث + حفظ الآية + صوت يوتيوب + ترس الإعدادات -->
-          <div class="toolbar-actions-cluster">
+          <div class="nav-actions">
             <!-- زر البحث داخل السورة -->
             <button
               type="button"
-              class="dock-icon-btn"
+              class="nav-icon-btn"
               id="toggle-search-btn"
               title="البحث عن كلمة في السورة"
               aria-label="البحث في السورة"
@@ -1724,7 +1712,7 @@
             <!-- زر حفظ الآية الحالية (علامة مرجعية) -->
             <button
               type="button"
-              class="dock-icon-btn"
+              class="nav-icon-btn"
               id="bookmark-ayah-btn"
               title="حفظ الآية الحالية للعودة إليها لاحقًا"
               aria-label="حفظ الآية الحالية"
@@ -1737,42 +1725,13 @@
               </svg>
             </button>
 
-            <!-- التحكم بمستوى الصوت (يفتح عند اللمس مثل يوتيوب) -->
-            <div class="volume-dock-group" id="volume-dock-group">
-              <button
-                type="button"
-                class="vol-btn"
-                id="vol-mute-btn"
-                title="كتم / تفعيل الصوت"
-                aria-label="التحكم في الصوت"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" id="vol-icon">
-                  <path
-                    d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
-                  />
-                </svg>
-              </button>
-              <div class="volume-slider-wrap">
-                <input
-                  type="range"
-                  class="volume-slider"
-                  id="volume-slider"
-                  min="0"
-                  max="1"
-                  step="0.02"
-                  value="1"
-                  aria-label="مستوى الصوت"
-                />
-              </div>
-            </div>
-
-            <!-- زر ترس الإعدادات + قائمة منبثقة شبيهة بيوتيوب -->
+            <!-- زر ترس الإعدادات + القائمة المنبثقة -->
             <div class="settings-wrap" id="settings-wrap">
               <button
                 type="button"
-                class="dock-icon-btn"
+                class="nav-icon-btn"
                 id="settings-gear-btn"
-                title="إعدادات التلاوة والقراءة"
+                title="الإعدادات"
                 aria-label="الإعدادات"
                 aria-expanded="false"
                 aria-haspopup="true"
@@ -1790,6 +1749,86 @@
                 role="menu"
                 aria-label="إعدادات المشغل والقراءة"
               >
+                <!-- اختيار القارئ / الشيخ -->
+                <div class="settings-row-stack">
+                  <span class="settings-row-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"
+                      />
+                    </svg>
+                    <span>القارئ</span>
+                  </span>
+                  <select
+                    id="reciter-select"
+                    class="settings-select"
+                    aria-label="اختيار القارئ"
+                  >
+                    <option value="abdulbasit">الشيخ عبد الباسط عبد الصمد</option>
+                    <option value="alafasy">الشيخ مشاري راشد العفاسي</option>
+                    <option value="husary">الشيخ محمود خليل الحصري</option>
+                    <option value="minshawi">الشيخ محمد صديق المنشاوي</option>
+                    <option value="maher">الشيخ ماهر المعيقلي</option>
+                    <option value="yasser">الشيخ ياسر الدوسري</option>
+                  </select>
+                </div>
+
+                <div class="settings-sep"></div>
+
+                <!-- التمرير التلقائي أثناء القراءة (Auto-Scroll) -->
+                <div class="settings-row">
+                  <span class="settings-row-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
+                        transform="rotate(90 12 12)"
+                      />
+                    </svg>
+                    <span>التمرير التلقائي</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="switch-pill"
+                    id="auto-scroll-toggle"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="تشغيل التمرير التلقائي أثناء القراءة"
+                  ></button>
+                </div>
+
+                <!-- سرعة التمرير التلقائي -->
+                <div class="settings-row">
+                  <span class="settings-row-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.92 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.94 2.55 2 6.81 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C5.92 18 4 15.21 4 12c0-4.08 3.05-7.44 7-7.93V2.05z"
+                      />
+                    </svg>
+                    <span>سرعة التمرير</span>
+                  </span>
+                  <div class="settings-stepper">
+                    <button
+                      type="button"
+                      class="stepper-btn"
+                      id="scroll-speed-down"
+                      aria-label="تبطيء التمرير"
+                    >
+                      −
+                    </button>
+                    <span class="stepper-val" id="scroll-speed-val">متوسط</span>
+                    <button
+                      type="button"
+                      class="stepper-btn"
+                      id="scroll-speed-up"
+                      aria-label="تسريع التمرير"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div class="settings-sep"></div>
+
                 <!-- تكرار التلاوة -->
                 <div class="settings-row">
                   <span class="settings-row-label">
@@ -1912,6 +1951,177 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Surah Title & Player Card ── -->
+    <header class="box-start">
+      <h1 class="sura-name" id="sura-name">جاري التحميل...</h1>
+      <div class="sura-meta-row">
+        <span class="sura-tag" id="sura-ayah-count">عدد الآيات: --</span>
+        <span class="sura-tag" id="sura-revelation">مكان النزول: --</span>
+      </div>
+
+      <!-- Modern Harmonized Royal Red Console -->
+      <div class="audio-box" id="audio-box">
+        <!-- 1. Header Deck: Reciter & Status Badge -->
+        <div class="player-header-deck">
+          <div class="reciter-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"
+              />
+            </svg>
+            <span id="reciter-name-label">الشيخ عبد الباسط عبد الصمد</span>
+          </div>
+
+          <div class="live-track-badge">
+            <span class="live-pulse-dot" id="live-pulse"></span>
+            <span id="audio-status"></span>
+            <span class="player-message" id="audio-message"></span>
+          </div>
+        </div>
+
+        <!-- 2. Timeline Deck: Integrated Progress & Dual Timestamps -->
+        <div class="timeline-deck">
+          <span class="time-label" id="audio-current-time">0:00</span>
+          <div class="progress-bar-wrapper">
+            <input
+              type="range"
+              class="custom-progress"
+              id="audio-progress"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="شريط تقدم التلاوة"
+            />
+          </div>
+          <span class="time-label" id="audio-duration-time">0:00</span>
+        </div>
+
+        <!-- 3. Primary Controls Deck: 5 Clean Symmetrical Master Buttons -->
+        <div class="primary-controls-deck">
+          <!-- زر الانتقال للسورة السابقة -->
+          <button
+            type="button"
+            class="ctrl-btn surah-jump-btn"
+            id="prev-surah-btn"
+            title="الانتقال إلى السورة السابقة"
+            aria-label="السورة السابقة"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+
+          <!-- زر الآية السابقة أو إرجاع 10 ثوان -->
+          <button
+            type="button"
+            class="ctrl-btn ayah-step-btn"
+            id="prev-step-btn"
+            title="الآية السابقة"
+            aria-label="الآية السابقة"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z" />
+            </svg>
+          </button>
+
+          <!-- زر التشغيل / الإيقاف المؤقت الرئيسي -->
+          <button
+            type="button"
+            class="ctrl-btn play-master-btn"
+            id="play-btn"
+            title="تشغيل"
+            aria-label="تشغيل"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="play-btn-icon">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+
+          <!-- زر الآية التالية أو تقديم 10 ثوان -->
+          <button
+            type="button"
+            class="ctrl-btn ayah-step-btn"
+            id="next-step-btn"
+            title="الآية التالية"
+            aria-label="الآية التالية"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 18 8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
+            </svg>
+          </button>
+
+          <!-- زر الانتقال للسورة التالية -->
+          <button
+            type="button"
+            class="ctrl-btn surah-jump-btn"
+            id="next-surah-btn"
+            title="الانتقال إلى السورة التالية"
+            aria-label="السورة التالية"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 4. Consolidated Utility Toolbar Dock (شريط الأدوات المنظّم الموحد) -->
+        <div class="player-toolbar-dock">
+          <!-- نمط التلاوة: آية بآية أو سورة كاملة -->
+          <div class="mode-segmented-ctrl">
+            <button
+              type="button"
+              class="mode-seg-btn active"
+              id="mode-ayah-btn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
+                />
+              </svg>
+              <span>آية بآية</span>
+            </button>
+            <button type="button" class="mode-seg-btn" id="mode-full-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"
+                />
+              </svg>
+              <span>سورة كاملة</span>
+            </button>
+          </div>
+
+          <!-- التحكم بمستوى الصوت (يفتح عند اللمس مثل يوتيوب) -->
+          <div class="volume-dock-group" id="volume-dock-group">
+            <button
+              type="button"
+              class="vol-btn"
+              id="vol-mute-btn"
+              title="كتم / تفعيل الصوت"
+              aria-label="التحكم في الصوت"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" id="vol-icon">
+                <path
+                  d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                />
+              </svg>
+            </button>
+            <div class="volume-slider-wrap">
+              <input
+                type="range"
+                class="volume-slider"
+                id="volume-slider"
+                min="0"
+                max="1"
+                step="0.02"
+                value="1"
+                aria-label="مستوى الصوت"
+              />
             </div>
           </div>
         </div>
@@ -2061,7 +2271,8 @@
       aria-label="العودة لأعلى الصفحة"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
       </svg>
     </button>
 
@@ -2244,6 +2455,73 @@
       const settingsGearBtn = document.getElementById("settings-gear-btn");
       const settingsPopover = document.getElementById("settings-popover");
       const settingsWrap = document.getElementById("settings-wrap");
+      const mainNavbar = document.getElementById("main-navbar");
+      const navSurahTitle = document.getElementById("nav-surah-title");
+
+      const reciterSelect = document.getElementById("reciter-select");
+      const reciterNameLabel = document.getElementById("reciter-name-label");
+      const autoScrollToggle = document.getElementById("auto-scroll-toggle");
+      const scrollSpeedDownBtn = document.getElementById("scroll-speed-down");
+      const scrollSpeedUpBtn = document.getElementById("scroll-speed-up");
+      const scrollSpeedValEl = document.getElementById("scroll-speed-val");
+
+      // قائمة القراء المعتمدين (آية بآية + سورة كاملة)
+      const RECITERS = {
+        abdulbasit: {
+          name: "الشيخ عبد الباسط عبد الصمد",
+          ayahPath: "Abdul_Basit_Mujawwad_128kbps",
+          fullPath: "abdul_basit_murattal",
+        },
+        alafasy: {
+          name: "الشيخ مشاري راشد العفاسي",
+          ayahPath: "Alafasy_128kbps",
+          fullPath: "mishaari_raashid_al_3afaasee",
+        },
+        husary: {
+          name: "الشيخ محمود خليل الحصري",
+          ayahPath: "Husary_128kbps",
+          fullPath: "mahmood_khaleel_al-husaree",
+        },
+        minshawi: {
+          name: "الشيخ محمد صديق المنشاوي",
+          ayahPath: "Minshawy_Murattal_128kbps",
+          fullPath: "muhammad_siddeeq_al-minshaawee",
+        },
+        maher: {
+          name: "الشيخ ماهر المعيقلي",
+          ayahPath: "MaherAlMuaiqly128kbps",
+          fullPath: "maher_almuaiqly",
+        },
+        yasser: {
+          name: "الشيخ ياسر الدوسري",
+          ayahPath: "Yasser_Ad-Dussary_128kbps",
+          fullPath: "yasser_ad-dussary",
+        },
+      };
+
+      let currentReciterKey =
+        localStorage.getItem("quran-reciter") || "abdulbasit";
+      if (!RECITERS[currentReciterKey]) currentReciterKey = "abdulbasit";
+
+      const AUTO_SCROLL_SPEEDS = [
+        { label: "بطيء", pxPerSec: 22 },
+        { label: "متوسط", pxPerSec: 44 },
+        { label: "سريع", pxPerSec: 78 },
+      ];
+      let autoScrollSpeedIdx = parseInt(
+        localStorage.getItem("quran-autoscroll-speed"),
+        10,
+      );
+      if (
+        isNaN(autoScrollSpeedIdx) ||
+        autoScrollSpeedIdx < 0 ||
+        autoScrollSpeedIdx >= AUTO_SCROLL_SPEEDS.length
+      ) {
+        autoScrollSpeedIdx = 1;
+      }
+      let autoScrollActive = false;
+      let autoScrollRaf = null;
+      let autoScrollLastTs = 0;
 
       const volumeSlider = document.getElementById("volume-slider");
       const volMuteBtn = document.getElementById("vol-mute-btn");
@@ -2312,11 +2590,98 @@
         focusModeToggle.classList.toggle("on", focusMode);
         focusModeToggle.setAttribute("aria-checked", String(focusMode));
         document.body.classList.toggle("focus-mode", focusMode);
+        autoScrollToggle.classList.toggle("on", autoScrollActive);
+        autoScrollToggle.setAttribute("aria-checked", String(autoScrollActive));
+        scrollSpeedValEl.textContent = AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].label;
+        if (reciterSelect) reciterSelect.value = currentReciterKey;
+        if (reciterNameLabel) {
+          reciterNameLabel.textContent = RECITERS[currentReciterKey].name;
+        }
         speedValEl.textContent = `${playbackRate}x`;
         fontValEl.textContent = `${fontScale}%`;
         audio.playbackRate = playbackRate;
         applyFontScale();
       }
+
+      // اختيار القارئ
+      if (reciterSelect) {
+        reciterSelect.addEventListener("change", () => {
+          const val = reciterSelect.value;
+          if (!RECITERS[val]) return;
+          currentReciterKey = val;
+          localStorage.setItem("quran-reciter", val);
+          updateToggleStates();
+          const wasPlaying = !audio.paused;
+          if (fullSurahMode) {
+            loadFullSurah(wasPlaying);
+          } else {
+            loadAudioAyah(currentAyaIndex, wasPlaying);
+          }
+          showToast(`القارئ: ${RECITERS[val].name}`);
+        });
+      }
+
+      // وضع التقليب / التمرير التلقائي أثناء القراءة (Auto-Scroll)
+      function stopAutoScroll() {
+        autoScrollActive = false;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        autoScrollLastTs = 0;
+        updateToggleStates();
+      }
+
+      function autoScrollStep(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollLastTs) autoScrollLastTs = ts;
+        const dt = Math.min((ts - autoScrollLastTs) / 1000, 0.1);
+        autoScrollLastTs = ts;
+
+        const speedPx = AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].pxPerSec;
+        window.scrollBy(0, speedPx * dt);
+
+        const reachedBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4;
+        if (reachedBottom) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoScroll() {
+        autoScrollActive = true;
+        autoScrollLastTs = 0;
+        updateToggleStates();
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      autoScrollToggle.addEventListener("click", () => {
+        if (autoScrollActive) {
+          stopAutoScroll();
+        } else {
+          startAutoScroll();
+          showToast("تم تشغيل التمرير التلقائي");
+        }
+      });
+
+      scrollSpeedDownBtn.addEventListener("click", () => {
+        if (autoScrollSpeedIdx > 0) {
+          autoScrollSpeedIdx--;
+          localStorage.setItem("quran-autoscroll-speed", String(autoScrollSpeedIdx));
+          updateToggleStates();
+        }
+      });
+
+      scrollSpeedUpBtn.addEventListener("click", () => {
+        if (autoScrollSpeedIdx < AUTO_SCROLL_SPEEDS.length - 1) {
+          autoScrollSpeedIdx++;
+          localStorage.setItem("quran-autoscroll-speed", String(autoScrollSpeedIdx));
+          updateToggleStates();
+        }
+      });
 
       function applyFontScale() {
         const flow = document.querySelector(".aya-text-flow");
@@ -2418,6 +2783,9 @@
           }
           if (scrollTopBtn) {
             scrollTopBtn.classList.toggle("visible", scrollTop > 300);
+          }
+          if (mainNavbar) {
+            mainNavbar.classList.toggle("scrolled", scrollTop > 30);
           }
         },
         { passive: true },
@@ -2902,6 +3270,9 @@
         document.title = `سورة ${plainName} | Quran`;
         document.getElementById("sura-name").textContent =
           `سُورَةُ ${cleanTashkeelName}`;
+        if (navSurahTitle) {
+          navSurahTitle.textContent = `سورة ${plainName}`;
+        }
         document.getElementById("sura-ayah-count").textContent =
           `عدد الآيات: ${currentSurah.numberOfAyahs}`;
         document.getElementById("sura-revelation").textContent =
@@ -2928,19 +3299,21 @@
           audioStatus.textContent = "غير متصل";
         });
 
-      // روابط التلاوة الصوتية
+      // روابط التلاوة الصوتية حسب القارئ المختار
       function getAyahAudioUrl(index) {
         if (!currentSurah || !currentSurah.ayahs[index]) return "";
         const ayah = currentSurah.ayahs[index];
         const sNum = String(currentSurah.number).padStart(3, "0");
         const aNum = String(ayah.numberInSurah).padStart(3, "0");
-        return `https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/${sNum}${aNum}.mp3`;
+        const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
+        return `https://everyayah.com/data/${reciter.ayahPath}/${sNum}${aNum}.mp3`;
       }
 
       function getFullSurahAudioUrl() {
         if (!currentSurah) return "";
         const sNum = String(currentSurah.number).padStart(3, "0");
-        return `https://download.quranicaudio.com/quran/abdul_basit_murattal/${sNum}.mp3`;
+        const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
+        return `https://download.quranicaudio.com/quran/${reciter.fullPath}/${sNum}.mp3`;
       }
 
       function initPlayer() {
