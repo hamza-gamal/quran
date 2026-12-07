@@ -652,6 +652,66 @@ body.splash-active {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
 }
+
+/* ── Floating Scroll-to-Top Button ── */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(38, 14, 18, 0.88);
+  border: 1px solid rgba(239, 68, 68, 0.48);
+  color: #fff5f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 250;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.92);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-top-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.scroll-top-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border-color: #fca5a5;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.55);
+}
+
+.scroll-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    bottom: 16px;
+    left: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+}
 @keyframes appSplashPop {
   from { opacity: 0; transform: scale(0.86); }
   to { opacity: 1; transform: scale(1); }
