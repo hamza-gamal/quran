@@ -35,7 +35,35 @@ html, body {
   background: var(--bg-main);
   color: var(--text-main);
   font-family: "Inter", "Tajawal", system-ui, sans-serif;
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Custom sleek dark scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2b33 transparent;
+}
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+}
+body[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 
 button, a, input, select { font-family: inherit; }
