@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="images/Quran.png?v=4" type="image/png" />
     <link rel="apple-touch-icon" href="images/Quran.png?v=4" />
     <title>Quran | القرآن الكريم — CODEV</title>
-    <meta name="description" content="Read and listen to the entire Holy Quran online with clean typography, surah navigation, and bookmarks. موقع القرآن الكريم قراءة واستماع من تطوير CODEV." />
+    <meta name="description" content="Read and listen to the entire Holy Quran online with clean typography, surah navigation, and cloud-synced bookmarks. موقع القرآن الكريم قراءة واستماع ومزامنة سحابية من تطوير CODEV." />
     <meta name="keywords" content="Quran, Holy Quran, القرآن الكريم, مصحف, قراءة القرآن, استماع القرآن, CODEV, Hamza Gamal" />
     <meta name="author" content="Hamza Gamal — CODEV" />
     <meta name="robots" content="index, follow" />
@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hamza-gamal.github.io/quran/" />
     <meta property="og:title" content="Quran | القرآن الكريم — CODEV" />
-    <meta property="og:description" content="Read and listen to the Holy Quran online — clean, fast, and distraction-free by CODEV." />
+    <meta property="og:description" content="Read and listen to the Holy Quran online — clean, distraction-free, and synced across devices by CODEV." />
     <meta property="og:image" content="https://hamza-gamal.github.io/quran/images/Quran.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Quran | القرآن الكريم — CODEV" />
-    <meta name="twitter:description" content="Read and listen to the Holy Quran online with clean typography and surah navigation." />
+    <meta name="twitter:description" content="Read and listen to the Holy Quran online with cloud-synced bookmarks." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -32,11 +32,9 @@
         "publisher": { "@type": "Organization", "name": "CODEV", "url": "https://hamza-gamal.github.io/codev/" }
       }
     </script>
-    <link rel="stylesheet" href="style.css?v=16" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="style.css?v=17" />
   </head>
 
   <body class="splash-active">
@@ -54,876 +52,220 @@
     </div>
     <script>
       setTimeout(function () {
-        var s = document.getElementById('appSplash');
-        if (s) s.classList.add('hide');
-        document.body.classList.remove('splash-active');
-      }, 1400);
+        var s = document.getElementById("appSplash");
+        if (s) s.classList.add("hide");
+        document.body.classList.remove("splash-active");
+      }, 1100);
     </script>
-    <div class="box-start">
-      <a
-        target="_blank"
-        class="link-portfolio"
-        href="https://hamza-gamal.github.io/portfolio"
-      >
-        <img src="../portfolio/images/HG.png" alt="Logo" />
-      </a>
-      <div class="numper">114 سورة</div>
-      <a href="https://hamza-gamal.github.io/quran">
-        <div class="icon-Qran">
-          <!-- <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
-            ></path>
-          </svg> -->
-          <img src="images/Quran.png?v=4" alt="القرآن الكريم" >
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-layout">
+      <!-- Sidebar (Note-style) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand" title="القرآن الكريم">
+            <img src="images/Quran.png?v=4" alt="القرآن" class="brand-logo" />
+            <span class="brand-title">القرآن الكريم</span>
+          </a>
+          <button type="button" class="sidebar-toggle-btn" id="sidebarCollapseBtn" title="طي القائمة" aria-label="طي القائمة">
+            <i class="fa-solid fa-table-columns"></i>
+          </button>
         </div>
-      </a>
-      <h1 class="main-title">
-        المصحف الشريف
-      </h1>
-      <h2 class="sub-title">
-        جميع سور القرآن الكريم
-      </h2>
-      <div class="search-box">
-        <input placeholder="ابحث عن سورة بالاسم أو الرقم..." type="search" />
 
-        <div class="searsh">
-          <i class="bi bi-search"></i>
+        <div class="sidebar-scroll">
+          <div class="sidebar-group">
+            <button type="button" class="nav-item active" data-view="all">
+              <i class="bi bi-grid-fill"></i>
+              <span>جميع السور</span>
+              <span class="nav-badge">114</span>
+            </button>
+            <button type="button" class="nav-item" data-view="bookmarks">
+              <i class="bi bi-bookmark-fill"></i>
+              <span>المحفوظات</span>
+              <span class="nav-badge" id="sidebarBookmarksCount">0</span>
+            </button>
+            <a href="#" class="nav-item" id="sidebarResumeBtn" hidden>
+              <i class="bi bi-play-circle-fill" style="color: var(--primary);"></i>
+              <span id="sidebarResumeText">متابعة القراءة</span>
+            </a>
+          </div>
+
+          <div class="sidebar-section-label">
+            <span>الآيات المحفوظة</span>
+          </div>
+          <div class="sidebar-bookmarks-list" id="sidebarBookmarksList">
+            <div class="sidebar-empty-hint">لا توجد آيات محفوظة بعد</div>
+          </div>
+
+          <div class="sidebar-section-label">
+            <span>مشاريع CODEV</span>
+          </div>
+          <div class="sidebar-group">
+            <a href="https://hamza-gamal.github.io/note/" class="nav-item" target="_blank" rel="noopener">
+              <i class="fa-regular fa-note-sticky"></i>
+              <span>Codev Note</span>
+            </a>
+            <a href="https://hamza-gamal.github.io/codev/" class="nav-item" target="_blank" rel="noopener">
+              <i class="fa-solid fa-code"></i>
+              <span>CODEV Studio</span>
+            </a>
+          </div>
         </div>
-      </div>
-      <a
-        href="#"
-        class="resume-bookmark-pill"
-        id="resumeBookmarkPill"
-        style="display: none"
-      >
-        <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
-        <span id="resumeBookmarkText">متابعة القراءة</span>
-      </a>
-      <div class="onecirkle"></div>
-      <div class="towcirkle"></div>
-    </div>
-    <div class="parent">
-      <a href="sura.html?id=1" class="hikl"
-        >الفاتحه
-        <div class="o-h">1</div>
-        <div class="aya">7 آية</div></a
-      >
-      <a href="sura.html?id=2" class="hikl"
-        >البقره
-        <div class="o-h">2</div>
-        <div class="aya">286 آية</div></a
-      >
-      <a href="sura.html?id=3" class="hikl"
-        >آل عمران
-        <div class="o-h">3</div>
-        <div class="aya">200 آية</div></a
-      >
-      <a href="sura.html?id=4" class="hikl"
-        >النساء
-        <div class="o-h">4</div>
-        <div class="aya">176 آية</div></a
-      >
-      <a href="sura.html?id=5" class="hikl"
-        >المائدة
-        <div class="o-h">5</div>
-        <div class="aya">120 آية</div></a
-      >
-      <a href="sura.html?id=6" class="hikl"
-        >الأنعام
-        <div class="o-h">6</div>
-        <div class="aya">165 آية</div></a
-      >
-      <a href="sura.html?id=7" class="hikl"
-        >الأعراف
-        <div class="o-h">7</div>
-        <div class="aya">206 آيات</div></a
-      >
-      <a href="sura.html?id=8" class="hikl"
-        >الأنفال
-        <div class="o-h">8</div>
-        <div class="aya">75 آية</div></a
-      >
-      <a href="sura.html?id=9" class="hikl"
-        >التوبة
-        <div class="o-h">9</div>
-        <div class="aya">129 آية</div></a
-      >
-      <a href="sura.html?id=10" class="hikl"
-        >يونس
-        <div class="o-h">10</div>
-        <div class="aya">109 آيات</div></a
-      >
-      <a href="sura.html?id=11" class="hikl"
-        >هود
-        <div class="o-h">11</div>
-        <div class="aya">123 آية</div></a
-      >
-      <a href="sura.html?id=12" class="hikl"
-        >يوسف
-        <div class="o-h">12</div>
-        <div class="aya">111 آية</div></a
-      >
-      <a href="sura.html?id=13" class="hikl"
-        >الرعد
-        <div class="o-h">13</div>
-        <div class="aya">43 آية</div></a
-      >
-      <a href="sura.html?id=14" class="hikl"
-        >إبراهيم
-        <div class="o-h">14</div>
-        <div class="aya">52 آية</div></a
-      >
-      <a href="sura.html?id=15" class="hikl"
-        >الحجر
-        <div class="o-h">15</div>
-        <div class="aya">99 آية</div></a
-      >
-      <a href="sura.html?id=16" class="hikl"
-        >النحل
-        <div class="o-h">16</div>
-        <div class="aya">128 آية</div></a
-      >
-      <a href="sura.html?id=17" class="hikl"
-        >الإسراء
-        <div class="o-h">17</div>
-        <div class="aya">111 آية</div></a
-      >
-      <a href="sura.html?id=18" class="hikl"
-        >الكهف
-        <div class="o-h">18</div>
-        <div class="aya">110 آيات</div></a
-      >
-      <a href="sura.html?id=19" class="hikl"
-        >مريم
-        <div class="o-h">19</div>
-        <div class="aya">98 آية</div></a
-      >
-      <a href="sura.html?id=20" class="hikl"
-        >طه
-        <div class="o-h">20</div>
-        <div class="aya">135 آية</div></a
-      >
-      <a href="sura.html?id=21" class="hikl"
-        >الأنبياء
-        <div class="o-h">21</div>
-        <div class="aya">112 آية</div></a
-      >
-      <a href="sura.html?id=22" class="hikl"
-        >الحج
-        <div class="o-h">22</div>
-        <div class="aya">78 آية</div></a
-      >
-      <a href="sura.html?id=23" class="hikl"
-        >المؤمنون
-        <div class="o-h">23</div>
-        <div class="aya">118 آية</div></a
-      >
-      <a href="sura.html?id=24" class="hikl"
-        >النور
-        <div class="o-h">24</div>
-        <div class="aya">64 آية</div></a
-      >
-      <a href="sura.html?id=25" class="hikl"
-        >الفرقان
-        <div class="o-h">25</div>
-        <div class="aya">77 آية</div></a
-      >
-      <a href="sura.html?id=26" class="hikl"
-        >الشعراء
-        <div class="o-h">26</div>
-        <div class="aya">227 آية</div></a
-      >
-      <a href="sura.html?id=27" class="hikl"
-        >النمل
-        <div class="o-h">27</div>
-        <div class="aya">93 آية</div></a
-      >
-      <a href="sura.html?id=28" class="hikl"
-        >القصص
-        <div class="o-h">28</div>
-        <div class="aya">88 آية</div></a
-      >
-      <a href="sura.html?id=29" class="hikl"
-        >العنكبوت
-        <div class="o-h">29</div>
-        <div class="aya">69 آية</div></a
-      >
-      <a href="sura.html?id=30" class="hikl"
-        >الروم
-        <div class="o-h">30</div>
-        <div class="aya">60 آية</div></a
-      >
-      <a href="sura.html?id=31" class="hikl"
-        >لقمان
-        <div class="o-h">31</div>
-        <div class="aya">34 آية</div></a
-      >
-      <a href="sura.html?id=32" class="hikl"
-        >السجدة
-        <div class="o-h">32</div>
-        <div class="aya">30 آية</div></a
-      >
-      <a href="sura.html?id=33" class="hikl"
-        >الأحزاب
-        <div class="o-h">33</div>
-        <div class="aya">73 آية</div></a
-      >
-      <a href="sura.html?id=34" class="hikl"
-        >سبأ
-        <div class="o-h">34</div>
-        <div class="aya">54 آية</div></a
-      >
-      <a href="sura.html?id=35" class="hikl"
-        >فاطر
-        <div class="o-h">35</div>
-        <div class="aya">45 آية</div></a
-      >
-      <a href="sura.html?id=36" class="hikl"
-        >يس
-        <div class="o-h">36</div>
-        <div class="aya">83 آية</div></a
-      >
-      <a href="sura.html?id=37" class="hikl"
-        >الصافات
-        <div class="o-h">37</div>
-        <div class="aya">182 آية</div></a
-      >
-      <a href="sura.html?id=38" class="hikl"
-        >ص
-        <div class="o-h">38</div>
-        <div class="aya">88 آية</div></a
-      >
-      <a href="sura.html?id=39" class="hikl"
-        >الزمر
-        <div class="o-h">39</div>
-        <div class="aya">75 آية</div></a
-      >
-      <a href="sura.html?id=40" class="hikl"
-        >غافر
-        <div class="o-h">40</div>
-        <div class="aya">85 آية</div></a
-      >
-      <a href="sura.html?id=41" class="hikl"
-        >فصلت
-        <div class="o-h">41</div>
-        <div class="aya">54 آية</div></a
-      >
-      <a href="sura.html?id=42" class="hikl"
-        >الشورى
-        <div class="o-h">42</div>
-        <div class="aya">53 آية</div></a
-      >
-      <a href="sura.html?id=43" class="hikl"
-        >الزخرف
-        <div class="o-h">43</div>
-        <div class="aya">89 آية</div></a
-      >
-      <a href="sura.html?id=44" class="hikl"
-        >الدخان
-        <div class="o-h">44</div>
-        <div class="aya">59 آية</div></a
-      >
-      <a href="sura.html?id=45" class="hikl"
-        >الجاثية
-        <div class="o-h">45</div>
-        <div class="aya">37 آية</div></a
-      >
-      <a href="sura.html?id=46" class="hikl"
-        >الأحقاف
-        <div class="o-h">46</div>
-        <div class="aya">35 آية</div></a
-      >
-      <a href="sura.html?id=47" class="hikl"
-        >محمد
-        <div class="o-h">47</div>
-        <div class="aya">38 آية</div></a
-      >
-      <a href="sura.html?id=48" class="hikl"
-        >الفتح
-        <div class="o-h">48</div>
-        <div class="aya">29 آية</div></a
-      >
-      <a href="sura.html?id=49" class="hikl"
-        >الحجرات
-        <div class="o-h">49</div>
-        <div class="aya">18 آية</div></a
-      >
-      <a href="sura.html?id=50" class="hikl"
-        >ق
-        <div class="o-h">50</div>
-        <div class="aya">45 آية</div></a
-      >
-      <a href="sura.html?id=51" class="hikl"
-        >الذاريات
-        <div class="o-h">51</div>
-        <div class="aya">60 آية</div></a
-      >
-      <a href="sura.html?id=52" class="hikl"
-        >الطور
-        <div class="o-h">52</div>
-        <div class="aya">49 آية</div></a
-      >
-      <a href="sura.html?id=53" class="hikl"
-        >النجم
-        <div class="o-h">53</div>
-        <div class="aya">62 آية</div></a
-      >
-      <a href="sura.html?id=54" class="hikl"
-        >القمر
-        <div class="o-h">54</div>
-        <div class="aya">55 آية</div></a
-      >
-      <a href="sura.html?id=55" class="hikl"
-        >الرحمن
-        <div class="o-h">55</div>
-        <div class="aya">78 آية</div></a
-      >
-      <a href="sura.html?id=56" class="hikl"
-        >الواقعة
-        <div class="o-h">56</div>
-        <div class="aya">96 آية</div></a
-      >
-      <a href="sura.html?id=57" class="hikl"
-        >الحديد
-        <div class="o-h">57</div>
-        <div class="aya">29 آية</div></a
-      >
-      <a href="sura.html?id=58" class="hikl"
-        >المجادلة
-        <div class="o-h">58</div>
-        <div class="aya">22 آية</div></a
-      >
-      <a href="sura.html?id=59" class="hikl"
-        >الحشر
-        <div class="o-h">59</div>
-        <div class="aya">24 آية</div></a
-      >
-      <a href="sura.html?id=60" class="hikl"
-        >الممتحنة
-        <div class="o-h">60</div>
-        <div class="aya">13 آية</div></a
-      >
-      <a href="sura.html?id=61" class="hikl"
-        >الصف
-        <div class="o-h">61</div>
-        <div class="aya">14 آية</div></a
-      >
-      <a href="sura.html?id=62" class="hikl"
-        >الجمعة
-        <div class="o-h">62</div>
-        <div class="aya">11 آية</div></a
-      >
-      <a href="sura.html?id=63" class="hikl"
-        >المنافقون
-        <div class="o-h">63</div>
-        <div class="aya">11 آية</div></a
-      >
-      <a href="sura.html?id=64" class="hikl"
-        >التغابن
-        <div class="o-h">64</div>
-        <div class="aya">18 آية</div></a
-      >
-      <a href="sura.html?id=65" class="hikl"
-        >الطلاق
-        <div class="o-h">65</div>
-        <div class="aya">12 آية</div></a
-      >
-      <a href="sura.html?id=66" class="hikl"
-        >التحريم
-        <div class="o-h">66</div>
-        <div class="aya">12 آية</div></a
-      >
-      <a href="sura.html?id=67" class="hikl"
-        >الملك
-        <div class="o-h">67</div>
-        <div class="aya">30 آية</div></a
-      >
-      <a href="sura.html?id=68" class="hikl"
-        >القلم
-        <div class="o-h">68</div>
-        <div class="aya">52 آية</div></a
-      >
-      <a href="sura.html?id=69" class="hikl"
-        >الحاقة
-        <div class="o-h">69</div>
-        <div class="aya">52 آية</div></a
-      >
-      <a href="sura.html?id=70" class="hikl"
-        >المعارج
-        <div class="o-h">70</div>
-        <div class="aya">44 آية</div></a
-      >
-      <a href="sura.html?id=71" class="hikl"
-        >نوح
-        <div class="o-h">71</div>
-        <div class="aya">28 آية</div></a
-      >
-      <a href="sura.html?id=72" class="hikl"
-        >الجن
-        <div class="o-h">72</div>
-        <div class="aya">28 آية</div></a
-      >
-      <a href="sura.html?id=73" class="hikl"
-        >المزمل
-        <div class="o-h">73</div>
-        <div class="aya">20 آية</div></a
-      >
-      <a href="sura.html?id=74" class="hikl"
-        >المدثر
-        <div class="o-h">74</div>
-        <div class="aya">56 آية</div></a
-      >
-      <a href="sura.html?id=75" class="hikl"
-        >القيامة
-        <div class="o-h">75</div>
-        <div class="aya">40 آية</div></a
-      >
-      <a href="sura.html?id=76" class="hikl"
-        >الإنسان
-        <div class="o-h">76</div>
-        <div class="aya">31 آية</div></a
-      >
-      <a href="sura.html?id=77" class="hikl"
-        >المرسلات
-        <div class="o-h">77</div>
-        <div class="aya">50 آية</div></a
-      >
-      <a href="sura.html?id=78" class="hikl"
-        >النبأ
-        <div class="o-h">78</div>
-        <div class="aya">40 آية</div></a
-      >
-      <a href="sura.html?id=79" class="hikl"
-        >النازعات
-        <div class="o-h">79</div>
-        <div class="aya">46 آية</div></a
-      >
-      <a href="sura.html?id=80" class="hikl"
-        >عبس
-        <div class="o-h">80</div>
-        <div class="aya">42 آية</div></a
-      >
-      <a href="sura.html?id=81" class="hikl"
-        >التكوير
-        <div class="o-h">81</div>
-        <div class="aya">29 آية</div></a
-      >
-      <a href="sura.html?id=82" class="hikl"
-        >الإنفطار
-        <div class="o-h">82</div>
-        <div class="aya">19 آية</div></a
-      >
-      <a href="sura.html?id=83" class="hikl"
-        >المطففين
-        <div class="o-h">83</div>
-        <div class="aya">36 آية</div></a
-      >
-      <a href="sura.html?id=84" class="hikl"
-        >الانشقاق
-        <div class="o-h">84</div>
-        <div class="aya">25 آية</div></a
-      >
-      <a href="sura.html?id=85" class="hikl"
-        >البروج
-        <div class="o-h">85</div>
-        <div class="aya">22 آية</div></a
-      >
-      <a href="sura.html?id=86" class="hikl"
-        >الطارق
-        <div class="o-h">86</div>
-        <div class="aya">17 آية</div></a
-      >
-      <a href="sura.html?id=87" class="hikl"
-        >الأعلى
-        <div class="o-h">87</div>
-        <div class="aya">19 آية</div></a
-      >
-      <a href="sura.html?id=88" class="hikl"
-        >الغاشية
-        <div class="o-h">88</div>
-        <div class="aya">26 آية</div></a
-      >
-      <a href="sura.html?id=89" class="hikl"
-        >الفجر
-        <div class="o-h">89</div>
-        <div class="aya">30 آية</div></a
-      >
-      <a href="sura.html?id=90" class="hikl"
-        >البلد
-        <div class="o-h">90</div>
-        <div class="aya">20 آية</div></a
-      >
-      <a href="sura.html?id=91" class="hikl"
-        >الشمس
-        <div class="o-h">91</div>
-        <div class="aya">15 آية</div></a
-      >
-      <a href="sura.html?id=92" class="hikl"
-        >الليل
-        <div class="o-h">92</div>
-        <div class="aya">21 آية</div></a
-      >
-      <a href="sura.html?id=93" class="hikl"
-        >الضحى
-        <div class="o-h">93</div>
-        <div class="aya">11 آية</div></a
-      >
-      <a href="sura.html?id=94" class="hikl"
-        >الشرح
-        <div class="o-h">94</div>
-        <div class="aya">8 آيات</div></a
-      >
-      <a href="sura.html?id=95" class="hikl"
-        >التين
-        <div class="o-h">95</div>
-        <div class="aya">8 آيات</div></a
-      >
-      <a href="sura.html?id=96" class="hikl"
-        >العلق
-        <div class="o-h">96</div>
-        <div class="aya">19 آية</div></a
-      >
-      <a href="sura.html?id=97" class="hikl"
-        >القدر
-        <div class="o-h">97</div>
-        <div class="aya">5 آيات</div></a
-      >
-      <a href="sura.html?id=98" class="hikl"
-        >البينة
-        <div class="o-h">98</div>
-        <div class="aya">8 آيات</div></a
-      >
-      <a href="sura.html?id=99" class="hikl"
-        >الزلزلة
-        <div class="o-h">99</div>
-        <div class="aya">8 آيات</div></a
-      >
-      <a href="sura.html?id=100" class="hikl"
-        >العاديات
-        <div class="o-h">100</div>
-        <div class="aya">11 آية</div></a
-      >
-      <a href="sura.html?id=101" class="hikl"
-        >القارعة
-        <div class="o-h">101</div>
-        <div class="aya">11 آية</div></a
-      >
-      <a href="sura.html?id=102" class="hikl"
-        >التكاثر
-        <div class="o-h">102</div>
-        <div class="aya">8 آيات</div></a
-      >
-      <a href="sura.html?id=103" class="hikl"
-        >العصر
-        <div class="o-h">103</div>
-        <div class="aya">3 آيات</div></a
-      >
-      <a href="sura.html?id=104" class="hikl"
-        >الهمزة
-        <div class="o-h">104</div>
-        <div class="aya">9 آيات</div></a
-      >
-      <a href="sura.html?id=105" class="hikl"
-        >الفيل
-        <div class="o-h">105</div>
-        <div class="aya">5 آيات</div></a
-      >
-      <a href="sura.html?id=106" class="hikl"
-        >قريش
-        <div class="o-h">106</div>
-        <div class="aya">4 آيات</div></a
-      >
-      <a href="sura.html?id=107" class="hikl"
-        >الماعون
-        <div class="o-h">107</div>
-        <div class="aya">7 آيات</div></a
-      >
-      <a href="sura.html?id=108" class="hikl"
-        >الكوثر
-        <div class="o-h">108</div>
-        <div class="aya">3 آيات</div></a
-      >
-      <a href="sura.html?id=109" class="hikl"
-        >الكافرون
-        <div class="o-h">109</div>
-        <div class="aya">6 آيات</div></a
-      >
-      <a href="sura.html?id=110" class="hikl"
-        >النصر
-        <div class="o-h">110</div>
-        <div class="aya">3 آيات</div></a
-      >
-      <a href="sura.html?id=111" class="hikl"
-        >المسد
-        <div class="o-h">111</div>
-        <div class="aya">5 آيات</div></a
-      >
-      <a href="sura.html?id=112" class="hikl"
-        >الإخلاص
-        <div class="o-h">112</div>
-        <div class="aya">4 آيات</div></a
-      >
-      <a href="sura.html?id=113" class="hikl"
-        >الفلق
-        <div class="o-h">113</div>
-        <div class="aya">5 آيات</div></a
-      >
-      <a href="sura.html?id=114" class="hikl"
-        >الناس
-        <div class="o-h">114</div>
-        <div class="aya">6 آيات</div></a
-      >
-    </div>
 
-    <script>
-      const input = document.querySelector("input");
-      const suras = document.querySelectorAll(".hikl");
-
-      input.addEventListener("input", function () {
-        const search = this.value.trim();
-
-        suras.forEach(function (sura) {
-          const name = sura.childNodes[0].textContent.trim();
-          const number = sura.querySelector(".o-h").textContent.trim();
-
-          if (
-            name.includes(search) ||
-            number.includes(search) ||
-            search === ""
-          ) {
-            sura.style.display = "inline-flex";
-          } else {
-            sura.style.display = "none";
-          }
-        });
-      });
-    </script>
-    <script>
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        suras.forEach((sura) => {
-          function onPointerMove(event) {
-            const bounds = sura.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width;
-            const y = (event.clientY - bounds.top) / bounds.height;
-            // زوايا ميلان ثلاثية الأبعاد واضحة ومتوازنة
-            const tiltX = (0.5 - y) * 16;
-            const tiltY = (x - 0.5) * 16;
-
-            sura.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
-            sura.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
-            sura.style.setProperty("--glow-x", `${(x * 100).toFixed(1)}%`);
-            sura.style.setProperty("--glow-y", `${(y * 100).toFixed(1)}%`);
-            sura.classList.add("is-tilting");
-          }
-
-          function onPointerReset() {
-            sura.style.removeProperty("--tilt-x");
-            sura.style.removeProperty("--tilt-y");
-            sura.style.removeProperty("--glow-x");
-            sura.style.removeProperty("--glow-y");
-            sura.classList.remove("is-tilting");
-          }
-
-          sura.addEventListener("pointermove", onPointerMove, { passive: true });
-          sura.addEventListener("pointerdown", onPointerMove, { passive: true });
-          sura.addEventListener("pointerleave", onPointerReset);
-          sura.addEventListener("pointerup", onPointerReset);
-          sura.addEventListener("pointercancel", onPointerReset);
-        });
-      }
-    </script>
-      <!-- Multi-Bookmarks Modal (يفتح فقط إذا كان هناك أكثر من آية محفوظة) -->
-      <div class="bookmarks-modal-backdrop" id="indexBookmarksModal">
-        <div class="bookmarks-modal" role="dialog" aria-label="الآيات المحفوظة">
-          <div class="bookmarks-modal-head">
-            <span class="bookmarks-modal-title">
-              <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
-              <span>الآيات المحفوظة</span>
+        <div class="sidebar-footer">
+          <button type="button" class="profile-btn" id="sidebarAuthBtn">
+            <span class="profile-avatar" id="sidebarAvatar">؟</span>
+            <span class="profile-meta">
+              <strong id="sidebarUserName">تسجيل الدخول</strong>
+              <small id="sidebarSyncStatus">حفظ محلي فقط</small>
             </span>
-            <button
-              type="button"
-              class="bookmarks-close-btn"
-              id="closeIndexBookmarksBtn"
-              aria-label="إغلاق"
-            >
-              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            <span class="sync-dot" id="sidebarSyncDot"></span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Collapsed Rail (Desktop) -->
+      <aside class="sidebar-rail" id="sidebarRail">
+        <button type="button" class="rail-btn rail-brand-btn" id="railExpandBtn" title="فتح القائمة" aria-label="فتح القائمة">
+          <img src="images/Quran.png?v=4" alt="القرآن" />
+        </button>
+        <button type="button" class="rail-btn active" data-view="all" title="جميع السور" aria-label="جميع السور">
+          <i class="bi bi-grid-fill"></i>
+        </button>
+        <button type="button" class="rail-btn" data-view="bookmarks" title="المحفوظات" aria-label="المحفوظات">
+          <i class="bi bi-bookmark-fill"></i>
+        </button>
+        <button type="button" class="rail-btn" id="railSearchBtn" title="بحث عن سورة" aria-label="بحث عن سورة">
+          <i class="bi bi-search"></i>
+        </button>
+        <button type="button" class="rail-btn rail-auth-btn" id="railAuthBtn" title="الحساب والمزامنة" aria-label="الحساب والمزامنة">
+          <span class="profile-avatar small" id="railAvatar">؟</span>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <!-- Mobile Topbar -->
+        <header class="mobile-topbar">
+          <button type="button" class="mobile-icon-btn" id="mobileMenuBtn" aria-label="القائمة">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="mobile-title">القرآن الكريم</span>
+          <button type="button" class="mobile-icon-btn" id="mobileAuthBtn" aria-label="الحساب">
+            <span class="profile-avatar small" id="mobileAvatar">؟</span>
+          </button>
+        </header>
+
+        <div class="content-body" id="contentBody">
+          <!-- Clean Top Bar / Search Hero -->
+          <section class="mushaf-header">
+            <div class="mushaf-title-row">
+              <div>
+                <h1 class="mushaf-title" id="viewTitle">المصحف الشريف</h1>
+                <p class="mushaf-subtitle" id="viewSubtitle">114 سورة • قراءة واستماع مع حفظ ومزامنة تلقائية</p>
+              </div>
+              <a href="#" class="resume-pill" id="resumeBookmarkPill" hidden>
+                <i class="bi bi-bookmark-fill"></i>
+                <span id="resumeBookmarkText">متابعة القراءة</span>
+              </a>
+            </div>
+
+            <div class="mushaf-controls">
+              <div class="search-wrap">
+                <i class="bi bi-search search-icon"></i>
+                <input
+                  type="search"
+                  id="surahSearchInput"
+                  class="search-input"
+                  placeholder="ابحث عن سورة بالاسم أو الرقم..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="view-tabs">
+                <button type="button" class="tab-pill active" data-view="all">الكل (114)</button>
+                <button type="button" class="tab-pill" data-view="bookmarks">المحفوظات (<span id="tabBookmarksCount">0</span>)</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 114 Surahs Grid -->
+          <section class="surahs-grid" id="surahsGrid" aria-label="سور القرآن الكريم"></section>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="bi bi-bookmark"></i>
+            <h3>لا توجد نتائج</h3>
+            <p>جرّب البحث باسم سورة آخر أو احفظ آية من داخل السورة لتظهر هنا.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Auth & Cloud Sync Modal (Same Firebase Account as Codev Note) -->
+    <div class="modal-backdrop" id="authModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-header">
+          <h3 id="authModalTitle">الحساب والمزامنة السحابية</h3>
+          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="إغلاق">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="authSignedOutView">
+          <p class="modal-desc">سجّل الدخول بنفس حساب <strong>Codev Note</strong> لمزامنة الآيات المحفوظة وإعدادات القراءة تلقائيًا بين الموبايل والكمبيوتر.</p>
+
+          <button type="button" class="google-btn" id="googleSignInBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.09 14.97 0 12 0 7.31 0 3.25 2.69 1.25 6.61l3.66 2.84C5.77 6.86 8.63 5 12 5z"/>
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.95 3.71-8.7z"/>
+              <path fill="#FBBC05" d="M4.91 14.55c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09L1.25 7.53C.45 9.13 0 10.94 0 12.46s.45 3.33 1.25 4.93l3.66-2.84z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.71-2.88c-1.08.72-2.45 1.16-4.22 1.16-3.37 0-6.23-1.86-7.09-4.45l-3.66 2.84C3.25 21.31 7.31 24 12 24z"/>
+            </svg>
+            <span>المتابعة باستخدام Google</span>
+          </button>
+
+          <div class="auth-divider"><span>أو بالبريد الإلكتروني</span></div>
+
+          <form id="emailAuthForm" class="auth-form">
+            <input type="email" id="authEmailInput" class="auth-input" placeholder="البريد الإلكتروني" required />
+            <input type="password" id="authPasswordInput" class="auth-input" placeholder="كلمة المرور" required />
+            <div class="auth-error" id="authErrorMsg" hidden></div>
+            <div class="auth-form-actions">
+              <button type="submit" class="primary-btn" id="emailSignInBtn">تسجيل الدخول</button>
+              <button type="button" class="secondary-btn" id="emailSignUpBtn">إنشاء حساب</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="authSignedInView" hidden>
+          <div class="account-card">
+            <span class="profile-avatar large" id="modalAvatar">H</span>
+            <div class="account-info">
+              <strong id="modalUserName">User</strong>
+              <small id="modalUserEmail">email@example.com</small>
+              <span class="sync-pill" id="modalSyncBadge">متزامن تلقائيًا</span>
+            </div>
+          </div>
+          <div class="account-actions">
+            <button type="button" class="secondary-btn" id="forceSyncBtn">
+              <i class="fa-solid fa-rotate"></i>
+              <span>مزامنة الآن</span>
+            </button>
+            <button type="button" class="danger-btn" id="signOutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>تسجيل الخروج</span>
             </button>
           </div>
-          <div class="bookmarks-modal-list" id="indexBookmarksList"></div>
         </div>
       </div>
+    </div>
 
-      <script>
-      (function () {
-        const pill = document.getElementById("resumeBookmarkPill");
-        const text = document.getElementById("resumeBookmarkText");
-        const modal = document.getElementById("indexBookmarksModal");
-        const listEl = document.getElementById("indexBookmarksList");
-        const closeBtn = document.getElementById("closeIndexBookmarksBtn");
-
-        function loadBookmarksList() {
-          try {
-            const raw = JSON.parse(
-              localStorage.getItem("quran-bookmarks-list") || "null",
-            );
-            if (Array.isArray(raw) && raw.length > 0) return raw;
-            const last = JSON.parse(
-              localStorage.getItem("quran-last-bookmark") || "null",
-            );
-            if (last && last.surahId && last.ayahNumber) return [last];
-          } catch (e) {}
-          return [];
-        }
-
-        function saveBookmarksList(arr) {
-          localStorage.setItem("quran-bookmarks-list", JSON.stringify(arr));
-          if (arr.length > 0) {
-            localStorage.setItem("quran-last-bookmark", JSON.stringify(arr[0]));
-          } else {
-            localStorage.removeItem("quran-last-bookmark");
-          }
-        }
-
-        function renderIndexBookmarks() {
-          const list = loadBookmarksList();
-          if (!pill || !text) return;
-          if (list.length === 0) {
-            pill.style.display = "none";
-            if (modal) modal.classList.remove("open");
-            return;
-          }
-          pill.style.display = "inline-flex";
-          if (list.length === 1) {
-            const b = list[0];
-            pill.href = `sura.html?id=${b.surahId}&ayah=${b.ayahNumber}`;
-            text.textContent = `متابعة القراءة: سورة ${b.surahName} — الآية ${b.ayahNumber}`;
-          } else {
-            pill.href = "#bookmarks";
-            text.textContent = `الآيات المحفوظة (${list.length})`;
-          }
-
-          if (listEl) {
-            listEl.innerHTML = "";
-            list.forEach((b) => {
-              const row = document.createElement("div");
-              row.className = "bookmark-item-row";
-
-              const link = document.createElement("a");
-              link.className = "bookmark-item-link";
-              link.href = `sura.html?id=${b.surahId}&ayah=${b.ayahNumber}`;
-
-              const meta = document.createElement("span");
-              meta.className = "bookmark-item-meta";
-              meta.textContent = `سورة ${b.surahName} — الآية ${b.ayahNumber}`;
-              link.appendChild(meta);
-
-              if (b.snippet) {
-                const snip = document.createElement("span");
-                snip.className = "bookmark-item-snippet";
-                snip.textContent = b.snippet;
-                link.appendChild(snip);
-              }
-
-              const delBtn = document.createElement("button");
-              delBtn.type = "button";
-              delBtn.className = "bookmark-del-btn";
-              delBtn.title = "حذف";
-              delBtn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
-              delBtn.addEventListener("click", () => {
-                const updated = loadBookmarksList().filter(
-                  (item) =>
-                    !(
-                      item.surahId === b.surahId &&
-                      item.ayahNumber === b.ayahNumber
-                    ),
-                );
-                saveBookmarksList(updated);
-                renderIndexBookmarks();
-              });
-
-              row.appendChild(link);
-              row.appendChild(delBtn);
-              listEl.appendChild(row);
-            });
-          }
-        }
-
-        if (pill) {
-          pill.addEventListener("click", (e) => {
-            const list = loadBookmarksList();
-            if (list.length > 1 && modal) {
-              e.preventDefault();
-              renderIndexBookmarks();
-              modal.classList.add("open");
-            }
-          });
-        }
-
-        if (closeBtn && modal) {
-          closeBtn.addEventListener("click", () =>
-            modal.classList.remove("open"),
-          );
-          modal.addEventListener("click", (e) => {
-            if (e.target === modal) modal.classList.remove("open");
-          });
-        }
-
-        renderIndexBookmarks();
-      })();
-    </script>
-    <!-- Floating Scroll-to-Top Button -->
-    <button
-      type="button"
-      class="scroll-top-btn"
-      id="scrollTopBtn"
-      title="العودة لأعلى الصفحة"
-      aria-label="العودة لأعلى الصفحة"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 5l-3.8 4.2h2.8V19h2V9.2h2.8L12 5z" />
-      </svg>
-    </button>
-
-    <script>
-      (function () {
-        const scrollTopBtn = document.getElementById("scrollTopBtn");
-        if (!scrollTopBtn) return;
-        window.addEventListener(
-          "scroll",
-          () => {
-            scrollTopBtn.classList.toggle("visible", window.scrollY > 300);
-          },
-          { passive: true },
-        );
-        scrollTopBtn.addEventListener("click", () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      })();
-    </script>
-    <script>
-      if (
-        "serviceWorker" in navigator &&
-        window.isSecureContext
-      ) {
-        navigator.serviceWorker
-          .register("./service-worker.js", { updateViaCache: "none" })
-          .catch((error) =>
-            console.error("Service worker registration failed:", error),
-          );
-      }
-    </script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+    <script src="surahs-data.js?v=1"></script>
+    <script src="firebase-quran.js?v=1"></script>
+    <script src="app.js?v=1"></script>
   </body>
-</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
-<!-- 
-يكون في حفظ لاكت رمن آيه حتى لو 10 ايات محفوظه في سوره البقره و و 10 تانيين في سوره تانيه ويكون الزرار ده وفي المربع ده في اي مكان فيه يكون اقدر ارجعهلهم و لو آيه واحده محفوظه يبقى مش يفتحلي البلاي  ليست يفتحلي الآيه مباشره لانها واحده فاهم وبس سلام شكرا جزيلا 
-وخلي دي يسطا تكون 
--->
+</html>

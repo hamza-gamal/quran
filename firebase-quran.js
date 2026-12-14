@@ -1,0 +1,254 @@
+/* Firebase Auth & Real-Time Cloud Sync for Quran (shared account with Codev Note) */
+(function () {
+  const firebaseConfig = {
+    apiKey: "AIzaSyBlXhmRckcbwsAc9uX432CEnEbDRc3k7HE",
+    authDomain: "table-hub-514616.firebaseapp.com",
+    projectId: "table-hub-514616",
+    storageBucket: "table-hub-514616.firebasestorage.app",
+    messagingSenderId: "592566520210",
+    appId: "1:592566520210:web:57bf5c0c38aa05c9b5194b"
+  };
+
+  if (typeof firebase === "undefined") {
+    console.warn("Firebase SDK not loaded; running Quran in local-only mode.");
+    return;
+  }
+
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+  const auth = app.auth();
+  const db = app.firestore();
+
+  try {
+    db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+  } catch {}
+
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
+  const quranDocRef = uid => db.collection("users").doc(uid).collection("quran").doc("state");
+
+  let currentUser = null;
+  let watchUnsub = null;
+  let isApplyingRemote = false;
+  let pushTimer = null;
+
+  function getDeviceId() {
+    let id = localStorage.getItem("quran_device_id");
+    if (!id) {
+      id = "qdev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      localStorage.setItem("quran_device_id", id);
+    }
+    return id;
+  }
+
+  function safeParse(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function readLocalQuranState() {
+    const bookmarks = safeParse("quran-bookmarks", {});
+    let bookmarksList = safeParse("quran-bookmarks-list", []);
+    const lastBookmark = safeParse("quran-last-bookmark", null);
+    if (!Array.isArray(bookmarksList)) bookmarksList = [];
+
+    if (lastBookmark && lastBookmark.surahId && lastBookmark.ayahNumber) {
+      const idx = bookmarksList.findIndex(item => Number(item.surahId) === Number(lastBookmark.surahId));
+      if (idx === -1) {
+        bookmarksList.unshift(lastBookmark);
+      } else if ((lastBookmark.updatedAt || 0) >= (bookmarksList[idx].updatedAt || 0)) {
+        bookmarksList.splice(idx, 1);
+        bookmarksList.unshift(lastBookmark);
+      }
+      localStorage.setItem("quran-bookmarks-list", JSON.stringify(bookmarksList));
+    }
+
+    return {
+      bookmarks,
+      bookmarksList,
+      lastBookmark,
+      prefs: {
+        reciter: localStorage.getItem("quran-reciter") || "abdulbasit",
+        volume: localStorage.getItem("quran-player-volume") || "1",
+        speed: localStorage.getItem("quran-playback-speed") || "1",
+        fontScale: localStorage.getItem("quran-font-scale") || "100",
+        focusMode: localStorage.getItem("quran-focus-mode") || "false",
+        repeat: localStorage.getItem("quran-player-repeat") || "false",
+        autoNext: localStorage.getItem("quran-player-auto-next") || "false",
+        autoScrollSpeed: localStorage.getItem("quran-autoscroll-speed") || "1"
+      },
+      updatedAt: Number(localStorage.getItem("quran_state_updated_at") || 0) || Date.now(),
+      deviceId: getDeviceId()
+    };
+  }
+
+  function applyRemoteState(remote) {
+    if (!remote || typeof remote !== "object") return;
+    const remoteTs = Number(remote.updatedAt || 0);
+    const localTs = Number(localStorage.getItem("quran_state_updated_at") || 0);
+    const lastRemoteTs = Number(localStorage.getItem("quran_last_remote_ts") || 0);
+    const fromOther = remote.deviceId && remote.deviceId !== getDeviceId();
+
+    if (!remoteTs || (remoteTs <= localTs && !(fromOther && remoteTs !== lastRemoteTs))) {
+      return;
+    }
+
+    isApplyingRemote = true;
+    try {
+      localStorage.setItem("quran_last_remote_ts", String(remoteTs));
+      localStorage.setItem("quran_state_updated_at", String(Math.max(localTs, remoteTs)));
+
+      if (remote.bookmarks && typeof remote.bookmarks === "object") {
+        localStorage.setItem("quran-bookmarks", JSON.stringify(remote.bookmarks));
+      }
+      if (Array.isArray(remote.bookmarksList)) {
+        localStorage.setItem("quran-bookmarks-list", JSON.stringify(remote.bookmarksList));
+      }
+      if (remote.lastBookmark && remote.lastBookmark.surahId) {
+        localStorage.setItem("quran-last-bookmark", JSON.stringify(remote.lastBookmark));
+      } else if (remote.lastBookmark === null) {
+        localStorage.removeItem("quran-last-bookmark");
+      }
+
+      if (remote.prefs && typeof remote.prefs === "object") {
+        const p = remote.prefs;
+        if (p.reciter) localStorage.setItem("quran-reciter", String(p.reciter));
+        if (p.volume != null) localStorage.setItem("quran-player-volume", String(p.volume));
+        if (p.speed != null) localStorage.setItem("quran-playback-speed", String(p.speed));
+        if (p.fontScale != null) localStorage.setItem("quran-font-scale", String(p.fontScale));
+        if (p.focusMode != null) localStorage.setItem("quran-focus-mode", String(p.focusMode));
+        if (p.repeat != null) localStorage.setItem("quran-player-repeat", String(p.repeat));
+        if (p.autoNext != null) localStorage.setItem("quran-player-auto-next", String(p.autoNext));
+        if (p.autoScrollSpeed != null) localStorage.setItem("quran-autoscroll-speed", String(p.autoScrollSpeed));
+      }
+
+      window.dispatchEvent(new CustomEvent("quran:cloud-updated", { detail: remote }));
+    } finally {
+      isApplyingRemote = false;
+    }
+  }
+
+  async function pushStateNow() {
+    if (!currentUser || isApplyingRemote) return;
+    const now = Date.now();
+    localStorage.setItem("quran_state_updated_at", String(now));
+    const state = readLocalQuranState();
+    state.updatedAt = now;
+    try {
+      await quranDocRef(currentUser.uid).set({
+        ...state,
+        serverTime: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      window.dispatchEvent(new CustomEvent("quran:sync-status", { detail: { connected: true, user: currentUser } }));
+    } catch (err) {
+      console.warn("Quran cloud sync write failed:", err);
+      window.dispatchEvent(new CustomEvent("quran:sync-status", { detail: { connected: false, user: currentUser, error: err } }));
+    }
+  }
+
+  function schedulePush(delay = 40) {
+    if (!currentUser || isApplyingRemote) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushStateNow, delay);
+  }
+
+  function startWatch(uid) {
+    if (watchUnsub) {
+      try { watchUnsub(); } catch {}
+      watchUnsub = null;
+    }
+    watchUnsub = quranDocRef(uid).onSnapshot(
+      async snap => {
+        if (snap.exists) {
+          const data = snap.data() || {};
+          if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) {
+            applyRemoteState(data);
+            const localTs = Number(localStorage.getItem("quran_state_updated_at") || 0);
+            const remoteTs = Number(data.updatedAt || 0);
+            if (localTs > remoteTs) {
+              pushStateNow();
+            }
+          }
+        } else {
+          const local = readLocalQuranState();
+          if (local.lastBookmark || Object.keys(local.bookmarks || {}).length > 0) {
+            pushStateNow();
+          }
+        }
+        window.dispatchEvent(new CustomEvent("quran:sync-status", { detail: { connected: !snap.metadata.fromCache, user: currentUser } }));
+      },
+      err => {
+        console.warn("Quran watch error:", err);
+        watchUnsub = null;
+        window.dispatchEvent(new CustomEvent("quran:sync-status", { detail: { connected: false, user: currentUser, error: err } }));
+      }
+    );
+  }
+
+  auth.onAuthStateChanged(user => {
+    currentUser = user || null;
+    if (watchUnsub) {
+      try { watchUnsub(); } catch {}
+      watchUnsub = null;
+    }
+    if (currentUser) {
+      startWatch(currentUser.uid);
+    }
+    window.dispatchEvent(new CustomEvent("quran:auth-changed", { detail: { user: currentUser } }));
+  });
+
+  window.addEventListener("online", () => {
+    if (currentUser && !watchUnsub) startWatch(currentUser.uid);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!currentUser) return;
+    if (document.hidden) {
+      if (pushTimer) {
+        clearTimeout(pushTimer);
+        pushTimer = null;
+        pushStateNow();
+      }
+    } else if (!watchUnsub) {
+      startWatch(currentUser.uid);
+    }
+  });
+
+  window.QuranCloudSync = {
+    auth,
+    getUser: () => currentUser,
+    pushState: schedulePush,
+    pushStateNow,
+    async signInWithGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      try {
+        const res = await auth.signInWithPopup(provider);
+        return res.user;
+      } catch (err) {
+        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+          await auth.signInWithRedirect(provider);
+          return null;
+        }
+        throw err;
+      }
+    },
+    async signInWithEmail(email, password) {
+      const res = await auth.signInWithEmailAndPassword(email, password);
+      return res.user;
+    },
+    async createEmailAccount(email, password, displayName) {
+      const res = await auth.createUserWithEmailAndPassword(email, password);
+      if (displayName) {
+        await res.user.updateProfile({ displayName });
+      }
+      return res.user;
+    },
+    async signOut() {
+      await auth.signOut();
+    }
+  };
+})();

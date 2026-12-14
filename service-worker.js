@@ -13,7 +13,7 @@ self.addEventListener("fetch", (event) => {
   if (
     request.method === "GET" &&
     url.origin === self.location.origin &&
-    (request.mode === "navigate" || url.pathname.endsWith(".css") || url.pathname.endsWith(".png"))
+    (request.mode === "navigate" || url.pathname.endsWith(".css") || url.pathname.endsWith(".js") || url.pathname.endsWith(".png"))
   ) {
     event.respondWith(fetch(request, { cache: "no-store" }));
   }
