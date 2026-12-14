@@ -641,8 +641,13 @@
 
       .settings-sep {
         height: 1px;
-        background: rgba(255, 255, 255, 0.08);
-        margin: 4px 6px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.09),
+          transparent
+        );
+        margin: 5px 10px;
       }
 
       /* Mode Segmented Control inside Settings */
@@ -948,15 +953,15 @@
       }
 
       .quran-page {
-        background: rgba(26, 12, 42, 0.86);
-        border: 1px solid rgba(239, 68, 68, 0.3);
+        background: rgba(11, 11, 12, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.07);
         border-radius: 26px;
         padding: 36px 32px 42px;
         text-align: justify;
         line-height: 2.6;
         box-shadow:
-          0 18px 45px rgba(0, 0, 0, 0.48),
-          inset 0 1px 1px rgba(255, 255, 255, 0.1);
+          0 18px 45px rgba(0, 0, 0, 0.65),
+          inset 0 1px 1px rgba(255, 255, 255, 0.06);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         position: relative;
@@ -974,15 +979,278 @@
       }
 
       .mushaf-divider {
-        width: 140px;
-        height: 2px;
+        width: 120px;
+        height: 1px;
         margin: 0 auto 22px;
         background: linear-gradient(
           90deg,
           transparent,
-          var(--primary-bright),
+          rgba(239, 68, 68, 0.35),
           transparent
         );
+      }
+
+      /* ── Skeleton Loader (هيكل التحميل اللامع) ── */
+      .skeleton-page {
+        background: rgba(11, 11, 12, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 26px;
+        padding: 38px 32px 44px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .skel-bar {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.055);
+        border-radius: 10px;
+        height: 22px;
+      }
+
+      .skel-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(100%);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.08),
+          transparent
+        );
+        animation: skeletonShimmer 1.4s infinite ease-in-out;
+      }
+
+      @keyframes skeletonShimmer {
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .skel-title {
+        width: 210px;
+        height: 36px;
+        margin: 0 auto 6px;
+        border-radius: 12px;
+      }
+
+      .skel-basmala {
+        width: 280px;
+        max-width: 78%;
+        height: 26px;
+        margin: 0 auto 14px;
+      }
+
+      .skel-line-full { width: 100%; }
+      .skel-line-92 { width: 92%; }
+      .skel-line-96 { width: 96%; }
+      .skel-line-76 { width: 76%; }
+
+      /* ── Multi-Bookmarks Counter Badge & Modal ── */
+      .nav-icon-btn {
+        position: relative;
+      }
+
+      .bookmark-count-badge {
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--primary-bright);
+        color: #ffffff;
+        font-size: 0.64rem;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .bookmark-count-badge.show {
+        display: inline-flex;
+      }
+
+      .bookmarks-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 400;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .bookmarks-modal-backdrop.open {
+        display: flex;
+      }
+
+      .bookmarks-modal {
+        width: 100%;
+        max-width: 460px;
+        max-height: 78vh;
+        background: #0c0c0c;
+        border: 1px solid rgba(239, 68, 68, 0.34);
+        border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        text-align: right;
+      }
+
+      .bookmarks-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .bookmarks-modal-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .bookmarks-modal-title svg {
+        width: 17px;
+        height: 17px;
+        fill: var(--primary-bright);
+      }
+
+      .bookmarks-head-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bookmarks-add-cur-btn {
+        padding: 5px 11px;
+        border-radius: 9px;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(220, 38, 38, 0.2);
+        color: #fff5f5;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        transition: background 0.18s ease;
+      }
+
+      .bookmarks-add-cur-btn:hover {
+        background: rgba(220, 38, 38, 0.45);
+      }
+
+      .bookmarks-close-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff5f5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bookmarks-close-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .bookmarks-close-btn:hover {
+        background: rgba(239, 68, 68, 0.3);
+      }
+
+      .bookmarks-modal-list {
+        overflow-y: auto;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bookmark-item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #141414;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .bookmark-item-row:hover {
+        background: #1a1213;
+        border-color: rgba(239, 68, 68, 0.42);
+      }
+
+      .bookmark-item-btn {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        text-align: right;
+        color: #fff5f5;
+        font-family: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .bookmark-item-meta {
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--primary-hover);
+      }
+
+      .bookmark-item-snippet {
+        font-family: "Amiri", serif;
+        font-size: 0.95rem;
+        color: rgba(255, 245, 245, 0.82);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bookmark-del-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.5);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .bookmark-del-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+      }
+
+      .bookmark-del-btn:hover {
+        background: rgba(220, 38, 38, 0.3);
+        color: #ffffff;
       }
 
       .bismillah {
@@ -1071,7 +1339,7 @@
         max-width: 870px;
         margin: 28px auto 0;
         padding: 16px 22px;
-        background: rgba(26, 12, 42, 0.78);
+        background: rgba(11, 11, 12, 0.92);
         border: 1px solid var(--card-border);
         border-radius: 20px;
         display: flex;
@@ -1079,7 +1347,7 @@
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       }
 
       .bottom-nav-btn {
@@ -1092,8 +1360,8 @@
         font-size: 0.94rem;
         padding: 10px 18px;
         border-radius: 12px;
-        background: rgba(44, 18, 68, 0.7);
-        border: 1px solid rgba(239, 68, 68, 0.32);
+        background: #141414;
+        border: 1px solid rgba(255, 255, 255, 0.08);
         transition: all 0.25s ease;
       }
 
@@ -1140,8 +1408,8 @@
         gap: 8px;
         padding: 10px 18px;
         border-radius: 14px;
-        background: rgba(16, 7, 14, 0.95);
-        border: 1px solid rgba(239, 68, 68, 0.48);
+        background: rgba(14, 14, 14, 0.96);
+        border: 1px solid rgba(239, 68, 68, 0.42);
         color: #fff5f5;
         font-size: 0.85rem;
         font-weight: 700;
@@ -1463,13 +1731,13 @@
             </div>
           </div>
 
-          <!-- زر حفظ الآية الحالية -->
+          <!-- زر الآيات المحفوظة (يفتح الآية مباشرة لو واحدة، وقائمة لو أكثر) -->
           <button
             type="button"
             class="nav-icon-btn"
             id="bookmark-ayah-btn"
-            title="حفظ الآية الحالية للعودة إليها لاحقًا"
-            aria-label="حفظ الآية الحالية"
+            title="الآيات المحفوظة"
+            aria-label="الآيات المحفوظة"
             aria-pressed="false"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" id="bookmark-btn-icon">
@@ -1477,6 +1745,7 @@
                 d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"
               />
             </svg>
+            <span class="bookmark-count-badge" id="bookmark-count-badge"></span>
           </button>
 
           <!-- زر ترس الإعدادات الشاملة -->
@@ -1582,6 +1851,7 @@
                   <option value="minshawi">الشيخ محمد صديق المنشاوي</option>
                   <option value="maher">الشيخ ماهر المعيقلي</option>
                   <option value="yasser">الشيخ ياسر الدوسري</option>
+                  <option value="ahmadkaseb">الشيخ أحمد كاسب</option>
                 </select>
               </div>
 
@@ -1841,9 +2111,20 @@
       </div>
     </div>
 
-    <!-- ── Pure Mushaf Page Container ── -->
+    <!-- ── Pure Mushaf Page Container (with Skeleton Loader) ── -->
     <main class="ayat-container" id="ayat-container">
-      <p class="loading">جاري تحميل آيات السورة الكريمة...</p>
+      <div class="skeleton-page" aria-busy="true" aria-label="جاري تحميل آيات السورة">
+        <div class="skel-bar skel-title"></div>
+        <div class="mushaf-divider"></div>
+        <div class="skel-bar skel-basmala"></div>
+        <div class="skel-bar skel-line-full"></div>
+        <div class="skel-bar skel-line-96"></div>
+        <div class="skel-bar skel-line-full"></div>
+        <div class="skel-bar skel-line-92"></div>
+        <div class="skel-bar skel-line-full"></div>
+        <div class="skel-bar skel-line-96"></div>
+        <div class="skel-bar skel-line-76"></div>
+      </div>
     </main>
 
     <!-- ── Bottom Surah Navigation Footer ── -->
@@ -1888,6 +2169,44 @@
         <path d="M12 5l-3.8 4.2h2.8V19h2V9.2h2.8L12 5z" />
       </svg>
     </button>
+
+    <!-- ── Multi-Bookmarks Modal (يفتح فقط عند وجود أكثر من آية محفوظة) ── -->
+    <div class="bookmarks-modal-backdrop" id="suraBookmarksModal">
+      <div class="bookmarks-modal" role="dialog" aria-label="الآيات المحفوظة">
+        <div class="bookmarks-modal-head">
+          <span class="bookmarks-modal-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"
+              />
+            </svg>
+            <span>الآيات المحفوظة</span>
+          </span>
+          <div class="bookmarks-head-actions">
+            <button
+              type="button"
+              class="bookmarks-add-cur-btn"
+              id="bookmarkSaveCurrentBtn"
+            >
+              + حفظ الآية الحالية
+            </button>
+            <button
+              type="button"
+              class="bookmarks-close-btn"
+              id="closeSuraBookmarksBtn"
+              aria-label="إغلاق"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="bookmarks-modal-list" id="suraBookmarksList"></div>
+      </div>
+    </div>
 
     <!-- ── Subtle Toast Notification ── -->
     <div class="quran-toast" id="quran-toast" role="status" aria-live="polite">
@@ -1949,6 +2268,11 @@
           name: "الشيخ ياسر الدوسري",
           ayahPath: "Yasser_Ad-Dussary_128kbps",
           fullPath: "yasser_ad-dussary",
+        },
+        ahmadkaseb: {
+          name: "الشيخ أحمد كاسب",
+          ayahPath: null,
+          fullUrl: (sNum) => `https://archive.org/download/Ahmad-Kaseb/${sNum}.mp3`,
         },
       };
 
@@ -2250,6 +2574,13 @@
         clearAyahPreloads();
         updateToggleStates();
         const wasPlaying = !activeAudio.paused;
+        if (!RECITERS[val].ayahPath) {
+          fullSurahMode = true;
+          syncModeUi();
+          loadFullSurah(wasPlaying);
+          showToast(`${RECITERS[val].name} (سورة كاملة)`);
+          return;
+        }
         if (fullSurahMode) {
           loadFullSurah(wasPlaying);
         } else {
@@ -2421,6 +2752,10 @@
       }
 
       modeAyahBtn.addEventListener("click", () => {
+        if (!RECITERS[currentReciterKey]?.ayahPath) {
+          showToast("هذا القارئ متاح بتلاوة السورة كاملة فقط");
+          return;
+        }
         if (!fullSurahMode) return;
         fullSurahMode = false;
         syncModeUi();
@@ -2434,111 +2769,229 @@
         loadFullSurah(true);
       });
 
-      // ── Bookmarks (حفظ الآية للعودة إليها لاحقًا) ──
-      function getBookmarksMap() {
+      // ── Multi-Ayah Bookmarks (حفظ أي عدد من الآيات في أي سورة + انتقال مباشر لو آية واحدة) ──
+      const bookmarkCountBadge = document.getElementById("bookmark-count-badge");
+      const suraBookmarksModal = document.getElementById("suraBookmarksModal");
+      const suraBookmarksList = document.getElementById("suraBookmarksList");
+      const closeSuraBookmarksBtn = document.getElementById("closeSuraBookmarksBtn");
+      const bookmarkSaveCurrentBtn = document.getElementById("bookmarkSaveCurrentBtn");
+
+      function getBookmarksList() {
         try {
-          return JSON.parse(localStorage.getItem("quran-bookmarks") || "{}");
+          const raw = JSON.parse(
+            localStorage.getItem("quran-bookmarks-list") || "null",
+          );
+          if (Array.isArray(raw)) return raw;
+          // ترحيل العلامات القديمة تلقائيًا
+          const oldMap = JSON.parse(
+            localStorage.getItem("quran-bookmarks") || "{}",
+          );
+          const migrated = Object.entries(oldMap).map(([sId, aNum]) => ({
+            surahId: parseInt(sId, 10),
+            surahName: SURAH_NAMES[parseInt(sId, 10) - 1] || "",
+            ayahNumber: aNum,
+            snippet: "",
+            updatedAt: Date.now(),
+          }));
+          if (migrated.length > 0) {
+            localStorage.setItem(
+              "quran-bookmarks-list",
+              JSON.stringify(migrated),
+            );
+          }
+          return migrated;
         } catch {
-          return {};
+          return [];
         }
       }
 
-      function getSavedAyahForCurrentSurah() {
-        return getBookmarksMap()[String(surahId)] || null;
+      function saveBookmarksList(list) {
+        localStorage.setItem("quran-bookmarks-list", JSON.stringify(list));
+        if (list.length > 0) {
+          localStorage.setItem("quran-last-bookmark", JSON.stringify(list[0]));
+        } else {
+          localStorage.removeItem("quran-last-bookmark");
+        }
+      }
+
+      function isAyahBookmarked(sId, aNum) {
+        return getBookmarksList().some(
+          (b) => b.surahId === sId && b.ayahNumber === aNum,
+        );
+      }
+
+      function getAyahSnippet(ayahNumber) {
+        if (!currentSurah) return "";
+        const found = currentSurah.ayahs.find(
+          (a) => a.numberInSurah === ayahNumber,
+        );
+        if (!found) return "";
+        const clean = removeBismillah(
+          found.text,
+          currentSurah.number,
+          found.numberInSurah,
+        );
+        return clean.length > 72 ? clean.slice(0, 72) + "..." : clean;
       }
 
       function saveBookmarkAyah(ayahNumber) {
-        const map = getBookmarksMap();
-        map[String(surahId)] = ayahNumber;
-        localStorage.setItem("quran-bookmarks", JSON.stringify(map));
-        const surahPlainName = SURAH_NAMES[surahId - 1] || "";
-        localStorage.setItem(
-          "quran-last-bookmark",
-          JSON.stringify({
-            surahId,
-            surahName: surahPlainName,
-            ayahNumber,
-            updatedAt: Date.now(),
-          }),
+        const list = getBookmarksList();
+        const existsIdx = list.findIndex(
+          (b) => b.surahId === surahId && b.ayahNumber === ayahNumber,
         );
+        const surahPlainName = SURAH_NAMES[surahId - 1] || "";
+        const entry = {
+          surahId,
+          surahName: surahPlainName,
+          ayahNumber,
+          snippet: getAyahSnippet(ayahNumber),
+          updatedAt: Date.now(),
+        };
+        if (existsIdx !== -1) list.splice(existsIdx, 1);
+        list.unshift(entry);
+        saveBookmarksList(list);
         syncBookmarkUI();
-        // الحفظ يتم بصمت ويظهر فقط كعلامة مرجعية على الآية نفسها.
+        window.QuranCloudSync?.pushState();
+        showToast(`تم حفظ الآية ${ayahNumber} — سورة ${surahPlainName}`);
       }
 
-      function removeBookmarkForCurrentSurah() {
-        const map = getBookmarksMap();
-        delete map[String(surahId)];
-        localStorage.setItem("quran-bookmarks", JSON.stringify(map));
-        try {
-          const last = JSON.parse(
-            localStorage.getItem("quran-last-bookmark") || "null",
-          );
-          if (last && last.surahId === surahId) {
-            localStorage.removeItem("quran-last-bookmark");
-          }
-        } catch {}
+      function removeBookmarkItem(targetSurahId, targetAyahNum) {
+        const updated = getBookmarksList().filter(
+          (b) => !(b.surahId === targetSurahId && b.ayahNumber === targetAyahNum),
+        );
+        saveBookmarksList(updated);
         syncBookmarkUI();
+        window.QuranCloudSync?.pushState();
+        if (updated.length <= 1 && suraBookmarksModal) {
+          suraBookmarksModal.classList.remove("open");
+        } else {
+          renderBookmarksModalList();
+        }
         showToast("تمت إزالة العلامة المرجعية");
       }
 
-      function syncBookmarkUI() {
-        const savedAyahNum = getSavedAyahForCurrentSurah();
-        const currentAyahNum =
-          currentSurah && currentSurah.ayahs[currentAyaIndex]
-            ? currentSurah.ayahs[currentAyaIndex].numberInSurah
-            : 1;
+      function jumpToBookmarkItem(b) {
+        if (suraBookmarksModal) suraBookmarksModal.classList.remove("open");
+        if (b.surahId === surahId && currentSurah) {
+          const targetIdx = currentSurah.ayahs.findIndex(
+            (a) => a.numberInSurah === b.ayahNumber,
+          );
+          if (targetIdx !== -1) {
+            if (fullSurahMode && RECITERS[currentReciterKey]?.ayahPath) {
+              fullSurahMode = false;
+              syncModeUi();
+            }
+            if (!fullSurahMode) loadAudioAyah(targetIdx, false);
+            const el = document.querySelector(
+              `.aya-span[data-index="${targetIdx}"]`,
+            );
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        } else {
+          window.location.href = `sura.html?id=${b.surahId}&ayah=${b.ayahNumber}`;
+        }
+      }
 
-        bookmarkAyahBtn.classList.toggle("active", Boolean(savedAyahNum));
-        bookmarkAyahBtn.setAttribute(
-          "aria-pressed",
-          String(savedAyahNum === currentAyahNum),
-        );
-        bookmarkBtnIcon.innerHTML = savedAyahNum
+      function renderBookmarksModalList() {
+        if (!suraBookmarksList) return;
+        const list = getBookmarksList();
+        suraBookmarksList.innerHTML = "";
+        list.forEach((b) => {
+          const row = document.createElement("div");
+          row.className = "bookmark-item-row";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bookmark-item-btn";
+          btn.addEventListener("click", () => jumpToBookmarkItem(b));
+
+          const meta = document.createElement("span");
+          meta.className = "bookmark-item-meta";
+          meta.textContent = `سورة ${b.surahName} — الآية ${b.ayahNumber}`;
+          btn.appendChild(meta);
+
+          if (b.snippet) {
+            const snip = document.createElement("span");
+            snip.className = "bookmark-item-snippet";
+            snip.textContent = b.snippet;
+            btn.appendChild(snip);
+          }
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "bookmark-del-btn";
+          del.title = "حذف";
+          del.innerHTML =
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+          del.addEventListener("click", () =>
+            removeBookmarkItem(b.surahId, b.ayahNumber),
+          );
+
+          row.appendChild(btn);
+          row.appendChild(del);
+          suraBookmarksList.appendChild(row);
+        });
+      }
+
+      function syncBookmarkUI() {
+        const list = getBookmarksList();
+        const hasAny = list.length > 0;
+
+        bookmarkAyahBtn.classList.toggle("active", hasAny);
+        bookmarkAyahBtn.setAttribute("aria-pressed", String(hasAny));
+        bookmarkBtnIcon.innerHTML = hasAny
           ? '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>'
           : '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"/>';
 
-        if (savedAyahNum) {
-          bookmarkBannerText.textContent = `الآية المحفوظة: الآية ${savedAyahNum}`;
-          bookmarkBanner.classList.remove("visible");
-        } else {
-          bookmarkBanner.classList.remove("visible");
+        if (bookmarkCountBadge) {
+          bookmarkCountBadge.textContent = String(list.length);
+          bookmarkCountBadge.classList.toggle("show", list.length > 1);
         }
+
+        if (bookmarkBanner) bookmarkBanner.classList.remove("visible");
 
         document.querySelectorAll(".aya-span").forEach((el) => {
           const aNum = parseInt(el.dataset.ayahNumber, 10);
-          el.classList.toggle("bookmarked-aya", savedAyahNum === aNum);
+          el.classList.toggle("bookmarked-aya", isAyahBookmarked(surahId, aNum));
         });
       }
 
       bookmarkAyahBtn.addEventListener("click", () => {
-        if (!currentSurah) return;
-        const ayah = currentSurah.ayahs[currentAyaIndex];
-        if (!ayah) return;
-        if (getSavedAyahForCurrentSurah() === ayah.numberInSurah) {
-          removeBookmarkForCurrentSurah();
+        const list = getBookmarksList();
+        if (list.length === 0) {
+          if (!currentSurah) return;
+          const ayah = currentSurah.ayahs[currentAyaIndex];
+          if (ayah) saveBookmarkAyah(ayah.numberInSurah);
+        } else if (list.length === 1) {
+          // آية واحدة فقط محفوظة -> انتقال مباشر لها بدون فتح القائمة!
+          jumpToBookmarkItem(list[0]);
         } else {
-          saveBookmarkAyah(ayah.numberInSurah);
+          // أكثر من آية محفوظة -> فتح قائمة الآيات المحفوظة
+          renderBookmarksModalList();
+          if (suraBookmarksModal) suraBookmarksModal.classList.add("open");
         }
       });
 
-      bookmarkJumpBtn.addEventListener("click", () => {
-        const savedAyahNum = getSavedAyahForCurrentSurah();
-        if (!savedAyahNum || !currentSurah) return;
-        const targetIdx = currentSurah.ayahs.findIndex(
-          (a) => a.numberInSurah === savedAyahNum,
-        );
-        if (targetIdx !== -1) {
-          if (fullSurahMode) {
-            fullSurahMode = false;
-            syncModeUi();
+      if (bookmarkSaveCurrentBtn) {
+        bookmarkSaveCurrentBtn.addEventListener("click", () => {
+          if (!currentSurah) return;
+          const ayah = currentSurah.ayahs[currentAyaIndex];
+          if (ayah) {
+            saveBookmarkAyah(ayah.numberInSurah);
+            renderBookmarksModalList();
           }
-          loadAudioAyah(targetIdx, false);
-          const el = document.querySelector(`.aya-span[data-index="${targetIdx}"]`);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      });
+        });
+      }
 
-      bookmarkRemoveBtn.addEventListener("click", removeBookmarkForCurrentSurah);
+      if (closeSuraBookmarksBtn && suraBookmarksModal) {
+        closeSuraBookmarksBtn.addEventListener("click", () =>
+          suraBookmarksModal.classList.remove("open"),
+        );
+        suraBookmarksModal.addEventListener("click", (e) => {
+          if (e.target === suraBookmarksModal)
+            suraBookmarksModal.classList.remove("open");
+        });
+      }
 
       // ── Inline In-Surah Search (يفتح بجانب زر البحث في الناف بار مباشرة) ──
       function normalizeArabicChar(ch) {
@@ -2808,6 +3261,7 @@
         const sNum = String(currentSurah.number).padStart(3, "0");
         const aNum = String(ayah.numberInSurah).padStart(3, "0");
         const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
+        if (!reciter.ayahPath) return "";
         return `https://everyayah.com/data/${reciter.ayahPath}/${sNum}${aNum}.mp3`;
       }
 
@@ -2815,6 +3269,9 @@
         if (!currentSurah) return "";
         const sNum = String(currentSurah.number).padStart(3, "0");
         const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
+        if (typeof reciter.fullUrl === "function") {
+          return reciter.fullUrl(sNum);
+        }
         return `https://download.quranicaudio.com/quran/${reciter.fullPath}/${sNum}.mp3`;
       }
 
@@ -2938,12 +3395,26 @@
       audioSlots.forEach(bindAudioListeners);
 
       function initPlayer() {
+        if (!RECITERS[currentReciterKey]?.ayahPath) {
+          fullSurahMode = true;
+        }
         syncModeUi();
         updateToggleStates();
         setupMediaSession();
 
         if (fullSurahMode) {
           loadFullSurah(autoplayOnLoad);
+          if (initialAyahParam > 0 && currentSurah) {
+            const foundIdx = currentSurah.ayahs.findIndex(
+              (a) => a.numberInSurah === initialAyahParam,
+            );
+            if (foundIdx !== -1) {
+              const el = document.querySelector(
+                `.aya-span[data-index="${foundIdx}"]`,
+              );
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }
         } else {
           let startIdx = 0;
           if (initialAyahParam > 0 && currentSurah) {
@@ -3135,8 +3606,8 @@
           num.title = `انقر لحفظ الآية ${aya.numberInSurah} كعلامة مرجعية`;
           num.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (getSavedAyahForCurrentSurah() === aya.numberInSurah) {
-              removeBookmarkForCurrentSurah();
+            if (isAyahBookmarked(surahId, aya.numberInSurah)) {
+              removeBookmarkItem(surahId, aya.numberInSurah);
             } else {
               saveBookmarkAyah(aya.numberInSurah);
             }
@@ -3172,11 +3643,19 @@
         });
       }
 
+      window.addEventListener("quran:cloud-updated", () => {
+        try { syncBookmarkUI(); } catch {}
+      });
+
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker
           .register("./service-worker.js", { updateViaCache: "none" })
           .catch(() => {});
       }
     </script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-quran.js?v=1"></script>
   </body>
 </html>
