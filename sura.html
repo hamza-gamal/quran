@@ -2262,7 +2262,8 @@
         maher: {
           name: "الشيخ ماهر المعيقلي",
           ayahPath: "MaherAlMuaiqly128kbps",
-          fullPath: "maher_almuaiqly",
+          fullUrl: (sNum) =>
+            `https://cdn.mp3quran.net/audio/maher-muaiqly/r3/${sNum}.mp3`,
         },
         yasser: {
           name: "الشيخ ياسر الدوسري",
@@ -2763,6 +2764,11 @@
       });
 
       modeFullBtn.addEventListener("click", () => {
+        const reciter = RECITERS[currentReciterKey];
+        if (!reciter?.fullPath && typeof reciter?.fullUrl !== "function") {
+          showToast("هذا القارئ متاح بتلاوة آية بآية فقط");
+          return;
+        }
         if (fullSurahMode) return;
         fullSurahMode = true;
         syncModeUi();
