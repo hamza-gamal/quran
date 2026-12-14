@@ -78,7 +78,9 @@
         focusMode: localStorage.getItem("quran-focus-mode") || "false",
         repeat: localStorage.getItem("quran-player-repeat") || "false",
         autoNext: localStorage.getItem("quran-player-auto-next") || "false",
-        autoScrollSpeed: localStorage.getItem("quran-autoscroll-speed") || "1"
+        autoScrollSpeed: localStorage.getItem("quran-autoscroll-speed") || "1",
+        theme: localStorage.getItem("quran_theme") || "dark",
+        lang: localStorage.getItem("quran_lang") || "en"
       },
       updatedAt: Number(localStorage.getItem("quran_state_updated_at") || 0) || Date.now(),
       deviceId: getDeviceId()
@@ -123,6 +125,8 @@
         if (p.repeat != null) localStorage.setItem("quran-player-repeat", String(p.repeat));
         if (p.autoNext != null) localStorage.setItem("quran-player-auto-next", String(p.autoNext));
         if (p.autoScrollSpeed != null) localStorage.setItem("quran-autoscroll-speed", String(p.autoScrollSpeed));
+        if (p.theme) localStorage.setItem("quran_theme", String(p.theme));
+        if (p.lang) localStorage.setItem("quran_lang", String(p.lang));
       }
 
       window.dispatchEvent(new CustomEvent("quran:cloud-updated", { detail: remote }));

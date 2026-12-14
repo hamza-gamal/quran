@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,17 +27,17 @@
         "url": "https://hamza-gamal.github.io/quran/",
         "applicationCategory": "ReferenceApplication",
         "operatingSystem": "Web",
-        "inLanguage": ["ar", "en"],
+        "inLanguage": ["en", "ar"],
         "author": { "@type": "Person", "name": "Hamza Gamal" },
         "publisher": { "@type": "Organization", "name": "CODEV", "url": "https://hamza-gamal.github.io/codev/" }
       }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="style.css?v=17" />
+    <link rel="stylesheet" href="style.css?v=18" />
   </head>
 
-  <body class="splash-active">
+  <body class="splash-active" data-theme="dark">
     <!-- Splash Screen (from CODEV) -->
     <div class="app-splash" id="appSplash" aria-hidden="true">
       <div class="app-splash-center">
@@ -62,18 +62,17 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <div class="app-layout">
-      <!-- Sidebar (Note-style) -->
+      <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <a href="index.html" class="brand" title="القرآن الكريم">
-            <img src="images/Quran.png?v=4" alt="القرآن" class="brand-logo" />
-            <span class="brand-title">القرآن الكريم</span>
+          <a href="index.html" class="brand" title="Quran">
+            <img src="images/Quran.png?v=4" alt="Quran" class="brand-logo" />
+            <span class="brand-title" data-i18n="appName">Holy Quran</span>
           </a>
-          <button type="button" class="sidebar-toggle-btn" id="sidebarCollapseBtn" title="طي القائمة" aria-label="طي القائمة">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarCollapseBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="3" />
               <line x1="15" y1="4" x2="15" y2="20" />
-              <path d="M10 9l3 3-3 3" />
             </svg>
           </button>
         </div>
@@ -82,34 +81,57 @@
           <div class="sidebar-group">
             <button type="button" class="nav-item active" data-view="all">
               <i class="bi bi-grid-fill"></i>
-              <span>جميع السور</span>
+              <span data-i18n="allSurahs">All Surahs</span>
               <span class="nav-badge">114</span>
             </button>
             <button type="button" class="nav-item" data-view="bookmarks">
               <i class="bi bi-bookmark-fill"></i>
-              <span>المحفوظات</span>
+              <span data-i18n="bookmarks">Bookmarks</span>
               <span class="nav-badge" id="sidebarBookmarksCount">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="playlist">
+              <i class="fa-solid fa-headphones"></i>
+              <span data-i18n="myPlaylist">My Playlist</span>
+              <span class="nav-badge" id="sidebarPlaylistCount">0</span>
             </button>
             <a href="#" class="nav-item" id="sidebarResumeBtn" hidden>
               <i class="bi bi-play-circle-fill" style="color: var(--primary);"></i>
-              <span id="sidebarResumeText">متابعة القراءة</span>
+              <span id="sidebarResumeText">Continue Reading</span>
             </a>
           </div>
 
           <div class="sidebar-section-label">
-            <span>الآيات المحفوظة</span>
+            <span data-i18n="savedAyahs">Saved Ayahs</span>
           </div>
           <div class="sidebar-bookmarks-list" id="sidebarBookmarksList">
-            <div class="sidebar-empty-hint">لا توجد آيات محفوظة بعد</div>
+            <div class="sidebar-empty-hint" data-i18n="noSavedAyahs">No saved ayahs yet</div>
+          </div>
+
+          <div class="sidebar-section-label">
+            <span data-i18n="codevApps">CODEV Apps</span>
+          </div>
+          <div class="sidebar-group">
+            <a href="https://hamza-gamal.github.io/note/" class="nav-item" target="_blank" rel="noopener">
+              <i class="fa-regular fa-note-sticky"></i>
+              <span>Codev Note</span>
+            </a>
+            <a href="https://hamza-gamal.github.io/codev/" class="nav-item" target="_blank" rel="noopener">
+              <i class="fa-solid fa-code"></i>
+              <span>CODEV Studio</span>
+            </a>
           </div>
         </div>
 
         <div class="sidebar-footer">
+          <button type="button" class="nav-item" id="sidebarSettingsBtn">
+            <i class="fa-solid fa-gear"></i>
+            <span data-i18n="settings">Settings</span>
+          </button>
           <button type="button" class="profile-btn" id="sidebarAuthBtn">
-            <span class="profile-avatar" id="sidebarAvatar">؟</span>
+            <span class="profile-avatar" id="sidebarAvatar"><i class="fa-solid fa-user"></i></span>
             <span class="profile-meta">
-              <strong id="sidebarUserName">تسجيل الدخول</strong>
-              <small id="sidebarSyncStatus">حفظ محلي فقط</small>
+              <strong id="sidebarUserName" data-i18n="signIn">Sign In</strong>
+              <small id="sidebarSyncStatus" data-i18n="localOnly">Local only</small>
             </span>
             <span class="sync-dot" id="sidebarSyncDot"></span>
           </button>
@@ -118,25 +140,26 @@
 
       <!-- Collapsed Rail (Desktop) -->
       <aside class="sidebar-rail" id="sidebarRail">
-        <button type="button" class="rail-btn rail-brand-btn" id="railExpandBtn" title="فتح القائمة" aria-label="فتح القائمة">
-          <img src="images/Quran.png?v=4" alt="القرآن" class="rail-brand-img" />
-          <svg class="rail-expand-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="3" />
-            <line x1="15" y1="4" x2="15" y2="20" />
-            <path d="M12 9l-3 3 3 3" />
-          </svg>
+        <button type="button" class="rail-btn rail-brand-btn" id="railExpandBtn" title="Open sidebar" aria-label="Open sidebar">
+          <img src="images/Quran.png?v=4" alt="Quran" />
         </button>
-        <button type="button" class="rail-btn active" data-view="all" title="جميع السور" aria-label="جميع السور">
+        <button type="button" class="rail-btn active" data-view="all" title="All Surahs" aria-label="All Surahs">
           <i class="bi bi-grid-fill"></i>
         </button>
-        <button type="button" class="rail-btn" data-view="bookmarks" title="المحفوظات" aria-label="المحفوظات">
+        <button type="button" class="rail-btn" data-view="bookmarks" title="Bookmarks" aria-label="Bookmarks">
           <i class="bi bi-bookmark-fill"></i>
         </button>
-        <button type="button" class="rail-btn" id="railSearchBtn" title="بحث عن سورة" aria-label="بحث عن سورة">
+        <button type="button" class="rail-btn" data-view="playlist" title="My Playlist" aria-label="My Playlist">
+          <i class="fa-solid fa-headphones"></i>
+        </button>
+        <button type="button" class="rail-btn" id="railSearchBtn" title="Search" aria-label="Search">
           <i class="bi bi-search"></i>
         </button>
-        <button type="button" class="rail-btn rail-auth-btn" id="railAuthBtn" title="الحساب والمزامنة" aria-label="الحساب والمزامنة">
-          <span class="profile-avatar small" id="railAvatar">؟</span>
+        <button type="button" class="rail-btn" id="railSettingsBtn" title="Settings" aria-label="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <button type="button" class="rail-btn rail-auth-btn" id="railAuthBtn" title="Account & Sync" aria-label="Account & Sync">
+          <span class="profile-avatar small" id="railAvatar"><i class="fa-solid fa-user"></i></span>
         </button>
       </aside>
 
@@ -144,71 +167,165 @@
       <main class="main-content">
         <!-- Mobile Topbar -->
         <header class="mobile-topbar">
-          <button type="button" class="mobile-icon-btn" id="mobileMenuBtn" aria-label="القائمة">
+          <button type="button" class="mobile-icon-btn" id="mobileMenuBtn" aria-label="Menu">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <span class="mobile-title">القرآن الكريم</span>
-          <button type="button" class="mobile-icon-btn" id="mobileAuthBtn" aria-label="الحساب">
-            <span class="profile-avatar small" id="mobileAvatar">؟</span>
-          </button>
+          <span class="mobile-title" data-i18n="appName">Holy Quran</span>
+          <div class="mobile-topbar-actions">
+            <button type="button" class="mobile-icon-btn" id="mobileSettingsBtn" aria-label="Settings">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+            <button type="button" class="mobile-icon-btn" id="mobileAuthBtn" aria-label="Account">
+              <span class="profile-avatar small" id="mobileAvatar"><i class="fa-solid fa-user"></i></span>
+            </button>
+          </div>
         </header>
 
         <div class="content-body" id="contentBody">
-          <!-- Clean Top Bar / Search Hero -->
+          <!-- Compact Header & Search Below Navbar -->
           <section class="mushaf-header">
             <div class="mushaf-title-row">
               <div>
-                <h1 class="mushaf-title" id="viewTitle">المصحف الشريف</h1>
-                <p class="mushaf-subtitle" id="viewSubtitle">114 سورة • قراءة واستماع مع حفظ ومزامنة تلقائية</p>
+                <h1 class="mushaf-title" id="viewTitle">Holy Quran</h1>
+                <p class="mushaf-subtitle" id="viewSubtitle">114 Surahs • Read, listen & sync across devices</p>
               </div>
               <a href="#" class="resume-pill" id="resumeBookmarkPill" hidden>
                 <i class="bi bi-bookmark-fill"></i>
-                <span id="resumeBookmarkText">متابعة القراءة</span>
+                <span id="resumeBookmarkText">Continue Reading</span>
               </a>
             </div>
 
-            <div class="mushaf-controls">
+            <div class="mushaf-controls" id="surahControlsBar">
               <div class="search-wrap">
                 <i class="bi bi-search search-icon"></i>
                 <input
                   type="search"
                   id="surahSearchInput"
                   class="search-input"
-                  placeholder="ابحث عن سورة بالاسم أو الرقم..."
+                  placeholder="Search surah by name or number..."
                   autocomplete="off"
                 />
               </div>
               <div class="view-tabs">
-                <button type="button" class="tab-pill active" data-view="all">الكل (114)</button>
-                <button type="button" class="tab-pill" data-view="bookmarks">المحفوظات (<span id="tabBookmarksCount">0</span>)</button>
+                <button type="button" class="tab-pill active" data-view="all"><span data-i18n="allTab">All</span> (114)</button>
+                <button type="button" class="tab-pill" data-view="bookmarks"><span data-i18n="bookmarks">Bookmarks</span> (<span id="tabBookmarksCount">0</span>)</button>
+                <button type="button" class="tab-pill" data-view="playlist"><span data-i18n="playlistTab">Playlist</span> (<span id="tabPlaylistCount">0</span>)</button>
               </div>
             </div>
           </section>
 
           <!-- 114 Surahs Grid -->
-          <section class="surahs-grid" id="surahsGrid" aria-label="سور القرآن الكريم"></section>
+          <section class="surahs-grid" id="surahsGrid" aria-label="Surahs"></section>
+
+          <!-- Custom Playlist View (Lark Player / Local Recitations + Background MediaSession) -->
+          <section class="playlist-section" id="playlistSection" hidden>
+            <div class="playlist-toolbar">
+              <label class="primary-btn playlist-upload-btn" for="playlistFileInput">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="addMediaFiles">Add Audio / Video Files</span>
+              </label>
+              <input type="file" id="playlistFileInput" accept="audio/*,video/*" multiple hidden />
+
+              <div class="playlist-url-wrap">
+                <input type="url" id="playlistUrlInput" class="search-input playlist-url-input" placeholder="Paste direct .mp3 / .mp4 link..." />
+                <button type="button" class="secondary-btn" id="playlistAddUrlBtn" data-i18n="addUrl">Add URL</button>
+              </div>
+            </div>
+
+            <!-- Active Background Audio Player Bar -->
+            <div class="playlist-player-card" id="playlistPlayerCard" hidden>
+              <div class="playlist-now-playing">
+                <img src="images/Quran.png?v=4" alt="" class="playlist-cover" />
+                <div class="playlist-track-meta">
+                  <strong id="plNowTitle">—</strong>
+                  <small id="plNowStatus" data-i18n="readyToPlay">Ready</small>
+                </div>
+              </div>
+              <div class="playlist-controls-row">
+                <button type="button" class="pl-ctrl-btn" id="plPrevBtn" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button type="button" class="pl-ctrl-btn pl-play-btn" id="plPlayPauseBtn" aria-label="Play/Pause"><i class="fa-solid fa-play" id="plPlayIcon"></i></button>
+                <button type="button" class="pl-ctrl-btn" id="plNextBtn" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <select id="plSleepSelect" class="pl-sleep-select" aria-label="Sleep Timer">
+                  <option value="0" data-i18n="sleepOff">Sleep Timer: Off</option>
+                  <option value="15">15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="60">60 min</option>
+                  <option value="end" data-i18n="sleepEnd">End of track</option>
+                </select>
+              </div>
+              <audio id="playlistAudio" preload="metadata"></audio>
+            </div>
+
+            <div class="playlist-list" id="playlistList"></div>
+          </section>
 
           <div class="empty-state" id="emptyState" hidden>
             <i class="bi bi-bookmark"></i>
-            <h3>لا توجد نتائج</h3>
-            <p>جرّب البحث باسم سورة آخر أو احفظ آية من داخل السورة لتظهر هنا.</p>
+            <h3 data-i18n="noResultsTitle">No results</h3>
+            <p data-i18n="noResultsDesc">Try another surah name or save an ayah while reading.</p>
           </div>
         </div>
       </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="modal-header">
+          <h3 id="settingsModalTitle" data-i18n="settings">Settings</h3>
+          <button type="button" class="modal-close-btn" id="closeSettingsModalBtn" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="settings-list">
+          <div class="settings-item">
+            <span class="settings-label">
+              <i class="fa-solid fa-circle-half-stroke"></i>
+              <span data-i18n="themeLabel">Theme</span>
+            </span>
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" data-theme-choice="dark" data-i18n="dark">Dark</button>
+              <button type="button" class="seg-btn" data-theme-choice="light" data-i18n="light">Light</button>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <span class="settings-label">
+              <i class="fa-solid fa-language"></i>
+              <span data-i18n="langLabel">Language</span>
+            </span>
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" data-lang-choice="en">English</button>
+              <button type="button" class="seg-btn" data-lang-choice="ar">العربية</button>
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <a href="https://hamza-gamal.github.io/" target="_blank" rel="noopener" class="settings-link-row">
+            <span>
+              <i class="fa-solid fa-globe"></i>
+              <span>Hamza Portfolio</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- Auth & Cloud Sync Modal (Same Firebase Account as Codev Note) -->
     <div class="modal-backdrop" id="authModal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
         <div class="modal-header">
-          <h3 id="authModalTitle">الحساب والمزامنة السحابية</h3>
-          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="إغلاق">
+          <h3 id="authModalTitle" data-i18n="accountSyncTitle">Account & Cloud Sync</h3>
+          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
         <div id="authSignedOutView">
-          <p class="modal-desc">سجّل الدخول بنفس حساب <strong>Codev Note</strong> لمزامنة الآيات المحفوظة وإعدادات القراءة تلقائيًا بين الموبايل والكمبيوتر.</p>
+          <p class="modal-desc" data-i18n="authDesc">Sign in with your Codev Note account to sync bookmarks, theme, and language across all your devices.</p>
 
           <button type="button" class="google-btn" id="googleSignInBtn">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -217,39 +334,45 @@
               <path fill="#FBBC05" d="M4.91 14.55c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09L1.25 7.53C.45 9.13 0 10.94 0 12.46s.45 3.33 1.25 4.93l3.66-2.84z"/>
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.71-2.88c-1.08.72-2.45 1.16-4.22 1.16-3.37 0-6.23-1.86-7.09-4.45l-3.66 2.84C3.25 21.31 7.31 24 12 24z"/>
             </svg>
-            <span>المتابعة باستخدام Google</span>
+            <span data-i18n="continueGoogle">Continue with Google</span>
           </button>
 
-          <div class="auth-divider"><span>أو بالبريد الإلكتروني</span></div>
+          <div class="auth-divider"><span data-i18n="orEmail">or with email</span></div>
 
           <form id="emailAuthForm" class="auth-form">
-            <input type="email" id="authEmailInput" class="auth-input" placeholder="البريد الإلكتروني" required />
-            <input type="password" id="authPasswordInput" class="auth-input" placeholder="كلمة المرور" required />
+            <input type="text" id="authNameInput" class="auth-input" placeholder="Display Name (for new account)" />
+            <input type="email" id="authEmailInput" class="auth-input" placeholder="Email address" required />
+            <div class="password-wrap">
+              <input type="password" id="authPasswordInput" class="auth-input" placeholder="Password" required />
+              <button type="button" class="pwd-eye-btn" id="togglePwdBtn" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
             <div class="auth-error" id="authErrorMsg" hidden></div>
             <div class="auth-form-actions">
-              <button type="submit" class="primary-btn" id="emailSignInBtn">تسجيل الدخول</button>
-              <button type="button" class="secondary-btn" id="emailSignUpBtn">إنشاء حساب</button>
+              <button type="submit" class="primary-btn" id="emailSignInBtn" data-i18n="signIn">Sign In</button>
+              <button type="button" class="secondary-btn" id="emailSignUpBtn" data-i18n="createAccount">Create Account</button>
             </div>
           </form>
         </div>
 
         <div id="authSignedInView" hidden>
           <div class="account-card">
-            <span class="profile-avatar large" id="modalAvatar">H</span>
+            <span class="profile-avatar large" id="modalAvatar"><i class="fa-solid fa-user"></i></span>
             <div class="account-info">
               <strong id="modalUserName">User</strong>
               <small id="modalUserEmail">email@example.com</small>
-              <span class="sync-pill" id="modalSyncBadge">متزامن تلقائيًا</span>
+              <span class="sync-pill" id="modalSyncBadge">Auto-synced</span>
             </div>
           </div>
           <div class="account-actions">
             <button type="button" class="secondary-btn" id="forceSyncBtn">
               <i class="fa-solid fa-rotate"></i>
-              <span>مزامنة الآن</span>
+              <span data-i18n="syncNow">Sync Now</span>
             </button>
             <button type="button" class="danger-btn" id="signOutBtn">
               <i class="fa-solid fa-right-from-bracket"></i>
-              <span>تسجيل الخروج</span>
+              <span data-i18n="signOut">Sign Out</span>
             </button>
           </div>
         </div>
@@ -259,8 +382,8 @@
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-    <script src="surahs-data.js?v=1"></script>
-    <script src="firebase-quran.js?v=1"></script>
-    <script src="app.js?v=1"></script>
+    <script src="surahs-data.js?v=2"></script>
+    <script src="firebase-quran.js?v=2"></script>
+    <script src="app.js?v=2"></script>
   </body>
 </html>

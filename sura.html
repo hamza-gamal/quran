@@ -1395,15 +1395,50 @@
           justify-content: center;
         }
       }
+
+      /* Light Theme */
+      body[data-theme="light"] {
+        background: #f4f4f6 !important;
+        color: #18181b !important;
+      }
+      body[data-theme="light"] .sidebar,
+      body[data-theme="light"] .sidebar-rail,
+      body[data-theme="light"] .mobile-topbar {
+        background: #ffffff !important;
+        border-color: #e4e4e7 !important;
+        color: #18181b !important;
+      }
+      body[data-theme="light"] .main-content,
+      body[data-theme="light"] .content-body {
+        background: #f4f4f6 !important;
+      }
+      body[data-theme="light"] .ayat-container,
+      body[data-theme="light"] .sb-card,
+      body[data-theme="light"] .bottom-nav-card {
+        background: #ffffff !important;
+        border-color: #e4e4e7 !important;
+        color: #18181b !important;
+      }
+      body[data-theme="light"] .aya-text-flow,
+      body[data-theme="light"] .surah-heading,
+      body[data-theme="light"] .bismillah {
+        color: #111827 !important;
+      }
+      body[data-theme="light"] .brand-title,
+      body[data-theme="light"] .mobile-title {
+        color: #18181b !important;
+      }
+      body[data-theme="light"] .stepper-btn,
+      body[data-theme="light"] .sb-input,
+      body[data-theme="light"] .sb-select {
+        background: #f4f4f5 !important;
+        color: #18181b !important;
+        border-color: #d4d4d8 !important;
+      }
     </style>
   </head>
 
   <body>
-    <!-- Reading Progress Bar -->
-    <div class="reading-progress-bar" aria-hidden="true">
-      <div class="reading-progress-fill" id="reading-progress-fill"></div>
-    </div>
-
     <!-- Mobile Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -1425,7 +1460,6 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="3" />
               <line x1="15" y1="4" x2="15" y2="20" />
-              <path d="M10 9l3 3-3 3" />
             </svg>
           </button>
         </div>
@@ -1628,7 +1662,7 @@
             <div class="settings-row">
               <span class="settings-row-label">
                 <svg viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z" /></svg>
-                <span>حجم الخط</span>
+                <span data-i18n="fontSize">حجم الخط</span>
               </span>
               <div class="settings-stepper">
                 <button type="button" class="stepper-btn" id="font-down-btn">−</button>
@@ -1636,6 +1670,32 @@
                 <button type="button" class="stepper-btn" id="font-up-btn">+</button>
               </div>
             </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></svg>
+                <span data-i18n="themeLabel">المظهر</span>
+              </span>
+              <button type="button" class="stepper-btn" id="suraThemeToggleBtn" style="width:auto;padding:0 10px;font-size:.78rem;">Dark</button>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" /></svg>
+                <span data-i18n="langLabel">اللغة</span>
+              </span>
+              <button type="button" class="stepper-btn" id="suraLangToggleBtn" style="width:auto;padding:0 10px;font-size:.78rem;">EN</button>
+            </div>
+
+            <div class="settings-sep" style="height:1px;background:rgba(255,255,255,0.08);margin:6px 0;"></div>
+
+            <a href="https://hamza-gamal.github.io/" target="_blank" rel="noopener" class="settings-row" style="text-decoration:none;color:inherit;">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" /></svg>
+                <span>Hamza Portfolio</span>
+              </span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="opacity:.65"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            </a>
           </div>
         </div>
       </aside>
@@ -1647,7 +1707,6 @@
           <svg class="rail-expand-icon" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="3" />
             <line x1="15" y1="4" x2="15" y2="20" />
-            <path d="M12 9l-3 3 3 3" />
           </svg>
         </button>
 
@@ -2957,11 +3016,49 @@
         ms.setActionHandler("nexttrack", () => { if (surahId < 114) goToSurah(surahId + 1, true); });
       }
 
+      (function initSuraThemeAndLang() {
+        const themeBtn = document.getElementById("suraThemeToggleBtn");
+        const langBtn = document.getElementById("suraLangToggleBtn");
+        const i18nMap = {
+          en: { fontSize: "Font Size", themeLabel: "Theme", langLabel: "Language" },
+          ar: { fontSize: "حجم الخط", themeLabel: "المظهر", langLabel: "اللغة" }
+        };
+        function applySuraPrefs() {
+          const theme = localStorage.getItem("quran_theme") || "dark";
+          const lang = localStorage.getItem("quran_lang") || "en";
+          document.body.setAttribute("data-theme", theme);
+          if (themeBtn) themeBtn.textContent = theme === "light" ? (lang === "ar" ? "فاتح" : "Light") : (lang === "ar" ? "داكن" : "Dark");
+          if (langBtn) langBtn.textContent = lang === "ar" ? "AR" : "EN";
+          document.querySelectorAll("[data-i18n]").forEach(el => {
+            const k = el.getAttribute("data-i18n");
+            if (i18nMap[lang]?.[k]) el.textContent = i18nMap[lang][k];
+          });
+        }
+        themeBtn?.addEventListener("click", () => {
+          const next = (localStorage.getItem("quran_theme") || "dark") === "dark" ? "light" : "dark";
+          localStorage.setItem("quran_theme", next);
+          applySuraPrefs();
+          window.QuranCloudSync?.pushState();
+        });
+        langBtn?.addEventListener("click", () => {
+          const next = (localStorage.getItem("quran_lang") || "en") === "en" ? "ar" : "en";
+          localStorage.setItem("quran_lang", next);
+          applySuraPrefs();
+          window.QuranCloudSync?.pushState();
+        });
+        window.addEventListener("quran:cloud-updated", applySuraPrefs);
+        applySuraPrefs();
+      })();
+
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker
           .register("./service-worker.js", { updateViaCache: "none" })
           .catch(() => {});
       }
     </script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-quran.js?v=2"></script>
   </body>
 </html>

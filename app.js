@@ -1,6 +1,7 @@
 (function () {
   const surahs = Array.isArray(window.QURAN_SURAHS) ? window.QURAN_SURAHS : [];
   const surahsGrid = document.getElementById("surahsGrid");
+  const surahControlsBar = document.getElementById("surahControlsBar");
   const searchInput = document.getElementById("surahSearchInput");
   const emptyState = document.getElementById("emptyState");
   const viewTitle = document.getElementById("viewTitle");
@@ -16,10 +17,15 @@
   const sidebarBookmarksList = document.getElementById("sidebarBookmarksList");
   const sidebarBookmarksCount = document.getElementById("sidebarBookmarksCount");
   const tabBookmarksCount = document.getElementById("tabBookmarksCount");
+  const sidebarPlaylistCount = document.getElementById("sidebarPlaylistCount");
+  const tabPlaylistCount = document.getElementById("tabPlaylistCount");
   const sidebarResumeBtn = document.getElementById("sidebarResumeBtn");
   const sidebarResumeText = document.getElementById("sidebarResumeText");
   const resumeBookmarkPill = document.getElementById("resumeBookmarkPill");
   const resumeBookmarkText = document.getElementById("resumeBookmarkText");
+
+  const settingsModal = document.getElementById("settingsModal");
+  const closeSettingsModalBtn = document.getElementById("closeSettingsModalBtn");
 
   const authModal = document.getElementById("authModal");
   const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
@@ -28,14 +34,172 @@
   const googleSignInBtn = document.getElementById("googleSignInBtn");
   const emailAuthForm = document.getElementById("emailAuthForm");
   const emailSignUpBtn = document.getElementById("emailSignUpBtn");
+  const authNameInput = document.getElementById("authNameInput");
   const authEmailInput = document.getElementById("authEmailInput");
   const authPasswordInput = document.getElementById("authPasswordInput");
+  const togglePwdBtn = document.getElementById("togglePwdBtn");
   const authErrorMsg = document.getElementById("authErrorMsg");
   const forceSyncBtn = document.getElementById("forceSyncBtn");
   const signOutBtn = document.getElementById("signOutBtn");
 
+  const playlistSection = document.getElementById("playlistSection");
+  const playlistFileInput = document.getElementById("playlistFileInput");
+  const playlistUrlInput = document.getElementById("playlistUrlInput");
+  const playlistAddUrlBtn = document.getElementById("playlistAddUrlBtn");
+  const playlistPlayerCard = document.getElementById("playlistPlayerCard");
+  const playlistList = document.getElementById("playlistList");
+  const playlistAudio = document.getElementById("playlistAudio");
+  const plNowTitle = document.getElementById("plNowTitle");
+  const plNowStatus = document.getElementById("plNowStatus");
+  const plPlayPauseBtn = document.getElementById("plPlayPauseBtn");
+  const plPlayIcon = document.getElementById("plPlayIcon");
+  const plPrevBtn = document.getElementById("plPrevBtn");
+  const plNextBtn = document.getElementById("plNextBtn");
+  const plSleepSelect = document.getElementById("plSleepSelect");
+
   let currentView = "all";
   let searchQuery = "";
+  let currentLang = localStorage.getItem("quran_lang") || "en";
+  let currentTheme = localStorage.getItem("quran_theme") || "dark";
+
+  const I18N = {
+    en: {
+      appName: "Holy Quran",
+      allSurahs: "All Surahs",
+      bookmarks: "Bookmarks",
+      myPlaylist: "My Playlist",
+      savedAyahs: "Saved Ayahs",
+      noSavedAyahs: "No saved ayahs yet",
+      codevApps: "CODEV Apps",
+      settings: "Settings",
+      signIn: "Sign In",
+      localOnly: "Local only",
+      allTab: "All",
+      playlistTab: "Playlist",
+      searchPlaceholder: "Search surah by name or number...",
+      allTitle: "Holy Quran",
+      allSub: "114 Surahs • Read, listen & sync across devices",
+      bookmarksTitle: "Bookmarks",
+      playlistTitle: "My Playlist",
+      playlistSub: "Saved recitations • Plays in background with lock-screen controls",
+      addMediaFiles: "Add Audio / Video Files",
+      addUrl: "Add URL",
+      urlPlaceholder: "Paste direct .mp3 / .mp4 link...",
+      readyToPlay: "Ready",
+      playing: "Playing",
+      paused: "Paused",
+      sleepOff: "Sleep Timer: Off",
+      sleepEnd: "End of track",
+      noResultsTitle: "No results",
+      noResultsDesc: "Try another surah name or add a track to your playlist.",
+      themeLabel: "Theme",
+      dark: "Dark",
+      light: "Light",
+      langLabel: "Language",
+      accountSyncTitle: "Account & Cloud Sync",
+      authDesc: "Sign in with your Codev Note account to sync bookmarks, theme, and language across all your devices.",
+      continueGoogle: "Continue with Google",
+      orEmail: "or with email",
+      namePlaceholder: "Display Name (for new account)",
+      emailPlaceholder: "Email address",
+      passwordPlaceholder: "Password",
+      createAccount: "Create Account",
+      syncNow: "Sync Now",
+      signOut: "Sign Out",
+      syncedCloud: "Cloud synced",
+      syncing: "Syncing...",
+      verses: "verses",
+      ayahWord: "Ayah",
+      continueWord: "Continue"
+    },
+    ar: {
+      appName: "القرآن الكريم",
+      allSurahs: "جميع السور",
+      bookmarks: "المحفوظات",
+      myPlaylist: "قائمتي",
+      savedAyahs: "الآيات المحفوظة",
+      noSavedAyahs: "لا توجد آيات محفوظة بعد",
+      codevApps: "تطبيقات CODEV",
+      settings: "الإعدادات",
+      signIn: "تسجيل الدخول",
+      localOnly: "حفظ محلي فقط",
+      allTab: "الكل",
+      playlistTab: "قائمتي",
+      searchPlaceholder: "ابحث عن سورة بالاسم أو الرقم...",
+      allTitle: "المصحف الشريف",
+      allSub: "114 سورة • قراءة واستماع ومزامنة تلقائية",
+      bookmarksTitle: "المحفوظات",
+      playlistTitle: "قائمة التشغيل الخاصة بي",
+      playlistSub: "تلاواتك المحفوظة • تعمل في الخلفية مع أزرار شاشة القفل",
+      addMediaFiles: "إضافة ملفات صوت أو فيديو",
+      addUrl: "إضافة رابط",
+      urlPlaceholder: "الصق رابط صوت أو فيديو مباشر...",
+      readyToPlay: "جاهز",
+      playing: "قيد التشغيل",
+      paused: "متوقف مؤقتًا",
+      sleepOff: "مؤقت النوم: إيقاف",
+      sleepEnd: "نهاية المقطع",
+      noResultsTitle: "لا توجد نتائج",
+      noResultsDesc: "جرّب البحث باسم سورة آخر أو أضف مقطعًا لقائمتك.",
+      themeLabel: "المظهر",
+      dark: "داكن",
+      light: "فاتح",
+      langLabel: "اللغة",
+      accountSyncTitle: "الحساب والمزامنة السحابية",
+      authDesc: "سجّل الدخول بنفس حساب Codev Note لمزامنة الآيات المحفوظة والإعدادات تلقائيًا بين كل أجهزتك.",
+      continueGoogle: "المتابعة باستخدام Google",
+      orEmail: "أو بالبريد الإلكتروني",
+      namePlaceholder: "الاسم (عند إنشاء حساب جديد)",
+      emailPlaceholder: "البريد الإلكتروني",
+      passwordPlaceholder: "كلمة المرور",
+      createAccount: "إنشاء حساب",
+      syncNow: "مزامنة الآن",
+      signOut: "تسجيل الخروج",
+      syncedCloud: "متزامن سحابيًا",
+      syncing: "جاري المزامنة...",
+      verses: "آية",
+      ayahWord: "آية",
+      continueWord: "متابعة"
+    }
+  };
+
+  function t(key) {
+    return I18N[currentLang]?.[key] || I18N.en[key] || key;
+  }
+
+  function applyTheme(theme) {
+    currentTheme = theme === "light" ? "light" : "dark";
+    localStorage.setItem("quran_theme", currentTheme);
+    document.body.setAttribute("data-theme", currentTheme);
+    document.querySelectorAll("[data-theme-choice]").forEach(b => {
+      b.classList.toggle("active", b.dataset.themeChoice === currentTheme);
+    });
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "ar" ? "ar" : "en";
+    localStorage.setItem("quran_lang", currentLang);
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+    });
+    document.querySelectorAll("[data-lang-choice]").forEach(b => {
+      b.classList.toggle("active", b.dataset.langChoice === currentLang);
+    });
+
+    if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+    if (playlistUrlInput) playlistUrlInput.placeholder = t("urlPlaceholder");
+    if (authNameInput) authNameInput.placeholder = t("namePlaceholder");
+    if (authEmailInput) authEmailInput.placeholder = t("emailPlaceholder");
+    if (authPasswordInput) authPasswordInput.placeholder = t("passwordPlaceholder");
+
+    renderBookmarksUI();
+    renderSurahs();
+    updateAuthUI(window.QuranCloudSync?.getUser?.() || null, Boolean(window.QuranCloudSync?.getUser?.()));
+  }
 
   if (localStorage.getItem("quran_sidebar_collapsed") === "true") {
     document.body.classList.add("sidebar-collapsed");
@@ -47,17 +211,12 @@
       if (Array.isArray(list) && list.length) return list;
       const last = JSON.parse(localStorage.getItem("quran-last-bookmark") || "null");
       return last && last.surahId ? [last] : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   }
 
   function getBookmarksMap() {
-    try {
-      return JSON.parse(localStorage.getItem("quran-bookmarks") || "{}");
-    } catch {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem("quran-bookmarks") || "{}"); }
+    catch { return {}; }
   }
 
   function renderBookmarksUI() {
@@ -69,16 +228,15 @@
     const latest = list[0];
     if (latest && latest.surahId && latest.ayahNumber) {
       const url = `sura.html?id=${latest.surahId}&ayah=${latest.ayahNumber}`;
-      const label = `متابعة: ${latest.surahName} (${latest.ayahNumber})`;
       if (sidebarResumeBtn) {
         sidebarResumeBtn.hidden = false;
         sidebarResumeBtn.href = url;
-        sidebarResumeText.textContent = label;
+        sidebarResumeText.textContent = `${t("continueWord")}: ${latest.surahName} (${latest.ayahNumber})`;
       }
       if (resumeBookmarkPill) {
         resumeBookmarkPill.hidden = false;
         resumeBookmarkPill.href = url;
-        resumeBookmarkText.textContent = `متابعة القراءة: سورة ${latest.surahName} — الآية ${latest.ayahNumber}`;
+        resumeBookmarkText.textContent = `${t("continueWord")}: ${latest.surahName} — ${t("ayahWord")} ${latest.ayahNumber}`;
       }
     } else {
       if (sidebarResumeBtn) sidebarResumeBtn.hidden = true;
@@ -87,19 +245,39 @@
 
     if (sidebarBookmarksList) {
       if (!list.length) {
-        sidebarBookmarksList.innerHTML = '<div class="sidebar-empty-hint">لا توجد آيات محفوظة بعد</div>';
+        sidebarBookmarksList.innerHTML = `<div class="sidebar-empty-hint">${t("noSavedAyahs")}</div>`;
       } else {
         sidebarBookmarksList.innerHTML = list.slice(0, 12).map(b =>
           `<a class="sidebar-bookmark-link" href="sura.html?id=${b.surahId}&ayah=${b.ayahNumber}">
             <span>${b.surahName}</span>
-            <small>آية ${b.ayahNumber}</small>
+            <small>${t("ayahWord")} ${b.ayahNumber}</small>
           </a>`
         ).join("");
       }
     }
   }
 
+  function formatAyahCount(raw) {
+    if (currentLang === "ar") return raw;
+    const num = parseInt(raw, 10) || 0;
+    return `${num} ${t("verses")}`;
+  }
+
   function renderSurahs() {
+    if (currentView === "playlist") {
+      if (surahsGrid) surahsGrid.hidden = true;
+      if (playlistSection) playlistSection.hidden = false;
+      if (emptyState) emptyState.hidden = true;
+      if (searchInput?.parentElement) searchInput.parentElement.hidden = true;
+      if (viewTitle) viewTitle.textContent = t("playlistTitle");
+      if (viewSubtitle) viewSubtitle.textContent = t("playlistSub");
+      return;
+    }
+
+    if (surahsGrid) surahsGrid.hidden = false;
+    if (playlistSection) playlistSection.hidden = true;
+    if (searchInput?.parentElement) searchInput.parentElement.hidden = false;
+
     const map = getBookmarksMap();
     const listIds = new Set(getBookmarksList().map(b => Number(b.surahId)));
     const q = searchQuery.trim();
@@ -110,11 +288,11 @@
       return name.includes(q) || String(id).includes(q);
     });
 
-    if (viewTitle) viewTitle.textContent = currentView === "bookmarks" ? "المحفوظات" : "المصحف الشريف";
+    if (viewTitle) viewTitle.textContent = currentView === "bookmarks" ? t("bookmarksTitle") : t("allTitle");
     if (viewSubtitle) {
       viewSubtitle.textContent = currentView === "bookmarks"
-        ? `${filtered.length} سورة محفوظة • متزامنة مع حسابك`
-        : "114 سورة • قراءة واستماع مع حفظ ومزامنة تلقائية";
+        ? `${filtered.length} ${t("bookmarks")}`
+        : t("allSub");
     }
 
     if (!filtered.length) {
@@ -128,13 +306,13 @@
       const savedAyah = map[String(id)];
       const href = savedAyah ? `sura.html?id=${id}&ayah=${savedAyah}` : `sura.html?id=${id}`;
       const tag = savedAyah
-        ? `<span class="surah-bookmark-tag" title="آية ${savedAyah}"><i class="bi bi-bookmark-fill"></i></span>`
+        ? `<span class="surah-bookmark-tag" title="${t("ayahWord")} ${savedAyah}"><i class="bi bi-bookmark-fill"></i></span>`
         : "";
       return `<a class="surah-card" href="${href}">
         <span class="surah-num">${id}</span>
         <span class="surah-info">
           <span class="surah-name">${name}</span>
-          <span class="surah-ayas">${ayas}</span>
+          <span class="surah-ayas">${formatAyahCount(ayas)}</span>
         </span>
         ${tag}
       </a>`;
@@ -171,6 +349,7 @@
   });
 
   railSearchBtn?.addEventListener("click", () => {
+    if (currentView === "playlist") setView("all");
     searchInput?.focus();
   });
 
@@ -184,6 +363,27 @@
     sidebarOverlay.classList.remove("active");
   });
 
+  // Settings Modal
+  function openSettingsModal() { settingsModal.hidden = false; }
+  [document.getElementById("sidebarSettingsBtn"), document.getElementById("railSettingsBtn"), document.getElementById("mobileSettingsBtn")]
+    .forEach(btn => btn?.addEventListener("click", openSettingsModal));
+  closeSettingsModalBtn?.addEventListener("click", () => { settingsModal.hidden = true; });
+  settingsModal?.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.hidden = true; });
+
+  document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.themeChoice);
+      window.QuranCloudSync?.pushState();
+    });
+  });
+
+  document.querySelectorAll("[data-lang-choice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.langChoice);
+      window.QuranCloudSync?.pushState();
+    });
+  });
+
   // Auth UI
   function setAvatar(el, user) {
     if (!el) return;
@@ -193,7 +393,7 @@
       const ch = (user.displayName || user.email || "U").trim()[0].toUpperCase();
       el.textContent = ch;
     } else {
-      el.textContent = "؟";
+      el.innerHTML = '<i class="fa-solid fa-user"></i>';
     }
   }
 
@@ -211,17 +411,17 @@
     const modalBadge = document.getElementById("modalSyncBadge");
 
     if (user) {
-      if (nameEl) nameEl.textContent = user.displayName || user.email?.split("@")[0] || "حسابك";
-      if (statusEl) statusEl.textContent = connected ? "متزامن سحابيًا" : "جاري المزامنة...";
+      if (nameEl) nameEl.textContent = user.displayName || user.email?.split("@")[0] || "Account";
+      if (statusEl) statusEl.textContent = connected ? t("syncedCloud") : t("syncing");
       dotEl?.classList.toggle("online", Boolean(connected));
-      if (modalName) modalName.textContent = user.displayName || "مستخدم CODEV";
+      if (modalName) modalName.textContent = user.displayName || "CODEV User";
       if (modalEmail) modalEmail.textContent = user.email || "";
-      if (modalBadge) modalBadge.textContent = connected ? "متزامن تلقائيًا" : "متصل";
+      if (modalBadge) modalBadge.textContent = connected ? t("syncedCloud") : t("syncing");
       authSignedOutView.hidden = true;
       authSignedInView.hidden = false;
     } else {
-      if (nameEl) nameEl.textContent = "تسجيل الدخول";
-      if (statusEl) statusEl.textContent = "حفظ محلي فقط";
+      if (nameEl) nameEl.textContent = t("signIn");
+      if (statusEl) statusEl.textContent = t("localOnly");
       dotEl?.classList.remove("online");
       authSignedOutView.hidden = false;
       authSignedInView.hidden = true;
@@ -237,13 +437,28 @@
     .forEach(btn => btn?.addEventListener("click", openAuthModal));
 
   closeAuthModalBtn?.addEventListener("click", () => { authModal.hidden = true; });
-  authModal?.addEventListener("click", e => {
-    if (e.target === authModal) authModal.hidden = true;
+  authModal?.addEventListener("click", e => { if (e.target === authModal) authModal.hidden = true; });
+
+  togglePwdBtn?.addEventListener("click", () => {
+    const isPwd = authPasswordInput.type === "password";
+    authPasswordInput.type = isPwd ? "text" : "password";
+    togglePwdBtn.innerHTML = isPwd ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
   });
+
+  function formatAuthError(err) {
+    const code = err?.code || "";
+    if (code === "auth/invalid-email") return currentLang === "ar" ? "البريد الإلكتروني غير صالح." : "Invalid email address.";
+    if (code === "auth/weak-password") return currentLang === "ar" ? "كلمة المرور يجب أن تكون 6 أحرف على الأقل." : "Password must be at least 6 characters.";
+    if (code === "auth/email-already-in-use") return currentLang === "ar" ? "هذا البريد مسجل بالفعل — جرّب تسجيل الدخول." : "Email already in use. Try signing in.";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+      return currentLang === "ar" ? "البريد الإلكتروني أو كلمة المرور غير صحيحة." : "Incorrect email or password.";
+    }
+    return err?.message || (currentLang === "ar" ? "حدث خطأ أثناء تسجيل الدخول." : "Authentication failed.");
+  }
 
   function showAuthError(err) {
     if (!authErrorMsg) return;
-    authErrorMsg.textContent = err?.message || "حدث خطأ أثناء تسجيل الدخول";
+    authErrorMsg.textContent = formatAuthError(err);
     authErrorMsg.hidden = false;
   }
 
@@ -263,36 +478,260 @@
   });
 
   emailSignUpBtn?.addEventListener("click", async () => {
+    const email = authEmailInput.value.trim();
+    const pwd = authPasswordInput.value;
+    if (!email || !pwd) {
+      showAuthError({ message: currentLang === "ar" ? "أدخل البريد الإلكتروني وكلمة المرور أولاً." : "Enter email and password first." });
+      return;
+    }
     try {
-      await window.QuranCloudSync?.createEmailAccount(authEmailInput.value.trim(), authPasswordInput.value);
+      await window.QuranCloudSync?.createEmailAccount(email, pwd, authNameInput?.value.trim() || "");
       authModal.hidden = true;
     } catch (err) { showAuthError(err); }
   });
 
-  forceSyncBtn?.addEventListener("click", () => {
-    window.QuranCloudSync?.pushStateNow();
-  });
-
+  forceSyncBtn?.addEventListener("click", () => { window.QuranCloudSync?.pushStateNow(); });
   signOutBtn?.addEventListener("click", async () => {
     await window.QuranCloudSync?.signOut();
     authModal.hidden = true;
   });
 
+  // ── Custom Sleep Playlist (IndexedDB + Spotify-style MediaSession Lockscreen) ──
+  const DB_NAME = "QuranPlaylistDB";
+  const STORE = "tracks";
+  let playlistTracks = [];
+  let currentTrackIndex = -1;
+  let currentObjectUrl = null;
+  let sleepTimerId = null;
+  let stopAfterTrack = false;
+
+  function openPlaylistDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = e => reject(e.target.error);
+    });
+  }
+
+  async function loadPlaylistFromDB() {
+    try {
+      const db = await openPlaylistDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction(STORE, "readonly");
+        const req = tx.objectStore(STORE).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
+        req.onerror = () => resolve([]);
+      });
+    } catch { return []; }
+  }
+
+  async function saveTrackToDB(track) {
+    const db = await openPlaylistDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(track);
+      tx.oncomplete = () => resolve();
+      tx.onerror = e => reject(e.target.error);
+    });
+  }
+
+  async function deleteTrackFromDB(id) {
+    const db = await openPlaylistDB();
+    return new Promise(resolve => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => resolve();
+    });
+  }
+
+  function updateMediaSession(track) {
+    if (!("mediaSession" in navigator) || !track) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.title,
+        artist: "Quran — CODEV",
+        album: "My Playlist",
+        artwork: [{ src: "images/Quran.png?v=4", sizes: "512x512", type: "image/png" }]
+      });
+      navigator.mediaSession.setActionHandler("play", () => playlistAudio.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler("pause", () => playlistAudio.pause());
+      navigator.mediaSession.setActionHandler("previoustrack", () => playTrackAt(currentTrackIndex - 1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => playTrackAt(currentTrackIndex + 1));
+    } catch {}
+  }
+
+  function playTrackAt(idx) {
+    if (!playlistTracks.length) return;
+    if (idx < 0) idx = playlistTracks.length - 1;
+    if (idx >= playlistTracks.length) idx = 0;
+    currentTrackIndex = idx;
+    const track = playlistTracks[idx];
+    if (currentObjectUrl) {
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+    if (track.blob) {
+      currentObjectUrl = URL.createObjectURL(track.blob);
+      playlistAudio.src = currentObjectUrl;
+    } else if (track.url) {
+      playlistAudio.src = track.url;
+    }
+    if (playlistPlayerCard) playlistPlayerCard.hidden = false;
+    if (plNowTitle) plNowTitle.textContent = track.title;
+    updateMediaSession(track);
+    playlistAudio.play().catch(() => {});
+    renderPlaylist();
+  }
+
+  function renderPlaylist() {
+    if (sidebarPlaylistCount) sidebarPlaylistCount.textContent = String(playlistTracks.length);
+    if (tabPlaylistCount) tabPlaylistCount.textContent = String(playlistTracks.length);
+    if (!playlistList) return;
+    if (!playlistTracks.length) {
+      playlistList.innerHTML = `<div class="sidebar-empty-hint">${currentLang === "ar" ? "أضف مقاطع قرآن صوتية أو فيديو لتشغيلها حتى أثناء النوم." : "Add saved Quran audio/video files to play with lock-screen controls."}</div>`;
+      return;
+    }
+    playlistList.innerHTML = playlistTracks.map((tr, i) => `
+      <div class="playlist-item ${i === currentTrackIndex ? "active" : ""}">
+        <button type="button" class="pl-ctrl-btn" data-pl-play="${i}" aria-label="Play">
+          <i class="fa-solid ${i === currentTrackIndex && !playlistAudio.paused ? "fa-pause" : "fa-play"}"></i>
+        </button>
+        <span class="playlist-item-title">${tr.title}</span>
+        <div class="playlist-item-actions">
+          <button type="button" class="pl-ctrl-btn" data-pl-del="${tr.id}" aria-label="Delete">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  playlistList?.addEventListener("click", async e => {
+    const playBtn = e.target.closest("[data-pl-play]");
+    if (playBtn) {
+      const idx = Number(playBtn.dataset.plPlay);
+      if (idx === currentTrackIndex && !playlistAudio.paused) {
+        playlistAudio.pause();
+      } else if (idx === currentTrackIndex && playlistAudio.src) {
+        playlistAudio.play().catch(() => {});
+      } else {
+        playTrackAt(idx);
+      }
+      return;
+    }
+    const delBtn = e.target.closest("[data-pl-del]");
+    if (delBtn) {
+      const id = delBtn.dataset.plDel;
+      await deleteTrackFromDB(id);
+      playlistTracks = playlistTracks.filter(t => t.id !== id);
+      if (currentTrackIndex >= playlistTracks.length) currentTrackIndex = playlistTracks.length - 1;
+      if (!playlistTracks.length && playlistPlayerCard) {
+        playlistAudio.pause();
+        playlistPlayerCard.hidden = true;
+      }
+      renderPlaylist();
+    }
+  });
+
+  playlistFileInput?.addEventListener("change", async e => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      const track = {
+        id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title: file.name.replace(/\.[^.]+$/, ""),
+        blob: file,
+        createdAt: Date.now()
+      };
+      await saveTrackToDB(track);
+      playlistTracks.push(track);
+    }
+    playlistFileInput.value = "";
+    renderPlaylist();
+    if (currentTrackIndex === -1 && playlistTracks.length) playTrackAt(0);
+  });
+
+  playlistAddUrlBtn?.addEventListener("click", async () => {
+    const url = (playlistUrlInput?.value || "").trim();
+    if (!url) return;
+    const title = decodeURIComponent(url.split("/").pop()?.split("?")[0] || "Quran Audio");
+    const track = {
+      id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      title,
+      url,
+      createdAt: Date.now()
+    };
+    await saveTrackToDB(track);
+    playlistTracks.push(track);
+    playlistUrlInput.value = "";
+    renderPlaylist();
+    if (currentTrackIndex === -1) playTrackAt(0);
+  });
+
+  plPlayPauseBtn?.addEventListener("click", () => {
+    if (!playlistAudio.src && playlistTracks.length) return playTrackAt(0);
+    if (playlistAudio.paused) playlistAudio.play().catch(() => {});
+    else playlistAudio.pause();
+  });
+  plPrevBtn?.addEventListener("click", () => playTrackAt(currentTrackIndex - 1));
+  plNextBtn?.addEventListener("click", () => playTrackAt(currentTrackIndex + 1));
+
+  playlistAudio?.addEventListener("play", () => {
+    if (plPlayIcon) plPlayIcon.className = "fa-solid fa-pause";
+    if (plNowStatus) plNowStatus.textContent = t("playing");
+    renderPlaylist();
+  });
+  playlistAudio?.addEventListener("pause", () => {
+    if (plPlayIcon) plPlayIcon.className = "fa-solid fa-play";
+    if (plNowStatus) plNowStatus.textContent = t("paused");
+    renderPlaylist();
+  });
+  playlistAudio?.addEventListener("ended", () => {
+    if (stopAfterTrack) {
+      stopAfterTrack = false;
+      if (plSleepSelect) plSleepSelect.value = "0";
+      return;
+    }
+    if (playlistTracks.length) playTrackAt(currentTrackIndex + 1);
+  });
+
+  plSleepSelect?.addEventListener("change", () => {
+    clearTimeout(sleepTimerId);
+    stopAfterTrack = false;
+    const val = plSleepSelect.value;
+    if (val === "end") {
+      stopAfterTrack = true;
+    } else if (Number(val) > 0) {
+      sleepTimerId = setTimeout(() => {
+        playlistAudio.pause();
+        plSleepSelect.value = "0";
+      }, Number(val) * 60 * 1000);
+    }
+  });
+
   window.addEventListener("quran:auth-changed", e => {
     updateAuthUI(e.detail?.user || null, Boolean(e.detail?.user));
   });
-
   window.addEventListener("quran:sync-status", e => {
     updateAuthUI(e.detail?.user || null, Boolean(e.detail?.connected));
   });
-
   window.addEventListener("quran:cloud-updated", () => {
+    applyTheme(localStorage.getItem("quran_theme") || "dark");
+    applyLanguage(localStorage.getItem("quran_lang") || "en");
     renderBookmarksUI();
     renderSurahs();
   });
 
-  renderBookmarksUI();
-  renderSurahs();
+  applyTheme(currentTheme);
+  applyLanguage(currentLang);
+  loadPlaylistFromDB().then(tracks => {
+    playlistTracks = tracks;
+    renderPlaylist();
+  });
 
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" }).catch(() => {});
