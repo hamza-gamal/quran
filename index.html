@@ -32,7 +32,7 @@
         "publisher": { "@type": "Organization", "name": "CODEV", "url": "https://hamza-gamal.github.io/codev/" }
       }
     </script>
-    <link rel="stylesheet" href="style.css?v=14" />
+    <link rel="stylesheet" href="style.css?v=16" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -741,20 +741,143 @@
         });
       }
     </script>
+      <!-- Multi-Bookmarks Modal (يفتح فقط إذا كان هناك أكثر من آية محفوظة) -->
+      <div class="bookmarks-modal-backdrop" id="indexBookmarksModal">
+        <div class="bookmarks-modal" role="dialog" aria-label="الآيات المحفوظة">
+          <div class="bookmarks-modal-head">
+            <span class="bookmarks-modal-title">
+              <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
+              <span>الآيات المحفوظة</span>
+            </span>
+            <button
+              type="button"
+              class="bookmarks-close-btn"
+              id="closeIndexBookmarksBtn"
+              aria-label="إغلاق"
+            >
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="bookmarks-modal-list" id="indexBookmarksList"></div>
+        </div>
+      </div>
+
       <script>
       (function () {
-        try {
-          const last = JSON.parse(
-            localStorage.getItem("quran-last-bookmark") || "null",
-          );
-          const pill = document.getElementById("resumeBookmarkPill");
-          const text = document.getElementById("resumeBookmarkText");
-          if (last && last.surahId && last.ayahNumber && pill && text) {
-            pill.href = `sura.html?id=${last.surahId}&ayah=${last.ayahNumber}`;
-            text.textContent = `متابعة القراءة: سورة ${last.surahName} — الآية ${last.ayahNumber}`;
-            pill.style.display = "inline-flex";
+        const pill = document.getElementById("resumeBookmarkPill");
+        const text = document.getElementById("resumeBookmarkText");
+        const modal = document.getElementById("indexBookmarksModal");
+        const listEl = document.getElementById("indexBookmarksList");
+        const closeBtn = document.getElementById("closeIndexBookmarksBtn");
+
+        function loadBookmarksList() {
+          try {
+            const raw = JSON.parse(
+              localStorage.getItem("quran-bookmarks-list") || "null",
+            );
+            if (Array.isArray(raw) && raw.length > 0) return raw;
+            const last = JSON.parse(
+              localStorage.getItem("quran-last-bookmark") || "null",
+            );
+            if (last && last.surahId && last.ayahNumber) return [last];
+          } catch (e) {}
+          return [];
+        }
+
+        function saveBookmarksList(arr) {
+          localStorage.setItem("quran-bookmarks-list", JSON.stringify(arr));
+          if (arr.length > 0) {
+            localStorage.setItem("quran-last-bookmark", JSON.stringify(arr[0]));
+          } else {
+            localStorage.removeItem("quran-last-bookmark");
           }
-        } catch (e) {}
+        }
+
+        function renderIndexBookmarks() {
+          const list = loadBookmarksList();
+          if (!pill || !text) return;
+          if (list.length === 0) {
+            pill.style.display = "none";
+            if (modal) modal.classList.remove("open");
+            return;
+          }
+          pill.style.display = "inline-flex";
+          if (list.length === 1) {
+            const b = list[0];
+            pill.href = `sura.html?id=${b.surahId}&ayah=${b.ayahNumber}`;
+            text.textContent = `متابعة القراءة: سورة ${b.surahName} — الآية ${b.ayahNumber}`;
+          } else {
+            pill.href = "#bookmarks";
+            text.textContent = `الآيات المحفوظة (${list.length})`;
+          }
+
+          if (listEl) {
+            listEl.innerHTML = "";
+            list.forEach((b) => {
+              const row = document.createElement("div");
+              row.className = "bookmark-item-row";
+
+              const link = document.createElement("a");
+              link.className = "bookmark-item-link";
+              link.href = `sura.html?id=${b.surahId}&ayah=${b.ayahNumber}`;
+
+              const meta = document.createElement("span");
+              meta.className = "bookmark-item-meta";
+              meta.textContent = `سورة ${b.surahName} — الآية ${b.ayahNumber}`;
+              link.appendChild(meta);
+
+              if (b.snippet) {
+                const snip = document.createElement("span");
+                snip.className = "bookmark-item-snippet";
+                snip.textContent = b.snippet;
+                link.appendChild(snip);
+              }
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "bookmark-del-btn";
+              delBtn.title = "حذف";
+              delBtn.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
+              delBtn.addEventListener("click", () => {
+                const updated = loadBookmarksList().filter(
+                  (item) =>
+                    !(
+                      item.surahId === b.surahId &&
+                      item.ayahNumber === b.ayahNumber
+                    ),
+                );
+                saveBookmarksList(updated);
+                renderIndexBookmarks();
+              });
+
+              row.appendChild(link);
+              row.appendChild(delBtn);
+              listEl.appendChild(row);
+            });
+          }
+        }
+
+        if (pill) {
+          pill.addEventListener("click", (e) => {
+            const list = loadBookmarksList();
+            if (list.length > 1 && modal) {
+              e.preventDefault();
+              renderIndexBookmarks();
+              modal.classList.add("open");
+            }
+          });
+        }
+
+        if (closeBtn && modal) {
+          closeBtn.addEventListener("click", () =>
+            modal.classList.remove("open"),
+          );
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.remove("open");
+          });
+        }
+
+        renderIndexBookmarks();
       })();
     </script>
     <!-- Floating Scroll-to-Top Button -->

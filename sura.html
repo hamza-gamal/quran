@@ -23,10 +23,10 @@
         --primary-hover: #fca5a5;
         --primary-dark: #b91c1c;
         --primary-glow: rgba(239, 68, 68, 0.5);
-        --bg-color: #0f0506;
-        --card-border: rgba(239, 68, 68, 0.28);
-        --text-primary: #fff5f5;
-        --text-muted: #fca5a5;
+        --bg-color: #000000;
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text-primary: #f4f4f5;
+        --text-muted: #a1a1aa;
       }
 
       * {
@@ -35,7 +35,7 @@
 
       html {
         scroll-behavior: smooth;
-        scrollbar-color: #e23b3b #111;
+        scrollbar-color: #e23b3b #0a0a0c;
       }
 
       body {
@@ -45,17 +45,7 @@
         background-image:
           radial-gradient(
             ellipse at 50% -10%,
-            rgba(220, 38, 38, 0.26) 0%,
-            transparent 55%
-          ),
-          radial-gradient(
-            circle at 90% 35%,
-            rgba(239, 68, 68, 0.14) 0%,
-            transparent 45%
-          ),
-          radial-gradient(
-            circle at 10% 75%,
-            rgba(185, 28, 28, 0.12) 0%,
+            rgba(220, 38, 38, 0.12) 0%,
             transparent 50%
           );
         background-attachment: fixed;
@@ -148,7 +138,7 @@
         max-width: 100%;
         min-height: 58px;
         padding: 0 24px;
-        background: rgba(8, 3, 5, 0.88);
+        background: rgba(8, 8, 10, 0.92);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 0;
         backdrop-filter: blur(14px);
@@ -186,7 +176,7 @@
           max-width: 100%;
           min-height: 58px;
           padding: 0 24px;
-          background: rgba(8, 3, 5, 0.88);
+          background: rgba(8, 8, 10, 0.92);
           border-bottom-color: rgba(255, 255, 255, 0.06);
           border-radius: 0;
           box-shadow: none;
@@ -195,7 +185,7 @@
           max-width: 1120px;
           min-height: 54px;
           padding: 0 18px;
-          background: rgba(6, 4, 6, 0.86);
+          background: rgba(14, 14, 18, 0.92);
           border-bottom-color: transparent;
           border-radius: 999px;
           box-shadow:
@@ -217,13 +207,13 @@
 
       @keyframes quran-mobile-nav-container-scroll {
         from {
-          background: rgba(8, 3, 5, 0.88);
+          background: rgba(8, 8, 10, 0.92);
           border-bottom-color: rgba(255, 255, 255, 0.06);
           border-radius: 0;
           box-shadow: none;
         }
         to {
-          background: rgba(6, 4, 6, 0.86);
+          background: rgba(14, 14, 18, 0.92);
           border-bottom-color: transparent;
           border-radius: 22px;
           box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -270,23 +260,22 @@
         height: 36px;
         flex: 0 0 36px;
         border-radius: 50%;
-        border: 0;
-        background: linear-gradient(
-          135deg,
-          var(--primary-bright),
-          var(--primary-dark)
-        );
-        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: transparent;
+        color: #f4f4f5;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 16px var(--primary-glow);
-        transition: transform 0.18s ease, box-shadow 0.2s ease;
+        box-shadow: none;
+        transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       }
 
       .nav-play-btn:hover {
-        transform: scale(1.08);
-        box-shadow: 0 0 22px rgba(239, 68, 68, 0.72);
+        transform: scale(1.06);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(239, 68, 68, 0.55);
+        color: #ffffff;
+        box-shadow: none;
       }
 
       .nav-play-btn:active {
@@ -874,8 +863,8 @@
         padding: 9px 16px;
         background: linear-gradient(
           135deg,
-          rgba(127, 29, 29, 0.36),
-          rgba(38, 14, 18, 0.85)
+          rgba(127, 29, 29, 0.22),
+          rgba(16, 16, 20, 0.94)
         );
         border: 1px solid rgba(239, 68, 68, 0.4);
         border-radius: 16px;
@@ -2177,18 +2166,18 @@
           mainNavbar.classList.remove("nav-hidden");
         } else {
           const delta = scrollTop - lastScrollY;
-          if (delta > 6 && scrollTop > 320) {
+          if (delta > 10 && scrollTop > 480) {
             if (!navHideTimer) {
               navHideTimer = setTimeout(() => {
                 if (
-                  (window.scrollY || document.documentElement.scrollTop) > 320 &&
+                  (window.scrollY || document.documentElement.scrollTop) > 480 &&
                   !settingsPopover.classList.contains("open") &&
                   !inlineSearchWrap.classList.contains("open")
                 ) {
                   mainNavbar.classList.add("nav-hidden");
                 }
                 navHideTimer = null;
-              }, 900);
+              }, 1300);
             }
           } else if (delta < -4) {
             if (navHideTimer) {
