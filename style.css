@@ -284,7 +284,29 @@ body.sidebar-collapsed .sidebar-rail { display: flex; }
 }
 .rail-btn:hover { background: #16161b; color: var(--text-main); }
 .rail-btn.active { background: rgba(239, 68, 68, 0.16); color: var(--primary); }
-.rail-brand-btn img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; }
+.rail-brand-btn { position: relative; }
+.rail-brand-btn .rail-brand-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: contain;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-brand-btn .rail-expand-icon {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.85);
+  color: var(--text-main);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-brand-btn:hover .rail-brand-img {
+  opacity: 0;
+  transform: scale(0.85);
+}
+.rail-brand-btn:hover .rail-expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
 .rail-auth-btn { margin-top: auto; }
 
 /* Main Content */

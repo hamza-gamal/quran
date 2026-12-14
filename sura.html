@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="images/Quran.png?v=4" />
     <title>Quran | المصحف الشريف</title>
 
-    <!-- Google Fonts for Quran Calligraphy & Modern UI -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,52 +17,48 @@
 
     <style>
       :root {
-        --primary: #dc2626;
-        --primary-bright: #ef4444;
+        --bg-main: #000000;
+        --bg-sidebar: #080808;
+        --bg-card: #0d0d10;
+        --bg-card-hover: #141418;
+        --border: #1e1e24;
+        --border-light: #16161b;
+        --primary: #ef4444;
+        --primary-dark: #dc2626;
         --primary-light: #f87171;
         --primary-hover: #fca5a5;
-        --primary-dark: #b91c1c;
-        --primary-glow: rgba(239, 68, 68, 0.5);
-        --bg-color: #000000;
-        --card-border: rgba(255, 255, 255, 0.08);
-        --text-primary: #f4f4f5;
-        --text-muted: #a1a1aa;
+        --primary-glow: rgba(239, 68, 68, 0.45);
+        --text-main: #f4f4f5;
+        --text-muted: #9ca3af;
+        --text-subtle: #6b7280;
       }
 
       * {
         box-sizing: border-box;
       }
 
-      html {
-        scroll-behavior: smooth;
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--bg-main);
+        color: var(--text-main);
+        font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+        direction: rtl;
+        -webkit-font-smoothing: antialiased;
         scrollbar-color: #e23b3b #0a0a0c;
       }
 
-      body {
-        margin: 0;
-        padding: 82px 14px 64px;
-        background-color: var(--bg-color);
-        background-image:
-          radial-gradient(
-            ellipse at 50% -10%,
-            rgba(220, 38, 38, 0.12) 0%,
-            transparent 50%
-          );
-        background-attachment: fixed;
-        color: var(--text-primary);
-        font-family:
-          "Tajawal",
-          system-ui,
-          -apple-system,
-          sans-serif;
-        text-align: center;
-        min-height: 100vh;
-        direction: rtl;
-        -webkit-font-smoothing: antialiased;
+      button,
+      a,
+      input,
+      select {
+        font-family: inherit;
       }
 
-      a,
       button,
+      a,
       input[type="range"],
       select,
       .aya-span {
@@ -84,178 +80,134 @@
       .reading-progress-fill {
         height: 100%;
         width: 0%;
-        background: linear-gradient(
-          90deg,
-          var(--primary-dark),
-          var(--primary-bright),
-          var(--primary-hover)
-        );
+        background: linear-gradient(90deg, #b91c1c, var(--primary), var(--primary-hover));
         box-shadow: 0 0 10px var(--primary-glow);
         transition: width 0.1s linear;
       }
 
-      /* Focus / Quiet Reading Mode */
-      body.focus-mode .bottom-nav-card {
-        opacity: 0.25;
-        transition: opacity 0.3s ease;
-      }
-      body.focus-mode .bottom-nav-card:hover {
-        opacity: 1;
-      }
-      body.focus-mode .quran-page {
-        background: rgba(14, 5, 8, 0.96);
-        border-color: rgba(239, 68, 68, 0.36);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-      }
-
-      /* ── Unified Flush-Top Auto-Hide Portfolio Navbar ── */
-      .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        padding: 0;
+      /* ── App Shell (Matches index.html Sidebar Layout) ── */
+      .app-layout {
         display: flex;
-        justify-content: center;
-        z-index: 200;
-        will-change: transform;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        animation-name: quran-navbar-scroll;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-duration: auto;
-        animation-timeline: scroll();
-        animation-range: 0 80px;
-      }
-
-      .navbar.nav-hidden {
-        transform: translateY(-120%);
-      }
-
-      .nav-container {
+        height: 100dvh;
         width: 100%;
-        max-width: 100%;
-        min-height: 58px;
-        padding: 0 24px;
-        background: rgba(8, 8, 10, 0.92);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 0;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        overflow: hidden;
+        background: var(--bg-main);
+      }
+
+      .sidebar-overlay {
+        display: none;
+      }
+
+      /* ── Sidebar ── */
+      .sidebar {
+        width: 292px;
+        flex: 0 0 292px;
+        height: 100%;
+        background: var(--bg-sidebar);
+        border-inline-end: 1px solid #18181d;
+        display: flex;
+        flex-direction: column;
+        transition: width 0.22s ease, transform 0.24s ease;
+        z-index: 60;
+      }
+
+      body.sidebar-collapsed .sidebar {
+        display: none;
+      }
+
+      .sidebar-header {
+        height: 58px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--border-light);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        animation-name: quran-nav-container-scroll;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-duration: auto;
-        animation-timeline: scroll();
-        animation-range: 0 80px;
-        transition:
-          max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-          border-radius 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-          background 0.25s ease,
-          box-shadow 0.25s ease;
+        gap: 8px;
+        flex-shrink: 0;
       }
 
-      @keyframes quran-navbar-scroll {
-        from {
-          top: 0;
-          padding: 0;
-        }
-        to {
-          top: 10px;
-          padding: 0 16px;
-        }
-      }
-
-      @keyframes quran-nav-container-scroll {
-        from {
-          max-width: 100%;
-          min-height: 58px;
-          padding: 0 24px;
-          background: rgba(8, 8, 10, 0.92);
-          border-bottom-color: rgba(255, 255, 255, 0.06);
-          border-radius: 0;
-          box-shadow: none;
-        }
-        to {
-          max-width: 1120px;
-          min-height: 54px;
-          padding: 0 18px;
-          background: rgba(14, 14, 18, 0.92);
-          border-bottom-color: transparent;
-          border-radius: 999px;
-          box-shadow:
-            0 8px 30px rgba(0, 0, 0, 0.6),
-            0 0 0 1px rgba(255, 255, 255, 0.07);
-        }
-      }
-
-      @keyframes quran-mobile-navbar-scroll {
-        from {
-          top: 0;
-          padding: 0;
-        }
-        to {
-          top: 8px;
-          padding: 8px 10px 0;
-        }
-      }
-
-      @keyframes quran-mobile-nav-container-scroll {
-        from {
-          background: rgba(8, 8, 10, 0.92);
-          border-bottom-color: rgba(255, 255, 255, 0.06);
-          border-radius: 0;
-          box-shadow: none;
-        }
-        to {
-          background: rgba(14, 14, 18, 0.92);
-          border-bottom-color: transparent;
-          border-radius: 22px;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-        }
-      }
-
-      /* Brand: Logo + Surah Name */
-      .nav-brand {
+      .brand {
         display: inline-flex;
         align-items: center;
         gap: 10px;
         text-decoration: none;
-        color: #ffffff;
+        color: var(--text-main);
         font-weight: 800;
-        font-size: 1.04rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .nav-brand img {
-        width: 34px;
-        height: 34px;
-        object-fit: contain;
-        border-radius: 9px;
-        transition: transform 0.22s ease;
-      }
-
-      .nav-brand:hover img {
-        transform: scale(1.07);
-      }
-
-      /* Center: Clean Minimal Player Controls in Navbar */
-      .nav-player-strip {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex: 1;
-        max-width: 520px;
+        font-size: 1rem;
         min-width: 0;
       }
 
-      .nav-play-btn {
+      .brand-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sidebar-toggle-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+
+      .sidebar-toggle-btn:hover {
+        background: #16161b;
+        color: var(--text-main);
+      }
+
+      .sidebar-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 12px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Sidebar Section Cards */
+      .sb-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: 14px;
+        padding: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .sb-section-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text-subtle);
+        padding: 2px 4px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Audio Player inside Sidebar */
+      .sb-player-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .play-btn-clean {
         width: 36px;
         height: 36px;
         flex: 0 0 36px;
@@ -266,398 +218,115 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: none;
-        transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
       }
 
-      .nav-play-btn:hover {
-        transform: scale(1.06);
+      .play-btn-clean:hover {
         background: rgba(255, 255, 255, 0.08);
         border-color: rgba(239, 68, 68, 0.55);
         color: #ffffff;
-        box-shadow: none;
+        transform: scale(1.05);
       }
 
-      .nav-play-btn:active {
-        transform: scale(0.95);
-      }
-
-      .nav-play-btn svg {
+      .play-btn-clean svg {
         width: 17px;
         height: 17px;
         fill: currentColor;
       }
 
-      .nav-timeline {
+      .sb-track-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .sb-ayah-status-row {
         display: flex;
         align-items: center;
-        gap: 9px;
-        flex: 1;
-        min-width: 110px;
+        gap: 6px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .live-pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 8px var(--primary-glow);
+        flex-shrink: 0;
+      }
+
+      .live-pulse-dot.playing {
+        animation: pulseAhmar 1.4s infinite ease-in-out;
+      }
+
+      @keyframes pulseAhmar {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.4); opacity: 0.5; }
+      }
+
+      .sb-surah-meta {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .sb-timeline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         direction: ltr;
       }
 
       .time-label {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
         font-weight: 700;
         color: var(--text-muted);
-        min-width: 33px;
+        min-width: 30px;
         font-variant-numeric: tabular-nums;
       }
 
       .custom-progress {
         flex: 1;
-        min-width: 60px;
         height: 5px;
         -webkit-appearance: none;
         appearance: none;
-        background: rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.14);
         border-radius: 8px;
         outline: none;
         direction: ltr;
-        transition: height 0.15s ease;
-      }
-
-      .custom-progress:hover {
-        height: 7px;
       }
 
       .custom-progress::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
         border-radius: 50%;
         background: #ffffff;
-        border: 2px solid var(--primary-bright);
-        box-shadow: 0 0 12px var(--primary-glow);
-        cursor: pointer;
-        transition: transform 0.15s ease;
-      }
-
-      .custom-progress::-webkit-slider-thumb:hover {
-        transform: scale(1.22);
+        border: 2px solid var(--primary);
+        box-shadow: 0 0 10px var(--primary-glow);
       }
 
       .custom-progress::-moz-range-thumb {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        background: #ffffff;
-        border: 2px solid var(--primary-bright);
-        box-shadow: 0 0 12px var(--primary-glow);
-        cursor: pointer;
-      }
-
-      .nav-ayah-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.06);
-        font-size: 0.76rem;
-        font-weight: 700;
-        color: #fff5f5;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      /* Left: Tools Cluster (Inline Search + Bookmark + Settings Gear) */
-      .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
-      }
-
-      .nav-icon-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: transparent;
-        border: 1px solid transparent;
-        color: #fff5f5;
-        transition: all 0.2s ease;
-        padding: 0;
-        flex-shrink: 0;
-      }
-
-      .nav-icon-btn svg {
-        width: 19px;
-        height: 19px;
-        fill: currentColor;
-        transition: transform 0.25s ease;
-      }
-
-      .nav-icon-btn:hover {
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--primary-bright);
-      }
-
-      .nav-icon-btn.active {
-        background: rgba(220, 38, 38, 0.28);
-        border-color: rgba(239, 68, 68, 0.5);
-        color: #ffffff;
-      }
-
-      .nav-icon-btn.gear-open svg {
-        transform: rotate(60deg);
-      }
-
-      /* Inline Expandable Search beside the Search Icon */
-      .inline-search-wrap {
-        display: inline-flex;
-        align-items: center;
-        height: 36px;
-        border-radius: 999px;
-        background: transparent;
-        border: 1px solid transparent;
-        transition:
-          background 0.22s ease,
-          border-color 0.22s ease,
-          padding 0.22s ease;
-      }
-
-      .inline-search-wrap.open {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(239, 68, 68, 0.45);
-        padding-left: 6px;
-      }
-
-      .inline-search-fields {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        width: 0;
-        opacity: 0;
-        overflow: hidden;
-        transition:
-          width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.2s ease;
-      }
-
-      .inline-search-wrap.open .inline-search-fields {
-        width: 225px;
-        opacity: 1;
-      }
-
-      .surah-search-input {
-        flex: 1;
-        min-width: 0;
-        background: transparent;
-        border: 0;
-        outline: none;
-        color: #ffffff;
-        font-family: inherit;
-        font-size: 0.84rem;
-        font-weight: 500;
-        padding: 0 4px;
-      }
-
-      .surah-search-input::placeholder {
-        color: rgba(252, 165, 165, 0.55);
-      }
-
-      .search-count-badge {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--primary-hover);
-        white-space: nowrap;
-        padding: 0 4px;
-      }
-
-      .search-mini-btn {
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        border: 0;
-        background: transparent;
-        color: #fff5f5;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        flex-shrink: 0;
-        transition: background 0.15s ease;
-      }
-
-      .search-mini-btn svg {
-        width: 14px;
-        height: 14px;
-        fill: currentColor;
-      }
-
-      .search-mini-btn:hover:not(:disabled) {
-        background: rgba(239, 68, 68, 0.35);
-      }
-
-      .search-mini-btn:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-      }
-
-      /* ── Settings Popover Menu (YouTube-style Glass) ── */
-      .settings-wrap {
-        position: relative;
-      }
-
-      .settings-popover {
-        position: absolute;
-        top: calc(100% + 12px);
-        left: 0;
-        width: 300px;
-        max-height: calc(100vh - 90px);
-        overflow-y: auto;
-        background: rgba(16, 7, 14, 0.96);
-        border: 1px solid rgba(239, 68, 68, 0.34);
-        border-radius: 18px;
-        padding: 10px;
-        box-shadow:
-          0 20px 50px rgba(0, 0, 0, 0.76),
-          0 0 24px rgba(220, 38, 38, 0.14);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        z-index: 260;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-8px) scale(0.97);
-        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-        text-align: right;
-      }
-
-      .settings-popover.open {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0) scale(1);
-      }
-
-      /* Surah Info Header inside Settings */
-      .settings-surah-card {
-        padding: 10px 12px;
-        border-radius: 12px;
-        background: rgba(239, 68, 68, 0.1);
-        border: 1px solid rgba(239, 68, 68, 0.24);
-        margin-bottom: 6px;
-      }
-
-      .settings-surah-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--primary-hover);
-      }
-
-      .settings-surah-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        margin-top: 8px;
-      }
-
-      .settings-nav-link {
-        flex: 1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px 8px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.06);
-        color: #fff5f5;
-        text-decoration: none;
-        font-size: 0.76rem;
-        font-weight: 700;
-        transition: background 0.18s ease;
-      }
-
-      .settings-nav-link:hover:not(.disabled) {
-        background: rgba(239, 68, 68, 0.3);
-      }
-
-      .settings-nav-link.disabled {
-        opacity: 0.32;
-        pointer-events: none;
-      }
-
-      .settings-nav-link svg {
         width: 13px;
         height: 13px;
-        fill: currentColor;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid var(--primary);
       }
 
-      .settings-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 11px 12px;
-        border-radius: 11px;
-        color: #fff5f5;
-        font-size: 0.84rem;
-        font-weight: 600;
-        transition: background 0.16s ease;
-        user-select: none;
-      }
-
-      .settings-row:hover {
-        background: rgba(255, 255, 255, 0.05);
-      }
-
-      .settings-row-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding: 10px 12px;
-        border-radius: 11px;
-      }
-
-      .settings-row-stack:hover {
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .settings-row-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        color: #fff5f5;
-        font-size: 0.84rem;
-        font-weight: 600;
-      }
-
-      .settings-row-label svg {
-        width: 16px;
-        height: 16px;
-        fill: var(--primary-light);
-        flex-shrink: 0;
-      }
-
-      .settings-sep {
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.09),
-          transparent
-        );
-        margin: 5px 10px;
-      }
-
-      /* Mode Segmented Control inside Settings */
+      /* Mode Segmented Control */
       .mode-segmented-ctrl {
         display: flex;
         width: 100%;
-        background: rgba(255, 255, 255, 0.06);
+        background: #08080a;
         padding: 3px;
         border-radius: 10px;
-        border: 1px solid rgba(239, 68, 68, 0.22);
+        border: 1px solid var(--border);
       }
 
       .mode-seg-btn {
@@ -672,9 +341,8 @@
         color: var(--text-muted);
         background: transparent;
         border: 0;
-        border-radius: 8px;
-        transition: all 0.22s ease;
-        font-family: inherit;
+        border-radius: 7px;
+        transition: all 0.2s ease;
       }
 
       .mode-seg-btn svg {
@@ -684,30 +352,46 @@
       }
 
       .mode-seg-btn.active {
-        background: linear-gradient(
-          135deg,
-          var(--primary-bright),
-          var(--primary-dark)
-        );
+        background: rgba(239, 68, 68, 0.18);
         color: #ffffff;
-        box-shadow: 0 2px 10px var(--primary-glow);
+        border: 1px solid rgba(239, 68, 68, 0.45);
       }
 
-      /* Volume Row inside Settings */
-      .settings-vol-row {
+      /* Reciter Select & Volume */
+      .sb-select {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 9px;
+        background: #08080a;
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        font-size: 0.82rem;
+        font-weight: 600;
+        outline: none;
+      }
+
+      .sb-select:focus {
+        border-color: rgba(239, 68, 68, 0.5);
+      }
+
+      .sb-select option {
+        background: #0c0c0e;
+        color: #ffffff;
+      }
+
+      .sb-vol-row {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         direction: ltr;
-        padding: 2px 2px 0;
       }
 
       .vol-btn {
         background: transparent;
         border: 0;
         color: var(--text-muted);
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         padding: 0;
         display: inline-flex;
         align-items: center;
@@ -716,8 +400,8 @@
       }
 
       .vol-btn svg {
-        width: 18px;
-        height: 18px;
+        width: 17px;
+        height: 17px;
         fill: currentColor;
       }
 
@@ -730,7 +414,7 @@
         height: 4px;
         -webkit-appearance: none;
         appearance: none;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.16);
         border-radius: 4px;
         outline: none;
       }
@@ -738,47 +422,240 @@
       .volume-slider::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
-        width: 12px;
-        height: 12px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
         background: #ffffff;
-        border: 2px solid var(--primary-bright);
-        cursor: pointer;
+        border: 2px solid var(--primary);
       }
 
-      .settings-select {
-        width: 100%;
-        min-height: 40px;
-        margin-top: 2px;
-        padding: 9px 14px 9px 36px;
-        appearance: none;
-        -webkit-appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: left 14px center;
-        background-size: 13px;
+      /* Search inside Sidebar */
+      .sb-search-box {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        background: #08080a;
+        border: 1px solid var(--border);
         border-radius: 10px;
-        background-color: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(239, 68, 68, 0.3);
+        transition: border-color 0.2s ease;
+      }
+
+      .sb-search-box:focus-within {
+        border-color: rgba(239, 68, 68, 0.55);
+      }
+
+      .sb-search-box svg {
+        width: 15px;
+        height: 15px;
+        fill: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .surah-search-input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        outline: none;
         color: #ffffff;
-        font-family: inherit;
+        font-size: 0.84rem;
+      }
+
+      .surah-search-input::placeholder {
+        color: var(--text-subtle);
+      }
+
+      .sb-search-nav {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 2px;
+      }
+
+      .sb-search-nav.show {
+        display: flex;
+      }
+
+      .search-count-badge {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--primary-hover);
+      }
+
+      .search-mini-btns {
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .search-mini-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: #121216;
+        color: var(--text-main);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .search-mini-btn svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+      }
+
+      .search-mini-btn:hover:not(:disabled) {
+        background: rgba(239, 68, 68, 0.25);
+        border-color: rgba(239, 68, 68, 0.5);
+      }
+
+      .search-mini-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      /* Navigation Links inside Sidebar */
+      .sb-nav-row {
+        display: flex;
+        gap: 6px;
+      }
+
+      .sb-nav-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 8px;
+        border-radius: 9px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 700;
+        transition: background 0.16s ease, border-color 0.16s ease;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sb-nav-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      .sb-nav-btn:hover:not(.disabled) {
+        background: var(--bg-card-hover);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .sb-nav-btn.disabled {
+        opacity: 0.32;
+        pointer-events: none;
+      }
+
+      /* Sidebar Bookmarks Row */
+      .sb-bookmarks-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        color: var(--text-main);
+        font-size: 0.84rem;
+        font-weight: 700;
+        transition: all 0.18s ease;
+      }
+
+      .sb-bookmarks-btn:hover {
+        background: var(--bg-card-hover);
+        border-color: rgba(239, 68, 68, 0.42);
+      }
+
+      .sb-bookmarks-btn.active {
+        border-color: rgba(239, 68, 68, 0.48);
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      .sb-bookmarks-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sb-bookmarks-left svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--primary);
+      }
+
+      .sb-badge {
+        min-width: 22px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: #16161b;
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sb-bookmarks-btn.active .sb-badge {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      /* Settings Rows inside Sidebar */
+      .settings-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 2px;
+        color: var(--text-main);
         font-size: 0.82rem;
         font-weight: 600;
-        outline: none;
+        user-select: none;
       }
 
-      .settings-select option {
-        background: #140914;
-        color: #ffffff;
+      .settings-row-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
       }
 
-      /* Toggle Switch */
+      .settings-row-label svg {
+        width: 15px;
+        height: 15px;
+        fill: var(--primary-light);
+        flex-shrink: 0;
+      }
+
+      .settings-sep {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+        margin: 2px 4px;
+      }
+
       .switch-pill {
         position: relative;
-        width: 36px;
-        height: 20px;
+        width: 34px;
+        height: 19px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.16);
         border: 0;
         padding: 0;
         transition: background 0.2s ease;
@@ -790,52 +667,40 @@
         position: absolute;
         top: 2px;
         right: 2px;
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         border-radius: 50%;
         background: #ffffff;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
         transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       .switch-pill.on {
-        background: var(--primary-bright);
-        box-shadow: 0 0 10px var(--primary-glow);
+        background: var(--primary);
+        box-shadow: 0 0 8px var(--primary-glow);
       }
 
       .switch-pill.on::after {
-        transform: translateX(-16px);
+        transform: translateX(-15px);
       }
 
-      /* Stepper Controls */
       .settings-stepper {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 9px;
+        gap: 3px;
+        background: #08080a;
+        border: 1px solid var(--border);
+        border-radius: 8px;
         padding: 2px;
       }
 
-      #settings-ayah-status {
-        min-height: 30px;
-        padding: 5px 10px;
-        white-space: nowrap;
-      }
-
-      .bookmark-banner-wrap {
-        display: none;
-      }
-
       .stepper-btn {
-        width: 24px;
-        height: 22px;
+        width: 22px;
+        height: 20px;
         border: 0;
-        border-radius: 6px;
+        border-radius: 5px;
         background: transparent;
-        color: #fff5f5;
-        font-size: 0.88rem;
+        color: var(--text-main);
+        font-size: 0.86rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
@@ -843,128 +708,169 @@
       }
 
       .stepper-btn:hover {
-        background: rgba(239, 68, 68, 0.35);
+        background: rgba(239, 68, 68, 0.28);
       }
 
       .stepper-val {
-        min-width: 40px;
+        min-width: 38px;
         text-align: center;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 700;
         color: var(--primary-hover);
       }
 
-      /* ── Saved Bookmark Banner (Only shown when bookmark exists) ── */
-      .bookmark-banner-wrap {
-        max-width: 870px;
-        margin: 0 auto 14px;
-      }
-
-      .bookmark-banner {
+      /* ── Collapsed Rail (Desktop) ── */
+      .sidebar-rail {
         display: none;
+        width: 56px;
+        flex: 0 0 56px;
+        height: 100%;
+        background: var(--bg-sidebar);
+        border-inline-end: 1px solid #18181d;
+        padding: 10px 6px;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 9px 16px;
-        background: linear-gradient(
-          135deg,
-          rgba(127, 29, 29, 0.22),
-          rgba(16, 16, 20, 0.94)
-        );
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-        flex-wrap: wrap;
+        gap: 8px;
+        z-index: 60;
       }
 
-      .bookmark-banner.visible {
+      body.sidebar-collapsed .sidebar-rail {
         display: flex;
       }
 
-      .bookmark-banner-info {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: #fff5f5;
-      }
-
-      .bookmark-banner-info svg {
-        width: 17px;
-        height: 17px;
-        fill: var(--primary-bright);
-        flex-shrink: 0;
-      }
-
-      .bookmark-banner-actions {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .bookmark-jump-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 13px;
+      .rail-btn {
+        position: relative;
+        width: 40px;
+        height: 40px;
         border-radius: 10px;
-        border: 1px solid var(--primary-bright);
-        background: rgba(220, 38, 38, 0.35);
-        color: #ffffff;
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        transition: all 0.2s ease;
-      }
-
-      .bookmark-jump-btn:hover {
-        background: var(--primary-bright);
-        box-shadow: 0 0 14px var(--primary-glow);
-      }
-
-      .bookmark-remove-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-muted);
+        text-decoration: none;
+        transition: background 0.16s ease, color 0.16s ease;
       }
 
-      .bookmark-remove-btn svg {
-        width: 15px;
-        height: 15px;
+      .rail-btn svg {
+        width: 19px;
+        height: 19px;
         fill: currentColor;
       }
 
-      .bookmark-remove-btn:hover {
-        color: #ffffff;
-        background: rgba(220, 38, 38, 0.45);
+      .rail-btn:hover {
+        background: #16161b;
+        color: var(--text-main);
       }
 
-      /* ── Pure Quran Mushaf Page (صفحة المصحف مباشرة) ── */
+      .rail-btn.active {
+        background: rgba(239, 68, 68, 0.16);
+        color: var(--primary);
+      }
+
+      .rail-brand-btn .rail-brand-img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        object-fit: contain;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      .rail-brand-btn .rail-expand-icon {
+        position: absolute;
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      .rail-brand-btn:hover .rail-brand-img {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      .rail-brand-btn:hover .rail-expand-icon {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .rail-count-badge {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 3px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 0.62rem;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rail-count-badge.show {
+        display: inline-flex;
+      }
+
+      /* ── Main Content Area ── */
+      .main-content {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-main);
+        position: relative;
+      }
+
+      .mobile-topbar {
+        display: none;
+      }
+
+      .content-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 28px 20px 64px;
+        scroll-behavior: smooth;
+      }
+
+      body.focus-mode .sidebar,
+      body.focus-mode .sidebar-rail,
+      body.focus-mode .bottom-nav-card {
+        opacity: 0.25;
+        transition: opacity 0.3s ease;
+      }
+
+      body.focus-mode .sidebar:hover,
+      body.focus-mode .sidebar-rail:hover,
+      body.focus-mode .bottom-nav-card:hover {
+        opacity: 1;
+      }
+
+      /* ── Pure Obsidian Mushaf Page ── */
       .ayat-container {
-        max-width: 870px;
+        max-width: 860px;
         margin: 0 auto;
       }
 
       .quran-page {
-        background: rgba(11, 11, 12, 0.92);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 26px;
+        background: #0a0a0c;
+        border: 1px solid #1a1a20;
+        border-radius: 24px;
         padding: 36px 32px 42px;
         text-align: justify;
         line-height: 2.6;
-        box-shadow:
-          0 18px 45px rgba(0, 0, 0, 0.65),
-          inset 0 1px 1px rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        position: relative;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
       }
 
       .mushaf-surah-heading {
@@ -975,28 +881,97 @@
         color: #ffffff;
         margin: 0 0 10px;
         line-height: 1.4;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
       }
 
       .mushaf-divider {
         width: 120px;
         height: 1px;
         margin: 0 auto 22px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(239, 68, 68, 0.35),
-          transparent
-        );
+        background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.35), transparent);
       }
 
-      /* ── Skeleton Loader (هيكل التحميل اللامع) ── */
+      .bismillah {
+        display: block;
+        text-align: center;
+        color: #ffffff;
+        font-size: 1.9rem;
+        font-family: "Amiri", serif;
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+
+      .aya-text-flow {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: 1.7rem;
+        word-spacing: 3px;
+        color: #f4f4f5;
+      }
+
+      .aya-span {
+        display: inline;
+        transition: background-color 0.22s ease, color 0.22s ease;
+        padding: 2px 0;
+        border-radius: 8px;
+      }
+
+      .aya-span.active-aya {
+        background-color: rgba(239, 68, 68, 0.18);
+        color: var(--primary-hover);
+        padding: 4px 8px;
+      }
+
+      .aya-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        height: 32px;
+        margin: 0 7px;
+        border-radius: 50%;
+        background-color: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: var(--primary-light);
+        font-size: 0.88rem;
+        font-family: ui-monospace, monospace;
+        vertical-align: middle;
+        transition: all 0.22s ease;
+      }
+
+      .aya-span.active-aya .aya-number {
+        background-color: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary-hover);
+        transform: scale(1.1);
+      }
+
+      .aya-span.bookmarked-aya .aya-number {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #1c0b05;
+        border-color: #fde68a;
+        box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        font-weight: 800;
+      }
+
+      .search-highlight {
+        background: rgba(251, 191, 36, 0.3);
+        color: #fef08a;
+        border-radius: 5px;
+        padding: 0 3px;
+        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+      }
+
+      .aya-span.search-current-match {
+        background-color: rgba(251, 191, 36, 0.14);
+        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4);
+        padding: 3px 6px;
+      }
+
+      /* ── Skeleton Loader ── */
       .skeleton-page {
-        background: rgba(11, 11, 12, 0.92);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 26px;
+        background: #0a0a0c;
+        border: 1px solid #1a1a20;
+        border-radius: 24px;
         padding: 38px 32px 44px;
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
         display: flex;
         flex-direction: column;
         gap: 18px;
@@ -1015,68 +990,76 @@
         position: absolute;
         inset: 0;
         transform: translateX(100%);
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.08),
-          transparent
-        );
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
         animation: skeletonShimmer 1.4s infinite ease-in-out;
       }
 
       @keyframes skeletonShimmer {
-        100% {
-          transform: translateX(-100%);
-        }
+        100% { transform: translateX(-100%); }
       }
 
-      .skel-title {
-        width: 210px;
-        height: 36px;
-        margin: 0 auto 6px;
-        border-radius: 12px;
-      }
-
-      .skel-basmala {
-        width: 280px;
-        max-width: 78%;
-        height: 26px;
-        margin: 0 auto 14px;
-      }
-
+      .skel-title { width: 210px; height: 36px; margin: 0 auto 6px; border-radius: 12px; }
+      .skel-basmala { width: 280px; max-width: 78%; height: 26px; margin: 0 auto 14px; }
       .skel-line-full { width: 100%; }
-      .skel-line-92 { width: 92%; }
       .skel-line-96 { width: 96%; }
+      .skel-line-92 { width: 92%; }
       .skel-line-76 { width: 76%; }
 
-      /* ── Multi-Bookmarks Counter Badge & Modal ── */
-      .nav-icon-btn {
-        position: relative;
+      /* ── Bottom Surah Navigation ── */
+      .bottom-nav-card {
+        max-width: 860px;
+        margin: 24px auto 0;
+        padding: 14px 20px;
+        background: #0a0a0c;
+        border: 1px solid #1a1a20;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
       }
 
-      .bookmark-count-badge {
-        position: absolute;
-        top: 1px;
-        left: 1px;
-        min-width: 16px;
-        height: 16px;
-        padding: 0 4px;
-        border-radius: 999px;
-        background: var(--primary-bright);
-        color: #ffffff;
-        font-size: 0.64rem;
-        font-weight: 800;
-        display: none;
+      .bottom-nav-btn {
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
-        line-height: 1;
+        gap: 8px;
+        color: var(--primary-hover);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 9px 16px;
+        border-radius: 11px;
+        background: #141418;
+        border: 1px solid #222229;
+        transition: all 0.2s ease;
+      }
+
+      .bottom-nav-btn svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+      }
+
+      .bottom-nav-btn:hover:not(.disabled) {
+        background: rgba(239, 68, 68, 0.22);
+        border-color: rgba(239, 68, 68, 0.5);
+        color: #ffffff;
+      }
+
+      .bottom-nav-btn.disabled {
+        opacity: 0.32;
         pointer-events: none;
       }
 
-      .bookmark-count-badge.show {
-        display: inline-flex;
+      .error {
+        color: #f87171;
+        text-align: center;
+        font-size: 1.1rem;
+        margin-top: 40px;
       }
 
+      /* ── Multi-Bookmarks Modal ── */
       .bookmarks-modal-backdrop {
         position: fixed;
         inset: 0;
@@ -1128,7 +1111,7 @@
       .bookmarks-modal-title svg {
         width: 17px;
         height: 17px;
-        fill: var(--primary-bright);
+        fill: var(--primary);
       }
 
       .bookmarks-head-actions {
@@ -1143,10 +1126,8 @@
         border: 1px solid rgba(239, 68, 68, 0.4);
         background: rgba(220, 38, 38, 0.2);
         color: #fff5f5;
-        font-family: inherit;
         font-size: 0.76rem;
         font-weight: 700;
-        transition: background 0.18s ease;
       }
 
       .bookmarks-add-cur-btn:hover {
@@ -1171,10 +1152,6 @@
         fill: currentColor;
       }
 
-      .bookmarks-close-btn:hover {
-        background: rgba(239, 68, 68, 0.3);
-      }
-
       .bookmarks-modal-list {
         overflow-y: auto;
         padding: 10px;
@@ -1192,7 +1169,6 @@
         border-radius: 12px;
         background: #141414;
         border: 1px solid rgba(255, 255, 255, 0.06);
-        transition: border-color 0.2s ease, background 0.2s ease;
       }
 
       .bookmark-item-row:hover {
@@ -1208,7 +1184,6 @@
         padding: 0;
         text-align: right;
         color: #fff5f5;
-        font-family: inherit;
         display: flex;
         flex-direction: column;
         gap: 3px;
@@ -1253,151 +1228,7 @@
         color: #ffffff;
       }
 
-      .bismillah {
-        display: block;
-        text-align: center;
-        color: #ffffff;
-        font-size: 1.9rem;
-        font-family: "Amiri", serif;
-        font-weight: 700;
-        margin-bottom: 24px;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-      }
-
-      .aya-text-flow {
-        font-family: "Amiri", "Noto Naskh Arabic", serif;
-        font-size: 1.7rem;
-        word-spacing: 3px;
-        color: #fff5f5;
-      }
-
-      .aya-span {
-        display: inline;
-        transition:
-          background-color 0.25s ease,
-          color 0.25s ease;
-        padding: 2px 0;
-        border-radius: 8px;
-      }
-
-      .aya-span.active-aya {
-        background-color: rgba(239, 68, 68, 0.2);
-        color: var(--primary-hover);
-        box-shadow: 0 0 18px var(--primary-glow);
-        padding: 4px 8px;
-      }
-
-      .aya-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 32px;
-        height: 32px;
-        margin: 0 7px;
-        border-radius: 50%;
-        background-color: rgba(239, 68, 68, 0.16);
-        border: 1px solid rgba(239, 68, 68, 0.38);
-        color: var(--primary-light);
-        font-size: 0.88rem;
-        font-family: ui-monospace, monospace;
-        vertical-align: middle;
-        transition: all 0.25s ease;
-      }
-
-      .aya-span.active-aya .aya-number {
-        background-color: var(--primary-bright);
-        color: #ffffff;
-        border-color: var(--primary-hover);
-        box-shadow: 0 0 14px var(--primary-glow);
-        transform: scale(1.12);
-      }
-
-      .aya-span.bookmarked-aya .aya-number {
-        background: linear-gradient(135deg, #f59e0b, #d97706);
-        color: #1c0b05;
-        border-color: #fde68a;
-        box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
-        font-weight: 800;
-      }
-
-      .search-highlight {
-        background: rgba(251, 191, 36, 0.3);
-        color: #fef08a;
-        border-radius: 5px;
-        padding: 0 3px;
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
-      }
-
-      .aya-span.search-current-match {
-        background-color: rgba(251, 191, 36, 0.14);
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4);
-        padding: 3px 6px;
-      }
-
-      /* ── Bottom Surah Navigation Footer Card ── */
-      .bottom-nav-card {
-        max-width: 870px;
-        margin: 28px auto 0;
-        padding: 16px 22px;
-        background: rgba(11, 11, 12, 0.92);
-        border: 1px solid var(--card-border);
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-      }
-
-      .bottom-nav-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--primary-hover);
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 0.94rem;
-        padding: 10px 18px;
-        border-radius: 12px;
-        background: #141414;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: all 0.25s ease;
-      }
-
-      .bottom-nav-btn svg {
-        width: 16px;
-        height: 16px;
-        fill: currentColor;
-        flex-shrink: 0;
-      }
-
-      .bottom-nav-btn:hover:not(.disabled) {
-        background: rgba(239, 68, 68, 0.28);
-        border-color: var(--primary-light);
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 18px var(--primary-glow);
-      }
-
-      .bottom-nav-btn.disabled {
-        opacity: 0.35;
-        cursor: not-allowed;
-        pointer-events: none;
-      }
-
-      .loading,
-      .error {
-        color: var(--primary-light);
-        font-size: 1.2rem;
-        margin-top: 40px;
-      }
-
-      .error {
-        color: #f87171;
-      }
-
-      /* ── Subtle Toast Notification ── */
+      /* ── Toast & Portfolio Scroll-to-Top Arrow ── */
       .quran-toast {
         position: fixed;
         bottom: 24px;
@@ -1408,17 +1239,16 @@
         gap: 8px;
         padding: 10px 18px;
         border-radius: 14px;
-        background: rgba(14, 14, 14, 0.96);
+        background: #0e0e10;
         border: 1px solid rgba(239, 68, 68, 0.42);
         color: #fff5f5;
         font-size: 0.85rem;
         font-weight: 700;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(14px);
-        z-index: 300;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+        z-index: 450;
         opacity: 0;
         pointer-events: none;
-        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: all 0.25s ease;
       }
 
       .quran-toast.show {
@@ -1429,15 +1259,13 @@
       .quran-toast svg {
         width: 16px;
         height: 16px;
-        fill: var(--primary-bright);
-        flex-shrink: 0;
+        fill: var(--primary);
       }
 
-      /* ── Floating Scroll-to-Top Button (Exact Portfolio Match) ── */
       .scroll-top-btn {
         position: fixed;
         bottom: 20px;
-        right: 20px;
+        left: 20px;
         width: 48px;
         height: 48px;
         border-radius: 50%;
@@ -1464,124 +1292,93 @@
         width: 18px;
         height: 18px;
         fill: currentColor;
-        transition: transform 0.25s ease;
       }
 
       .scroll-top-btn:hover {
-        background-color: #000000;
         border-color: #e23b3b;
         color: #ff4b4b;
-        transform: translateY(-4px) scale(1);
+        transform: translateY(-4px);
         box-shadow: 0 3px 9px 2px rgba(255, 75, 75, 0.6);
       }
 
-      .scroll-top-btn:hover svg {
-        transform: translateY(-2px);
-      }
-
-      /* ── Responsive Mobile ── */
-      @media (max-width: 760px) {
-        body {
-          padding: 112px 10px 44px;
+      /* ── Mobile Responsive ── */
+      @media (max-width: 860px) {
+        .sidebar {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: min(300px, 86vw);
+          transform: translateX(100%);
+          display: flex !important;
+          z-index: 1200;
         }
 
-        .navbar {
-          animation-name: quran-mobile-navbar-scroll;
+        .sidebar.open {
+          transform: translateX(0);
         }
 
-        .nav-container {
-          position: relative;
-          flex-wrap: wrap;
-          padding: 8px 12px;
-          gap: 8px;
-          animation-name: quran-mobile-nav-container-scroll;
+        .sidebar-rail {
+          display: none !important;
         }
 
-        .nav-brand {
-          font-size: 0.92rem;
-          gap: 7px;
+        .sidebar-overlay.active {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.72);
+          z-index: 1100;
         }
 
-        .nav-brand img {
-          width: 28px;
-          height: 28px;
+        .mobile-topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          height: 54px;
+          padding: 0 12px;
+          background: #08080a;
+          border-bottom: 1px solid #19191f;
+          flex-shrink: 0;
         }
 
-        .nav-player-strip {
-          order: 3;
-          flex: 1 0 100%;
-          max-width: 100%;
-          gap: 8px;
-          padding-top: 2px;
-        }
-
-        .inline-search-wrap.open .inline-search-fields {
-          position: absolute;
-          top: 48px;
-          left: 50%;
-          z-index: 270;
-          width: min(240px, calc(100vw - 24px));
+        .mobile-menu-btn {
+          width: 36px;
           height: 36px;
-          padding: 4px 6px;
-          overflow: visible;
-          border: 1px solid rgba(239, 68, 68, 0.45);
-          border-radius: 18px;
-          background: rgba(16, 7, 14, 0.98);
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
-          transform: translateX(-50%);
+          border-radius: 10px;
+          border: 0;
+          background: transparent;
+          color: var(--text-main);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
         }
 
-        .inline-search-wrap.open {
-          padding-left: 0;
+        .mobile-menu-btn svg {
+          width: 20px;
+          height: 20px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.9;
+          stroke-linecap: round;
         }
 
-        @media (max-width: 360px) {
-          .nav-container {
-            padding-right: 8px;
-            padding-left: 8px;
-            column-gap: 4px;
-          }
-
-          .nav-brand {
-            flex-shrink: 1;
-            min-width: 0;
-            gap: 4px;
-            font-size: 0.84rem;
-          }
-
-          .nav-brand img {
-            width: 24px;
-            height: 24px;
-          }
-
-          .nav-brand span {
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-
-          .nav-actions {
-            gap: 0;
-          }
-
-          .nav-icon-btn,
-          .inline-search-wrap {
-            width: 32px;
-            height: 32px;
-          }
+        .mobile-title {
+          font-weight: 800;
+          font-size: 0.96rem;
+          color: #ffffff;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
-        .settings-popover {
-          left: 0;
-          width: min(295px, calc(100vw - 24px));
+        .content-body {
+          padding: 18px 12px 48px;
         }
 
         .quran-page {
           padding: 24px 14px 30px;
           border-radius: 18px;
-        }
-
-        .bismillah {
-          font-size: 1.55rem;
         }
 
         .aya-text-flow {
@@ -1590,7 +1387,6 @@
         }
 
         .bottom-nav-card {
-          padding: 12px;
           flex-direction: column;
         }
 
@@ -1598,609 +1394,348 @@
           width: 100%;
           justify-content: center;
         }
-
-        .scroll-top-btn {
-          bottom: 16px;
-          right: 16px;
-          width: 44px;
-          height: 44px;
-        }
       }
     </style>
   </head>
 
   <body>
-    <!-- ── Reading Progress Bar ── -->
+    <!-- Reading Progress Bar -->
     <div class="reading-progress-bar" aria-hidden="true">
       <div class="reading-progress-fill" id="reading-progress-fill"></div>
     </div>
 
-    <!-- ── Unified Flush-Top Auto-Hide Navbar ── -->
-    <nav class="navbar" id="main-navbar" aria-label="التنقل والتحكم بالتلاوة">
-      <div class="nav-container">
-        <!-- اللوجو واسم السورة -->
-        <a
-          href="index.html"
-          class="nav-brand"
-          title="العودة لفهرس القرآن الكريم"
-        >
-          <img src="images/Quran.png?v=4" alt="القرآن" />
-          <span id="nav-surah-title">القرآن الكريم</span>
-        </a>
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-        <!-- شريط التشغيل المدمج النظيف (زر تشغيل + شريط الصوت + رقم الآية) -->
-        <div class="nav-player-strip">
+    <div class="app-layout">
+      <!-- ── Full Collapsible Sidebar (Matches index.html) ── -->
+      <aside class="sidebar" id="sidebar" aria-label="قائمة التحكم بالسورة">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand" title="العودة لفهرس القرآن الكريم">
+            <img src="images/Quran.png?v=4" alt="القرآن" class="brand-logo" />
+            <span class="brand-title" id="nav-surah-title">القرآن الكريم</span>
+          </a>
           <button
             type="button"
-            class="nav-play-btn"
-            id="play-btn"
-            title="تشغيل"
-            aria-label="تشغيل"
+            class="sidebar-toggle-btn"
+            id="sidebarCollapseBtn"
+            title="طي القائمة"
+            aria-label="طي القائمة"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="play-btn-icon">
-              <path d="M8 5v14l11-7z" />
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="15" y1="4" x2="15" y2="20" />
+              <path d="M10 9l3 3-3 3" />
             </svg>
           </button>
-
-          <div class="nav-timeline">
-            <span class="time-label" id="audio-current-time">0:00</span>
-            <input
-              type="range"
-              class="custom-progress"
-              id="audio-progress"
-              min="0"
-              max="100"
-              value="0"
-              aria-label="شريط تقدم التلاوة"
-            />
-            <span class="time-label" id="audio-duration-time">0:00</span>
-          </div>
-
         </div>
 
-        <!-- أدوات الناف بار: بحث منبثق بجانب الزر + حفظ الآية + ترس الإعدادات -->
-        <div class="nav-actions">
-          <!-- البحث المدمج يفتح بجانب الزر مباشرة -->
-          <div class="inline-search-wrap" id="inline-search-wrap">
-            <button
-              type="button"
-              class="nav-icon-btn"
-              id="toggle-search-btn"
-              title="البحث عن كلمة في السورة"
-              aria-label="البحث في السورة"
-              aria-expanded="false"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
-                />
-              </svg>
-            </button>
+        <div class="sidebar-scroll" id="sidebarScroll">
+          <!-- 1. Audio Player Card -->
+          <div class="sb-card">
+            <div class="sb-player-top">
+              <button
+                type="button"
+                class="play-btn-clean"
+                id="play-btn"
+                title="تشغيل"
+                aria-label="تشغيل"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" id="play-btn-icon">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
 
-            <div class="inline-search-fields" id="inline-search-fields">
+              <div class="sb-track-info">
+                <div class="sb-ayah-status-row">
+                  <span class="live-pulse-dot" id="live-pulse"></span>
+                  <span id="audio-status">الآية 1</span>
+                </div>
+                <div class="sb-surah-meta">
+                  <span id="sura-ayah-count">-- آية</span> •
+                  <span id="sura-revelation">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sb-timeline">
+              <span class="time-label" id="audio-current-time">0:00</span>
+              <input
+                type="range"
+                class="custom-progress"
+                id="audio-progress"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="شريط تقدم التلاوة"
+              />
+              <span class="time-label" id="audio-duration-time">0:00</span>
+            </div>
+
+            <div class="mode-segmented-ctrl">
+              <button type="button" class="mode-seg-btn active" id="mode-ayah-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" />
+                </svg>
+                <span>آية بآية</span>
+              </button>
+              <button type="button" class="mode-seg-btn" id="mode-full-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z" />
+                </svg>
+                <span>سورة كاملة</span>
+              </button>
+            </div>
+
+            <select id="reciter-select" class="sb-select" aria-label="اختيار القارئ">
+              <option value="abdulbasit">الشيخ عبد الباسط عبد الصمد</option>
+              <option value="alafasy">الشيخ مشاري راشد العفاسي</option>
+              <option value="husary">الشيخ محمود خليل الحصري</option>
+              <option value="minshawi">الشيخ محمد صديق المنشاوي</option>
+              <option value="maher">الشيخ ماهر المعيقلي</option>
+              <option value="yasser">الشيخ ياسر الدوسري</option>
+              <option value="ahmadkaseb">الشيخ أحمد كاسب</option>
+            </select>
+
+            <div class="sb-vol-row">
+              <button type="button" class="vol-btn" id="vol-mute-btn" title="كتم / تفعيل الصوت" aria-label="التحكم في الصوت">
+                <svg viewBox="0 0 24 24" aria-hidden="true" id="vol-icon">
+                  <path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                </svg>
+              </button>
+              <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.02" value="1" aria-label="مستوى الصوت" />
+            </div>
+          </div>
+
+          <!-- 2. Search in Surah -->
+          <div class="sb-card">
+            <div class="sb-search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
               <input
                 type="text"
                 class="surah-search-input"
                 id="surah-search-input"
-                placeholder="ابحث في السورة..."
+                placeholder="ابحث عن كلمة في السورة..."
                 autocomplete="off"
               />
-              <span
-                class="search-count-badge"
-                id="search-count-badge"
-                style="display: none"
-                >0/0</span
-              >
-              <button
-                type="button"
-                class="search-mini-btn"
-                id="search-prev-btn"
-                title="النتيجة السابقة"
-                aria-label="النتيجة السابقة"
-                disabled
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="search-mini-btn"
-                id="search-next-btn"
-                title="النتيجة التالية"
-                aria-label="النتيجة التالية"
-                disabled
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="search-mini-btn"
-                id="search-clear-btn"
-                title="إغلاق البحث"
-                aria-label="إغلاق البحث"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-                  />
-                </svg>
-              </button>
+            </div>
+            <div class="sb-search-nav" id="sb-search-nav">
+              <span class="search-count-badge" id="search-count-badge">0 / 0</span>
+              <div class="search-mini-btns">
+                <button type="button" class="search-mini-btn" id="search-prev-btn" title="النتيجة السابقة" disabled>
+                  <svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+                </button>
+                <button type="button" class="search-mini-btn" id="search-next-btn" title="النتيجة التالية" disabled>
+                  <svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+                </button>
+                <button type="button" class="search-mini-btn" id="search-clear-btn" title="مسح البحث">
+                  <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- زر الآيات المحفوظة (يفتح الآية مباشرة لو واحدة، وقائمة لو أكثر) -->
-          <button
-            type="button"
-            class="nav-icon-btn"
-            id="bookmark-ayah-btn"
-            title="الآيات المحفوظة"
-            aria-label="الآيات المحفوظة"
-            aria-pressed="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="bookmark-btn-icon">
-              <path
-                d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"
-              />
-            </svg>
-            <span class="bookmark-count-badge" id="bookmark-count-badge"></span>
-          </button>
-
-          <!-- زر ترس الإعدادات الشاملة -->
-          <div class="settings-wrap" id="settings-wrap">
-            <button
-              type="button"
-              class="nav-icon-btn"
-              id="settings-gear-btn"
-              title="الإعدادات"
-              aria-label="الإعدادات"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"
-                />
+          <!-- 3. Multi-Ayah Bookmarks Button -->
+          <button type="button" class="sb-bookmarks-btn" id="bookmark-ayah-btn">
+            <span class="sb-bookmarks-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true" id="bookmark-btn-icon">
+                <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" />
               </svg>
-            </button>
+              <span>الآيات المحفوظة</span>
+            </span>
+            <span class="sb-badge" id="bookmark-count-badge">0</span>
+          </button>
 
-            <div
-              class="settings-popover"
-              id="settings-popover"
-              role="menu"
-              aria-label="إعدادات السورة والمشغل"
-            >
-              <!-- معلومات السورة + تنقل سريع في بداية قائمة الإعدادات -->
-              <div class="settings-surah-card">
-                <div class="settings-surah-meta">
-                  <span id="sura-ayah-count">عدد الآيات: --</span>
-                  <span id="sura-revelation">--</span>
-                </div>
-                <div class="settings-surah-nav">
-                  <a href="#" class="settings-nav-link" id="top-prev-surah-btn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                    </svg>
-                    <span id="top-prev-surah-name">السابقة</span>
-                  </a>
-                  <a href="#" class="settings-nav-link" id="top-next-surah-btn">
-                    <span id="top-next-surah-name">التالية</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
-                    </svg>
-                  </a>
-                </div>
+          <!-- 4. Surah Navigation -->
+          <div class="sb-nav-row">
+            <a href="#" class="sb-nav-btn" id="top-prev-surah-btn">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" /></svg>
+              <span id="top-prev-surah-name">السابقة</span>
+            </a>
+            <a href="#" class="sb-nav-btn" id="top-next-surah-btn">
+              <span id="top-next-surah-name">التالية</span>
+              <svg viewBox="0 0 24 24"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" /></svg>
+            </a>
+          </div>
+
+          <!-- 5. Reading & Playback Settings -->
+          <div class="sb-section-label" id="sbSettingsAnchor">
+            <span>إعدادات القراءة والتلاوة</span>
+          </div>
+          <div class="sb-card">
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" transform="rotate(90 12 12)" /></svg>
+                <span>التمرير التلقائي</span>
+              </span>
+              <button type="button" class="switch-pill" id="auto-scroll-toggle" role="switch" aria-checked="false"></button>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.92 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.94 2.55 2 6.81 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C5.92 18 4 15.21 4 12c0-4.08 3.05-7.44 7-7.93V2.05z" /></svg>
+                <span>سرعة التمرير</span>
+              </span>
+              <div class="settings-stepper">
+                <button type="button" class="stepper-btn" id="scroll-speed-down">−</button>
+                <span class="stepper-val" id="scroll-speed-val">متوسط</span>
+                <button type="button" class="stepper-btn" id="scroll-speed-up">+</button>
               </div>
+            </div>
 
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-2V7h2v6zm0 4h-2v-2h2v2z" />
-                  </svg>
-                  <span>الآية الحالية</span>
-                </span>
-                <span id="settings-ayah-status" class="settings-stepper">--</span>
+            <div class="settings-sep"></div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" /></svg>
+                <span>تكرار التلاوة</span>
+              </span>
+              <button type="button" class="switch-pill" id="repeat-toggle" role="switch" aria-checked="false"></button>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" /></svg>
+                <span>الانتقال التلقائي</span>
+              </span>
+              <button type="button" class="switch-pill" id="auto-next-toggle" role="switch" aria-checked="false"></button>
+            </div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></svg>
+                <span>وضع التركيز</span>
+              </span>
+              <button type="button" class="switch-pill" id="focus-mode-toggle" role="switch" aria-checked="false"></button>
+            </div>
+
+            <div class="settings-sep"></div>
+
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z" /></svg>
+                <span>سرعة التلاوة</span>
+              </span>
+              <div class="settings-stepper">
+                <button type="button" class="stepper-btn" id="speed-down-btn">−</button>
+                <span class="stepper-val" id="speed-val">1x</span>
+                <button type="button" class="stepper-btn" id="speed-up-btn">+</button>
               </div>
+            </div>
 
-              <!-- نمط التلاوة: آية بآية أو سورة كاملة -->
-              <div class="settings-row-stack">
-                <div class="mode-segmented-ctrl">
-                  <button
-                    type="button"
-                    class="mode-seg-btn active"
-                    id="mode-ayah-btn"
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
-                      />
-                    </svg>
-                    <span>آية بآية</span>
-                  </button>
-                  <button type="button" class="mode-seg-btn" id="mode-full-btn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"
-                      />
-                    </svg>
-                    <span>سورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- اختيار القارئ / الشيخ -->
-              <div class="settings-row-stack">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"
-                    />
-                  </svg>
-                  <span>القارئ</span>
-                </span>
-                <select
-                  id="reciter-select"
-                  class="settings-select"
-                  aria-label="اختيار القارئ"
-                >
-                  <option value="abdulbasit">الشيخ عبد الباسط عبد الصمد</option>
-                  <option value="alafasy">الشيخ مشاري راشد العفاسي</option>
-                  <option value="husary">الشيخ محمود خليل الحصري</option>
-                  <option value="minshawi">الشيخ محمد صديق المنشاوي</option>
-                  <option value="maher">الشيخ ماهر المعيقلي</option>
-                  <option value="yasser">الشيخ ياسر الدوسري</option>
-                  <option value="ahmadkaseb">الشيخ أحمد كاسب</option>
-                </select>
-              </div>
-
-              <!-- مستوى الصوت -->
-              <div class="settings-row-stack">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
-                    />
-                  </svg>
-                  <span>مستوى الصوت</span>
-                </span>
-                <div class="settings-vol-row">
-                  <button
-                    type="button"
-                    class="vol-btn"
-                    id="vol-mute-btn"
-                    title="كتم / تفعيل الصوت"
-                    aria-label="التحكم في الصوت"
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" id="vol-icon">
-                      <path
-                        d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
-                      />
-                    </svg>
-                  </button>
-                  <input
-                    type="range"
-                    class="volume-slider"
-                    id="volume-slider"
-                    min="0"
-                    max="1"
-                    step="0.02"
-                    value="1"
-                    aria-label="مستوى الصوت"
-                  />
-                </div>
-              </div>
-
-              <div class="settings-sep"></div>
-
-              <!-- التمرير التلقائي أثناء القراءة (Auto-Scroll) -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
-                      transform="rotate(90 12 12)"
-                    />
-                  </svg>
-                  <span>التمرير التلقائي</span>
-                </span>
-                <button
-                  type="button"
-                  class="switch-pill"
-                  id="auto-scroll-toggle"
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="التمرير التلقائي أثناء القراءة"
-                ></button>
-              </div>
-
-              <!-- سرعة التمرير التلقائي -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.92 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.94 2.55 2 6.81 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C5.92 18 4 15.21 4 12c0-4.08 3.05-7.44 7-7.93V2.05z"
-                    />
-                  </svg>
-                  <span>سرعة التمرير</span>
-                </span>
-                <div class="settings-stepper">
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="scroll-speed-down"
-                    aria-label="تبطيء التمرير"
-                  >
-                    −
-                  </button>
-                  <span class="stepper-val" id="scroll-speed-val">متوسط</span>
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="scroll-speed-up"
-                    aria-label="تسريع التمرير"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <div class="settings-sep"></div>
-
-              <!-- تكرار التلاوة -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
-                    />
-                  </svg>
-                  <span>تكرار التلاوة</span>
-                </span>
-                <button
-                  type="button"
-                  class="switch-pill"
-                  id="repeat-toggle"
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="تكرار التلاوة"
-                ></button>
-              </div>
-
-              <!-- الانتقال التلقائي -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
-                  </svg>
-                  <span>الانتقال التلقائي</span>
-                </span>
-                <button
-                  type="button"
-                  class="switch-pill"
-                  id="auto-next-toggle"
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="الانتقال التلقائي للسورة التالية"
-                ></button>
-              </div>
-
-              <!-- وضع التركيز -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
-                    />
-                  </svg>
-                  <span>وضع التركيز</span>
-                </span>
-                <button
-                  type="button"
-                  class="switch-pill"
-                  id="focus-mode-toggle"
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="وضع التركيز الهادئ"
-                ></button>
-              </div>
-
-              <div class="settings-sep"></div>
-
-              <!-- سرعة التلاوة -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"
-                    />
-                  </svg>
-                  <span>سرعة التلاوة</span>
-                </span>
-                <div class="settings-stepper">
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="speed-down-btn"
-                    aria-label="تقليل السرعة"
-                  >
-                    −
-                  </button>
-                  <span class="stepper-val" id="speed-val">1x</span>
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="speed-up-btn"
-                    aria-label="زيادة السرعة"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <!-- حجم الخط -->
-              <div class="settings-row">
-                <span class="settings-row-label">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"
-                    />
-                  </svg>
-                  <span>حجم الخط</span>
-                </span>
-                <div class="settings-stepper">
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="font-down-btn"
-                    aria-label="تصغير الخط"
-                  >
-                    −
-                  </button>
-                  <span class="stepper-val" id="font-val">100%</span>
-                  <button
-                    type="button"
-                    class="stepper-btn"
-                    id="font-up-btn"
-                    aria-label="تكبير الخط"
-                  >
-                    +
-                  </button>
-                </div>
+            <div class="settings-row">
+              <span class="settings-row-label">
+                <svg viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z" /></svg>
+                <span>حجم الخط</span>
+              </span>
+              <div class="settings-stepper">
+                <button type="button" class="stepper-btn" id="font-down-btn">−</button>
+                <span class="stepper-val" id="font-val">100%</span>
+                <button type="button" class="stepper-btn" id="font-up-btn">+</button>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </aside>
 
-    <!-- ── Saved Bookmark Banner (Visible only if a bookmark exists in this surah) ── -->
-    <div class="bookmark-banner-wrap">
-      <div class="bookmark-banner" id="bookmark-banner">
-        <div class="bookmark-banner-info">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"
-            />
+      <!-- ── Collapsed Rail (Desktop) ── -->
+      <aside class="sidebar-rail" id="sidebarRail">
+        <button type="button" class="rail-btn rail-brand-btn" id="railExpandBtn" title="فتح القائمة" aria-label="فتح القائمة">
+          <img src="images/Quran.png?v=4" alt="القرآن" class="rail-brand-img" />
+          <svg class="rail-expand-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <line x1="15" y1="4" x2="15" y2="20" />
+            <path d="M12 9l-3 3 3 3" />
           </svg>
-          <span id="bookmark-banner-text">الآية المحفوظة: الآية 1</span>
-        </div>
-        <div class="bookmark-banner-actions">
-          <button
-            type="button"
-            class="bookmark-jump-btn"
-            id="bookmark-jump-btn"
-          >
-            الانتقال للآية
+        </button>
+
+        <button type="button" class="rail-btn" id="railPlayBtn" title="تشغيل / إيقاف" aria-label="تشغيل">
+          <svg viewBox="0 0 24 24" id="rail-play-icon"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+
+        <button type="button" class="rail-btn" id="railSearchBtn" title="بحث في السورة" aria-label="بحث في السورة">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
+        </button>
+
+        <button type="button" class="rail-btn" id="railBookmarkBtn" title="الآيات المحفوظة" aria-label="الآيات المحفوظة">
+          <svg viewBox="0 0 24 24" id="rail-bookmark-icon"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" /></svg>
+          <span class="rail-count-badge" id="rail-bookmark-badge"></span>
+        </button>
+
+        <button type="button" class="rail-btn" id="railSettingsBtn" title="الإعدادات" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" /></svg>
+        </button>
+
+        <a href="index.html" class="rail-btn" style="margin-top: auto" title="فهرس القرآن الكريم" aria-label="فهرس القرآن الكريم">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>
+        </a>
+      </aside>
+
+      <!-- ── Main Reading Content ── -->
+      <main class="main-content">
+        <!-- Mobile Top Bar -->
+        <div class="mobile-topbar">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
           </button>
-          <button
-            type="button"
-            class="bookmark-remove-btn"
-            id="bookmark-remove-btn"
-            title="إزالة الحفظ"
-            aria-label="إزالة الحفظ"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-              />
-            </svg>
+          <span class="mobile-title" id="mobileSurahTitle">القرآن الكريم</span>
+          <button type="button" class="play-btn-clean" id="mobilePlayBtn" aria-label="تشغيل">
+            <svg viewBox="0 0 24 24" id="mobile-play-icon"><path d="M8 5v14l11-7z" /></svg>
           </button>
         </div>
-      </div>
+
+        <div class="content-body" id="contentBody">
+          <!-- Mushaf Page (with Skeleton Loader) -->
+          <section class="ayat-container" id="ayat-container">
+            <div class="skeleton-page" aria-busy="true" aria-label="جاري تحميل آيات السورة">
+              <div class="skel-bar skel-title"></div>
+              <div class="mushaf-divider"></div>
+              <div class="skel-bar skel-basmala"></div>
+              <div class="skel-bar skel-line-full"></div>
+              <div class="skel-bar skel-line-96"></div>
+              <div class="skel-bar skel-line-full"></div>
+              <div class="skel-bar skel-line-92"></div>
+              <div class="skel-bar skel-line-full"></div>
+              <div class="skel-bar skel-line-96"></div>
+              <div class="skel-bar skel-line-76"></div>
+            </div>
+          </section>
+
+          <!-- Bottom Surah Navigation -->
+          <footer class="bottom-nav-card" id="bottom-nav-card">
+            <a href="#" class="bottom-nav-btn" id="bottom-prev-btn">
+              <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" /></svg>
+              <span id="bottom-prev-text">السورة السابقة</span>
+            </a>
+
+            <a href="index.html" class="bottom-nav-btn" style="color: #ffffff; background: rgba(220, 38, 38, 0.25); border-color: rgba(239, 68, 68, 0.4);">
+              <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" /></svg>
+              <span>فهرس القرآن الكريم</span>
+            </a>
+
+            <a href="#" class="bottom-nav-btn" id="bottom-next-btn">
+              <span id="bottom-next-text">السورة التالية</span>
+              <svg viewBox="0 0 24 24"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" /></svg>
+            </a>
+          </footer>
+        </div>
+      </main>
     </div>
 
-    <!-- ── Pure Mushaf Page Container (with Skeleton Loader) ── -->
-    <main class="ayat-container" id="ayat-container">
-      <div class="skeleton-page" aria-busy="true" aria-label="جاري تحميل آيات السورة">
-        <div class="skel-bar skel-title"></div>
-        <div class="mushaf-divider"></div>
-        <div class="skel-bar skel-basmala"></div>
-        <div class="skel-bar skel-line-full"></div>
-        <div class="skel-bar skel-line-96"></div>
-        <div class="skel-bar skel-line-full"></div>
-        <div class="skel-bar skel-line-92"></div>
-        <div class="skel-bar skel-line-full"></div>
-        <div class="skel-bar skel-line-96"></div>
-        <div class="skel-bar skel-line-76"></div>
-      </div>
-    </main>
-
-    <!-- ── Bottom Surah Navigation Footer ── -->
-    <footer class="bottom-nav-card" id="bottom-nav-card">
-      <a href="#" class="bottom-nav-btn" id="bottom-prev-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-        </svg>
-        <span id="bottom-prev-text">السورة السابقة</span>
-      </a>
-
-      <a
-        href="index.html"
-        class="bottom-nav-btn"
-        style="color: #ffffff; background: rgba(220, 38, 38, 0.35)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
-          />
-        </svg>
-        <span>فهرس القرآن الكريم</span>
-      </a>
-
-      <a href="#" class="bottom-nav-btn" id="bottom-next-btn">
-        <span id="bottom-next-text">السورة التالية</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
-        </svg>
-      </a>
-    </footer>
-
-    <!-- ── Floating Scroll-to-Top Button (Exact Portfolio Match) ── -->
-    <button
-      type="button"
-      class="scroll-top-btn"
-      id="scroll-top-btn"
-      title="العودة لأعلى الصفحة"
-      aria-label="العودة لأعلى الصفحة"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 5l-3.8 4.2h2.8V19h2V9.2h2.8L12 5z" />
-      </svg>
-    </button>
-
-    <!-- ── Multi-Bookmarks Modal (يفتح فقط عند وجود أكثر من آية محفوظة) ── -->
+    <!-- Multi-Bookmarks Modal (يفتح فقط عند وجود أكثر من آية محفوظة) -->
     <div class="bookmarks-modal-backdrop" id="suraBookmarksModal">
       <div class="bookmarks-modal" role="dialog" aria-label="الآيات المحفوظة">
         <div class="bookmarks-modal-head">
           <span class="bookmarks-modal-title">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"
-              />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" /></svg>
             <span>الآيات المحفوظة</span>
           </span>
           <div class="bookmarks-head-actions">
-            <button
-              type="button"
-              class="bookmarks-add-cur-btn"
-              id="bookmarkSaveCurrentBtn"
-            >
-              + حفظ الآية الحالية
-            </button>
-            <button
-              type="button"
-              class="bookmarks-close-btn"
-              id="closeSuraBookmarksBtn"
-              aria-label="إغلاق"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-                />
-              </svg>
+            <button type="button" class="bookmarks-add-cur-btn" id="bookmarkSaveCurrentBtn">+ حفظ الآية الحالية</button>
+            <button type="button" class="bookmarks-close-btn" id="closeSuraBookmarksBtn" aria-label="إغلاق">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
             </button>
           </div>
         </div>
@@ -2208,34 +1743,33 @@
       </div>
     </div>
 
-    <!-- ── Subtle Toast Notification ── -->
-    <div class="quran-toast" id="quran-toast" role="status" aria-live="polite">
+    <!-- Floating Scroll-to-Top Button -->
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" title="العودة لأعلى الصفحة" aria-label="العودة لأعلى الصفحة">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+        <path d="M12 5l-3.8 4.2h2.8V19h2V9.2h2.8L12 5z" />
       </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="quran-toast" id="quran-toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" /></svg>
       <span id="quran-toast-text"></span>
     </div>
 
     <script>
       const SURAH_NAMES = [
-        "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام",
-        "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد",
-        "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
-        "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء",
-        "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة",
-        "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
-        "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد",
-        "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر",
-        "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
-        "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم",
-        "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل",
-        "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات",
-        "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج",
-        "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل",
-        "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة",
-        "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل",
-        "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد",
-        "الإخلاص", "الفلق", "الناس",
+        "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+        "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+        "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+        "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+        "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+        "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+        "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+        "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+        "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+        "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+        "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+        "المسد","الإخلاص","الفلق","الناس",
       ];
 
       const RECITERS = {
@@ -2273,7 +1807,8 @@
         ahmadkaseb: {
           name: "الشيخ أحمد كاسب",
           ayahPath: null,
-          fullUrl: (sNum) => `https://archive.org/download/Ahmad-Kaseb/${sNum}.mp3`,
+          fullUrl: (sNum) =>
+            `https://archive.org/download/Ahmad-Kaseb/${sNum}.mp3`,
         },
       };
 
@@ -2287,26 +1822,66 @@
       const initialAyahParam = parseInt(searchParams.get("ayah"), 10) || 0;
       const bismillah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
-      // ── Ayah Audio Pool ──
+      // ── Sidebar Collapse / Expand (Synced with index.html) ──
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+      const sidebarCollapseBtn = document.getElementById("sidebarCollapseBtn");
+      const railExpandBtn = document.getElementById("railExpandBtn");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const contentBody = document.getElementById("contentBody");
+
+      if (localStorage.getItem("quran-sidebar-collapsed") === "true") {
+        document.body.classList.add("sidebar-collapsed");
+      }
+
+      function expandDesktopSidebar() {
+        document.body.classList.remove("sidebar-collapsed");
+        localStorage.setItem("quran-sidebar-collapsed", "false");
+      }
+
+      function collapseDesktopSidebar() {
+        if (window.innerWidth <= 860) {
+          sidebar.classList.remove("open");
+          sidebarOverlay.classList.remove("active");
+        } else {
+          document.body.classList.add("sidebar-collapsed");
+          localStorage.setItem("quran-sidebar-collapsed", "true");
+        }
+      }
+
+      sidebarCollapseBtn.addEventListener("click", collapseDesktopSidebar);
+      railExpandBtn.addEventListener("click", expandDesktopSidebar);
+      mobileMenuBtn.addEventListener("click", () => {
+        sidebar.classList.add("open");
+        sidebarOverlay.classList.add("active");
+      });
+      sidebarOverlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("active");
+      });
+
+      // ── Double-Buffered Gapless Audio Engine ──
       const audioSlotA = new Audio();
       const audioSlotB = new Audio();
-      const audioSlots = [
-        audioSlotA,
-        audioSlotB,
-        ...Array.from({ length: 4 }, () => new Audio()),
-      ];
-      audioSlots.forEach((slot) => {
-        slot.preload = "auto";
-      });
+      audioSlotA.preload = "auto";
+      audioSlotB.preload = "auto";
       let activeAudio = audioSlotA;
-      const preloadedAyahs = new Map();
+      let standbyAudio = audioSlotB;
+      let preloadedIndex = -1;
+      let preloadedReciter = "";
 
       // DOM Elements
-      const mainNavbar = document.getElementById("main-navbar");
       const navSurahTitle = document.getElementById("nav-surah-title");
+      const mobileSurahTitle = document.getElementById("mobileSurahTitle");
       const playBtn = document.getElementById("play-btn");
       const playBtnIcon = document.getElementById("play-btn-icon");
-      const audioStatus = document.getElementById("settings-ayah-status");
+      const railPlayBtn = document.getElementById("railPlayBtn");
+      const railPlayIcon = document.getElementById("rail-play-icon");
+      const mobilePlayBtn = document.getElementById("mobilePlayBtn");
+      const mobilePlayIcon = document.getElementById("mobile-play-icon");
+
+      const audioStatus = document.getElementById("audio-status");
+      const livePulse = document.getElementById("live-pulse");
       const audioProgress = document.getElementById("audio-progress");
       const audioCurrentTime = document.getElementById("audio-current-time");
       const audioDurationTime = document.getElementById("audio-duration-time");
@@ -2315,7 +1890,6 @@
       const topNextBtn = document.getElementById("top-next-surah-btn");
       const topPrevName = document.getElementById("top-prev-surah-name");
       const topNextName = document.getElementById("top-next-surah-name");
-
       const bottomPrevBtn = document.getElementById("bottom-prev-btn");
       const bottomNextBtn = document.getElementById("bottom-next-btn");
       const bottomPrevText = document.getElementById("bottom-prev-text");
@@ -2343,13 +1917,8 @@
       const fontUpBtn = document.getElementById("font-up-btn");
       const fontValEl = document.getElementById("font-val");
 
-      const settingsGearBtn = document.getElementById("settings-gear-btn");
-      const settingsPopover = document.getElementById("settings-popover");
-      const settingsWrap = document.getElementById("settings-wrap");
-
-      const inlineSearchWrap = document.getElementById("inline-search-wrap");
-      const toggleSearchBtn = document.getElementById("toggle-search-btn");
       const surahSearchInput = document.getElementById("surah-search-input");
+      const sbSearchNav = document.getElementById("sb-search-nav");
       const searchCountBadge = document.getElementById("search-count-badge");
       const searchPrevBtn = document.getElementById("search-prev-btn");
       const searchNextBtn = document.getElementById("search-next-btn");
@@ -2357,15 +1926,36 @@
 
       const bookmarkAyahBtn = document.getElementById("bookmark-ayah-btn");
       const bookmarkBtnIcon = document.getElementById("bookmark-btn-icon");
-      const bookmarkBanner = document.getElementById("bookmark-banner");
-      const bookmarkBannerText = document.getElementById("bookmark-banner-text");
-      const bookmarkJumpBtn = document.getElementById("bookmark-jump-btn");
-      const bookmarkRemoveBtn = document.getElementById("bookmark-remove-btn");
+      const bookmarkCountBadge = document.getElementById("bookmark-count-badge");
+      const railBookmarkBtn = document.getElementById("railBookmarkBtn");
+      const railBookmarkIcon = document.getElementById("rail-bookmark-icon");
+      const railBookmarkBadge = document.getElementById("rail-bookmark-badge");
+      const suraBookmarksModal = document.getElementById("suraBookmarksModal");
+      const suraBookmarksList = document.getElementById("suraBookmarksList");
+      const closeSuraBookmarksBtn = document.getElementById("closeSuraBookmarksBtn");
+      const bookmarkSaveCurrentBtn = document.getElementById("bookmarkSaveCurrentBtn");
+
+      const railSearchBtn = document.getElementById("railSearchBtn");
+      const railSettingsBtn = document.getElementById("railSettingsBtn");
+      const sidebarScroll = document.getElementById("sidebarScroll");
+      const sbSettingsAnchor = document.getElementById("sbSettingsAnchor");
 
       const quranToast = document.getElementById("quran-toast");
       const quranToastText = document.getElementById("quran-toast-text");
       const readingProgressFill = document.getElementById("reading-progress-fill");
       const scrollTopBtn = document.getElementById("scroll-top-btn");
+
+      // Rail Quick Actions
+      railSearchBtn.addEventListener("click", () => {
+        expandDesktopSidebar();
+        setTimeout(() => surahSearchInput.focus(), 100);
+      });
+      railSettingsBtn.addEventListener("click", () => {
+        expandDesktopSidebar();
+        setTimeout(() => {
+          sbSettingsAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      });
 
       // State
       let currentSurah = null;
@@ -2388,17 +1978,10 @@
       const AUTO_SCROLL_SPEEDS = [
         { label: "بطيء", pxPerSec: 22 },
         { label: "متوسط", pxPerSec: 44 },
-        { label: "سريع", pxPerSec: 132 },
+        { label: "سريع", pxPerSec: 78 },
       ];
-      let autoScrollSpeedIdx = parseInt(
-        localStorage.getItem("quran-autoscroll-speed"),
-        10,
-      );
-      if (
-        isNaN(autoScrollSpeedIdx) ||
-        autoScrollSpeedIdx < 0 ||
-        autoScrollSpeedIdx >= AUTO_SCROLL_SPEEDS.length
-      ) {
+      let autoScrollSpeedIdx = parseInt(localStorage.getItem("quran-autoscroll-speed"), 10);
+      if (isNaN(autoScrollSpeedIdx) || autoScrollSpeedIdx < 0 || autoScrollSpeedIdx >= AUTO_SCROLL_SPEEDS.length) {
         autoScrollSpeedIdx = 1;
       }
       let autoScrollActive = false;
@@ -2407,9 +1990,7 @@
 
       let currentVolume = 1;
       const savedVol = parseFloat(localStorage.getItem("quran-player-volume"));
-      if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
-        currentVolume = savedVol;
-      }
+      if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) currentVolume = savedVol;
       let prevVolume = currentVolume || 1;
       volumeSlider.value = currentVolume;
 
@@ -2423,13 +2004,10 @@
       }
 
       function showToast(msg) {
-        if (!quranToast || !quranToastText) return;
         quranToastText.textContent = msg;
         quranToast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          quranToast.classList.remove("show");
-        }, 2300);
+        toastTimer = setTimeout(() => quranToast.classList.remove("show"), 2300);
       }
 
       function applyAudioProps(el) {
@@ -2451,128 +2029,37 @@
         reciterSelect.value = currentReciterKey;
         speedValEl.textContent = `${playbackRate}x`;
         fontValEl.textContent = `${fontScale}%`;
-        audioSlots.forEach((slot) => applyAudioProps(slot));
+        applyAudioProps(audioSlotA);
+        applyAudioProps(audioSlotB);
         applyFontScale();
       }
 
       function applyFontScale() {
         const flow = document.querySelector(".aya-text-flow");
-        if (flow) {
-          flow.style.fontSize = `${(1.7 * fontScale) / 100}rem`;
-        }
+        if (flow) flow.style.fontSize = `${(1.7 * fontScale) / 100}rem`;
       }
 
-      // ── Smart Auto-Hide Navbar (تأخير اختفاء القائمة عند النزول) ──
-      let lastScrollY = window.scrollY || 0;
-      let scrollTicking = false;
-      let navHideTimer = null;
-
-      function handleScrollFrame() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const pct =
-          docHeight > 0
-            ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
-            : 0;
+      // Reading Progress & Scroll-to-Top inside .content-body
+      contentBody.addEventListener("scroll", () => {
+        const scrollTop = contentBody.scrollTop;
+        const maxScroll = contentBody.scrollHeight - contentBody.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
         readingProgressFill.style.width = `${pct.toFixed(1)}%`;
-
         scrollTopBtn.classList.toggle("visible", scrollTop > 300);
-
-        const uiBusy =
-          settingsPopover.classList.contains("open") ||
-          inlineSearchWrap.classList.contains("open");
-
-        if (scrollTop <= 40 || uiBusy) {
-          if (navHideTimer) {
-            clearTimeout(navHideTimer);
-            navHideTimer = null;
-          }
-          mainNavbar.classList.remove("nav-hidden");
-        } else {
-          const delta = scrollTop - lastScrollY;
-          if (delta > 10 && scrollTop > 480) {
-            if (!navHideTimer) {
-              navHideTimer = setTimeout(() => {
-                if (
-                  (window.scrollY || document.documentElement.scrollTop) > 480 &&
-                  !settingsPopover.classList.contains("open") &&
-                  !inlineSearchWrap.classList.contains("open")
-                ) {
-                  mainNavbar.classList.add("nav-hidden");
-                }
-                navHideTimer = null;
-              }, 1300);
-            }
-          } else if (delta < -4) {
-            if (navHideTimer) {
-              clearTimeout(navHideTimer);
-              navHideTimer = null;
-            }
-            mainNavbar.classList.remove("nav-hidden");
-          }
-        }
-
-        lastScrollY = scrollTop;
-        scrollTicking = false;
-      }
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!scrollTicking) {
-            scrollTicking = true;
-            requestAnimationFrame(handleScrollFrame);
-          }
-        },
-        { passive: true },
-      );
+      }, { passive: true });
 
       scrollTopBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        contentBody.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // ── Settings Popover ──
-      function closeSettings() {
-        settingsPopover.classList.remove("open");
-        settingsGearBtn.classList.remove("gear-open", "active");
-        settingsGearBtn.setAttribute("aria-expanded", "false");
-      }
-
-      settingsGearBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = settingsPopover.classList.toggle("open");
-        settingsGearBtn.classList.toggle("gear-open", isOpen);
-        settingsGearBtn.classList.toggle("active", isOpen);
-        settingsGearBtn.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      document.addEventListener("click", (e) => {
-        if (
-          settingsPopover.classList.contains("open") &&
-          !settingsWrap.contains(e.target)
-        ) {
-          closeSettings();
-        }
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          if (settingsPopover.classList.contains("open")) {
-            closeSettings();
-          } else if (inlineSearchWrap.classList.contains("open")) {
-            closeSurahSearch();
-          }
-        }
-      });
-
-      // ── Reciter Selection ──
+      // Reciter Selection
       reciterSelect.addEventListener("change", () => {
         const val = reciterSelect.value;
         if (!RECITERS[val]) return;
         currentReciterKey = val;
         localStorage.setItem("quran-reciter", val);
-        clearAyahPreloads();
+        preloadedIndex = -1;
+        preloadedReciter = "";
         updateToggleStates();
         const wasPlaying = !activeAudio.paused;
         if (!RECITERS[val].ayahPath) {
@@ -2582,25 +2069,19 @@
           showToast(`${RECITERS[val].name} (سورة كاملة)`);
           return;
         }
-        if (fullSurahMode) {
-          loadFullSurah(wasPlaying);
-        } else {
-          loadAudioAyah(currentAyaIndex, wasPlaying);
-        }
+        if (fullSurahMode) loadFullSurah(wasPlaying);
+        else loadAudioAyah(currentAyaIndex, wasPlaying);
         showToast(`القارئ: ${RECITERS[val].name}`);
       });
 
-      // ── Volume Controls ──
+      // Volume
       function updateVolIcon(vol) {
         if (vol <= 0) {
-          volIcon.innerHTML =
-            '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 4v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+          volIcon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 4v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
         } else if (vol < 0.5) {
-          volIcon.innerHTML =
-            '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>';
+          volIcon.innerHTML = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>';
         } else {
-          volIcon.innerHTML =
-            '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+          volIcon.innerHTML = '<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
         }
       }
       updateVolIcon(currentVolume);
@@ -2608,7 +2089,8 @@
       volumeSlider.addEventListener("input", (e) => {
         currentVolume = parseFloat(e.target.value);
         localStorage.setItem("quran-player-volume", String(currentVolume));
-        audioSlots.forEach((slot) => applyAudioProps(slot));
+        applyAudioProps(audioSlotA);
+        applyAudioProps(audioSlotB);
         updateVolIcon(currentVolume);
       });
 
@@ -2621,11 +2103,12 @@
         }
         volumeSlider.value = currentVolume;
         localStorage.setItem("quran-player-volume", String(currentVolume));
-        audioSlots.forEach((slot) => applyAudioProps(slot));
+        applyAudioProps(audioSlotA);
+        applyAudioProps(audioSlotB);
         updateVolIcon(currentVolume);
       });
 
-      // ── Auto-Scroll while Reading ──
+      // Auto-Scroll inside .content-body
       function stopAutoScroll() {
         autoScrollActive = false;
         if (autoScrollRaf) {
@@ -2642,15 +2125,8 @@
         const dt = Math.min((ts - autoScrollLastTs) / 1000, 0.1);
         autoScrollLastTs = ts;
 
-        window.scrollBy({
-          top: AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].pxPerSec * dt,
-          behavior: "instant",
-        });
-
-        if (
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 4
-        ) {
+        contentBody.scrollTop += AUTO_SCROLL_SPEEDS[autoScrollSpeedIdx].pxPerSec * dt;
+        if (contentBody.scrollTop + contentBody.clientHeight >= contentBody.scrollHeight - 4) {
           stopAutoScroll();
           return;
         }
@@ -2676,7 +2152,6 @@
           updateToggleStates();
         }
       });
-
       scrollSpeedUpBtn.addEventListener("click", () => {
         if (autoScrollSpeedIdx < AUTO_SCROLL_SPEEDS.length - 1) {
           autoScrollSpeedIdx++;
@@ -2685,7 +2160,7 @@
         }
       });
 
-      // ── Repeat, Auto-Next, Focus, Speed, Font ──
+      // Settings Toggles
       repeatToggle.addEventListener("click", () => {
         repeatCurrent = !repeatCurrent;
         if (repeatCurrent) {
@@ -2720,7 +2195,6 @@
           updateToggleStates();
         }
       });
-
       speedUpBtn.addEventListener("click", () => {
         const idx = SPEED_STEPS.indexOf(playbackRate);
         if (idx < SPEED_STEPS.length - 1) {
@@ -2737,7 +2211,6 @@
           updateToggleStates();
         }
       });
-
       fontUpBtn.addEventListener("click", () => {
         if (fontScale < 150) {
           fontScale += 10;
@@ -2746,7 +2219,7 @@
         }
       });
 
-      // ── Mode Switch (Ayah by Ayah / Full Surah) ──
+      // Mode Switch
       function syncModeUi() {
         modeFullBtn.classList.toggle("active", fullSurahMode);
         modeAyahBtn.classList.toggle("active", !fullSurahMode);
@@ -2775,23 +2248,12 @@
         loadFullSurah(true);
       });
 
-      // ── Multi-Ayah Bookmarks (حفظ أي عدد من الآيات في أي سورة + انتقال مباشر لو آية واحدة) ──
-      const bookmarkCountBadge = document.getElementById("bookmark-count-badge");
-      const suraBookmarksModal = document.getElementById("suraBookmarksModal");
-      const suraBookmarksList = document.getElementById("suraBookmarksList");
-      const closeSuraBookmarksBtn = document.getElementById("closeSuraBookmarksBtn");
-      const bookmarkSaveCurrentBtn = document.getElementById("bookmarkSaveCurrentBtn");
-
+      // ── Multi-Ayah Bookmarks ──
       function getBookmarksList() {
         try {
-          const raw = JSON.parse(
-            localStorage.getItem("quran-bookmarks-list") || "null",
-          );
+          const raw = JSON.parse(localStorage.getItem("quran-bookmarks-list") || "null");
           if (Array.isArray(raw)) return raw;
-          // ترحيل العلامات القديمة تلقائيًا
-          const oldMap = JSON.parse(
-            localStorage.getItem("quran-bookmarks") || "{}",
-          );
+          const oldMap = JSON.parse(localStorage.getItem("quran-bookmarks") || "{}");
           const migrated = Object.entries(oldMap).map(([sId, aNum]) => ({
             surahId: parseInt(sId, 10),
             surahName: SURAH_NAMES[parseInt(sId, 10) - 1] || "",
@@ -2800,10 +2262,7 @@
             updatedAt: Date.now(),
           }));
           if (migrated.length > 0) {
-            localStorage.setItem(
-              "quran-bookmarks-list",
-              JSON.stringify(migrated),
-            );
+            localStorage.setItem("quran-bookmarks-list", JSON.stringify(migrated));
           }
           return migrated;
         } catch {
@@ -2813,38 +2272,25 @@
 
       function saveBookmarksList(list) {
         localStorage.setItem("quran-bookmarks-list", JSON.stringify(list));
-        if (list.length > 0) {
-          localStorage.setItem("quran-last-bookmark", JSON.stringify(list[0]));
-        } else {
-          localStorage.removeItem("quran-last-bookmark");
-        }
+        if (list.length > 0) localStorage.setItem("quran-last-bookmark", JSON.stringify(list[0]));
+        else localStorage.removeItem("quran-last-bookmark");
       }
 
       function isAyahBookmarked(sId, aNum) {
-        return getBookmarksList().some(
-          (b) => b.surahId === sId && b.ayahNumber === aNum,
-        );
+        return getBookmarksList().some((b) => b.surahId === sId && b.ayahNumber === aNum);
       }
 
       function getAyahSnippet(ayahNumber) {
         if (!currentSurah) return "";
-        const found = currentSurah.ayahs.find(
-          (a) => a.numberInSurah === ayahNumber,
-        );
+        const found = currentSurah.ayahs.find((a) => a.numberInSurah === ayahNumber);
         if (!found) return "";
-        const clean = removeBismillah(
-          found.text,
-          currentSurah.number,
-          found.numberInSurah,
-        );
+        const clean = removeBismillah(found.text, currentSurah.number, found.numberInSurah);
         return clean.length > 72 ? clean.slice(0, 72) + "..." : clean;
       }
 
       function saveBookmarkAyah(ayahNumber) {
         const list = getBookmarksList();
-        const existsIdx = list.findIndex(
-          (b) => b.surahId === surahId && b.ayahNumber === ayahNumber,
-        );
+        const existsIdx = list.findIndex((b) => b.surahId === surahId && b.ayahNumber === ayahNumber);
         const surahPlainName = SURAH_NAMES[surahId - 1] || "";
         const entry = {
           surahId,
@@ -2857,7 +2303,6 @@
         list.unshift(entry);
         saveBookmarksList(list);
         syncBookmarkUI();
-        window.QuranCloudSync?.pushState();
         showToast(`تم حفظ الآية ${ayahNumber} — سورة ${surahPlainName}`);
       }
 
@@ -2867,30 +2312,22 @@
         );
         saveBookmarksList(updated);
         syncBookmarkUI();
-        window.QuranCloudSync?.pushState();
-        if (updated.length <= 1 && suraBookmarksModal) {
-          suraBookmarksModal.classList.remove("open");
-        } else {
-          renderBookmarksModalList();
-        }
+        if (updated.length <= 1) suraBookmarksModal.classList.remove("open");
+        else renderBookmarksModalList();
         showToast("تمت إزالة العلامة المرجعية");
       }
 
       function jumpToBookmarkItem(b) {
-        if (suraBookmarksModal) suraBookmarksModal.classList.remove("open");
+        suraBookmarksModal.classList.remove("open");
         if (b.surahId === surahId && currentSurah) {
-          const targetIdx = currentSurah.ayahs.findIndex(
-            (a) => a.numberInSurah === b.ayahNumber,
-          );
+          const targetIdx = currentSurah.ayahs.findIndex((a) => a.numberInSurah === b.ayahNumber);
           if (targetIdx !== -1) {
             if (fullSurahMode && RECITERS[currentReciterKey]?.ayahPath) {
               fullSurahMode = false;
               syncModeUi();
             }
             if (!fullSurahMode) loadAudioAyah(targetIdx, false);
-            const el = document.querySelector(
-              `.aya-span[data-index="${targetIdx}"]`,
-            );
+            const el = document.querySelector(`.aya-span[data-index="${targetIdx}"]`);
             if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         } else {
@@ -2899,7 +2336,6 @@
       }
 
       function renderBookmarksModalList() {
-        if (!suraBookmarksList) return;
         const list = getBookmarksList();
         suraBookmarksList.innerHTML = "";
         list.forEach((b) => {
@@ -2927,11 +2363,8 @@
           del.type = "button";
           del.className = "bookmark-del-btn";
           del.title = "حذف";
-          del.innerHTML =
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
-          del.addEventListener("click", () =>
-            removeBookmarkItem(b.surahId, b.ayahNumber),
-          );
+          del.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+          del.addEventListener("click", () => removeBookmarkItem(b.surahId, b.ayahNumber));
 
           row.appendChild(btn);
           row.appendChild(del);
@@ -2942,19 +2375,17 @@
       function syncBookmarkUI() {
         const list = getBookmarksList();
         const hasAny = list.length > 0;
+        const filledPath = '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>';
+        const outlinePath = '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"/>';
 
         bookmarkAyahBtn.classList.toggle("active", hasAny);
-        bookmarkAyahBtn.setAttribute("aria-pressed", String(hasAny));
-        bookmarkBtnIcon.innerHTML = hasAny
-          ? '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>'
-          : '<path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"/>';
+        bookmarkBtnIcon.innerHTML = hasAny ? filledPath : outlinePath;
+        bookmarkCountBadge.textContent = String(list.length);
 
-        if (bookmarkCountBadge) {
-          bookmarkCountBadge.textContent = String(list.length);
-          bookmarkCountBadge.classList.toggle("show", list.length > 1);
-        }
-
-        if (bookmarkBanner) bookmarkBanner.classList.remove("visible");
+        railBookmarkBtn.classList.toggle("active", hasAny);
+        railBookmarkIcon.innerHTML = hasAny ? filledPath : outlinePath;
+        railBookmarkBadge.textContent = String(list.length);
+        railBookmarkBadge.classList.toggle("show", list.length > 1);
 
         document.querySelectorAll(".aya-span").forEach((el) => {
           const aNum = parseInt(el.dataset.ayahNumber, 10);
@@ -2962,44 +2393,38 @@
         });
       }
 
-      bookmarkAyahBtn.addEventListener("click", () => {
+      function handleBookmarkAction() {
         const list = getBookmarksList();
         if (list.length === 0) {
           if (!currentSurah) return;
           const ayah = currentSurah.ayahs[currentAyaIndex];
           if (ayah) saveBookmarkAyah(ayah.numberInSurah);
         } else if (list.length === 1) {
-          // آية واحدة فقط محفوظة -> انتقال مباشر لها بدون فتح القائمة!
           jumpToBookmarkItem(list[0]);
         } else {
-          // أكثر من آية محفوظة -> فتح قائمة الآيات المحفوظة
           renderBookmarksModalList();
-          if (suraBookmarksModal) suraBookmarksModal.classList.add("open");
+          suraBookmarksModal.classList.add("open");
+        }
+      }
+
+      bookmarkAyahBtn.addEventListener("click", handleBookmarkAction);
+      railBookmarkBtn.addEventListener("click", handleBookmarkAction);
+
+      bookmarkSaveCurrentBtn.addEventListener("click", () => {
+        if (!currentSurah) return;
+        const ayah = currentSurah.ayahs[currentAyaIndex];
+        if (ayah) {
+          saveBookmarkAyah(ayah.numberInSurah);
+          renderBookmarksModalList();
         }
       });
 
-      if (bookmarkSaveCurrentBtn) {
-        bookmarkSaveCurrentBtn.addEventListener("click", () => {
-          if (!currentSurah) return;
-          const ayah = currentSurah.ayahs[currentAyaIndex];
-          if (ayah) {
-            saveBookmarkAyah(ayah.numberInSurah);
-            renderBookmarksModalList();
-          }
-        });
-      }
+      closeSuraBookmarksBtn.addEventListener("click", () => suraBookmarksModal.classList.remove("open"));
+      suraBookmarksModal.addEventListener("click", (e) => {
+        if (e.target === suraBookmarksModal) suraBookmarksModal.classList.remove("open");
+      });
 
-      if (closeSuraBookmarksBtn && suraBookmarksModal) {
-        closeSuraBookmarksBtn.addEventListener("click", () =>
-          suraBookmarksModal.classList.remove("open"),
-        );
-        suraBookmarksModal.addEventListener("click", (e) => {
-          if (e.target === suraBookmarksModal)
-            suraBookmarksModal.classList.remove("open");
-        });
-      }
-
-      // ── Inline In-Surah Search (يفتح بجانب زر البحث في الناف بار مباشرة) ──
+      // ── In-Surah Search ──
       function normalizeArabicChar(ch) {
         if (/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/.test(ch)) return "";
         if (ch === "أ" || ch === "إ" || ch === "آ" || ch === "ٱ") return "ا";
@@ -3028,11 +2453,7 @@
       }
 
       function escapeHtml(str) {
-        return str
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
       function buildHighlightedHtml(originalText, normQuery) {
@@ -3045,17 +2466,13 @@
           if (found === -1) break;
           const origStart = map[found];
           let origEnd = map[found + normQuery.length - 1] + 1;
-          while (
-            origEnd < originalText.length &&
-            /[\u064B-\u065F\u0670\u06D6-\u06ED]/.test(originalText[origEnd])
-          ) {
+          while (origEnd < originalText.length && /[\u064B-\u065F\u0670\u06D6-\u06ED]/.test(originalText[origEnd])) {
             origEnd++;
           }
           ranges.push([origStart, origEnd]);
           startPos = found + normQuery.length;
         }
         if (ranges.length === 0) return null;
-
         let html = "";
         let cursor = 0;
         for (const [s, e] of ranges) {
@@ -3078,12 +2495,10 @@
           const textWrap = span.querySelector(".aya-text-body");
           if (!textWrap) return;
           const orig = span.dataset.cleanText || "";
-
           if (!normQuery) {
             textWrap.textContent = orig + " ";
             return;
           }
-
           const highlighted = buildHighlightedHtml(orig, normQuery);
           if (highlighted) {
             textWrap.innerHTML = highlighted + " ";
@@ -3094,15 +2509,15 @@
         });
 
         if (!normQuery) {
-          searchCountBadge.style.display = "none";
+          sbSearchNav.classList.remove("show");
           searchPrevBtn.disabled = true;
           searchNextBtn.disabled = true;
           return;
         }
 
-        searchCountBadge.style.display = "inline-block";
+        sbSearchNav.classList.add("show");
         if (searchMatches.length === 0) {
-          searchCountBadge.textContent = "0/0";
+          searchCountBadge.textContent = "لا توجد نتائج";
           searchPrevBtn.disabled = true;
           searchNextBtn.disabled = true;
         } else {
@@ -3119,31 +2534,8 @@
         const target = searchMatches[activeMatchIdx];
         target.classList.add("search-current-match");
         target.scrollIntoView({ behavior: "smooth", block: "center" });
-        searchCountBadge.textContent = `${activeMatchIdx + 1}/${searchMatches.length}`;
+        searchCountBadge.textContent = `${activeMatchIdx + 1} / ${searchMatches.length}`;
       }
-
-      function openSurahSearch() {
-        inlineSearchWrap.classList.add("open");
-        toggleSearchBtn.classList.add("active");
-        toggleSearchBtn.setAttribute("aria-expanded", "true");
-        setTimeout(() => surahSearchInput.focus(), 60);
-      }
-
-      function closeSurahSearch() {
-        inlineSearchWrap.classList.remove("open");
-        toggleSearchBtn.classList.remove("active");
-        toggleSearchBtn.setAttribute("aria-expanded", "false");
-        surahSearchInput.value = "";
-        runSurahSearch("");
-      }
-
-      toggleSearchBtn.addEventListener("click", () => {
-        if (inlineSearchWrap.classList.contains("open")) {
-          closeSurahSearch();
-        } else {
-          openSurahSearch();
-        }
-      });
 
       surahSearchInput.addEventListener("input", (e) => runSurahSearch(e.target.value));
       surahSearchInput.addEventListener("keydown", (e) => {
@@ -3154,7 +2546,10 @@
       });
       searchNextBtn.addEventListener("click", () => jumpToSearchMatch(activeMatchIdx + 1));
       searchPrevBtn.addEventListener("click", () => jumpToSearchMatch(activeMatchIdx - 1));
-      searchClearBtn.addEventListener("click", closeSurahSearch);
+      searchClearBtn.addEventListener("click", () => {
+        surahSearchInput.value = "";
+        runSurahSearch("");
+      });
 
       // ── Surah Navigation ──
       function setupSurahNavigation() {
@@ -3166,8 +2561,7 @@
           const href = `sura.html?id=${prevIndex}${fullSurahMode ? "&mode=full" : ""}`;
           topPrevBtn.classList.remove("disabled");
           topPrevBtn.href = href;
-          topPrevName.textContent = `سورة ${prevName}`;
-
+          topPrevName.textContent = prevName;
           bottomPrevBtn.classList.remove("disabled");
           bottomPrevBtn.href = href;
           bottomPrevText.textContent = `السورة السابقة: ${prevName}`;
@@ -3185,8 +2579,7 @@
           const href = `sura.html?id=${nextIndex}${fullSurahMode ? "&mode=full" : ""}`;
           topNextBtn.classList.remove("disabled");
           topNextBtn.href = href;
-          topNextName.textContent = `سورة ${nextName}`;
-
+          topNextName.textContent = nextName;
           bottomNextBtn.classList.remove("disabled");
           bottomNextBtn.href = href;
           bottomNextText.textContent = `السورة التالية: ${nextName}`;
@@ -3208,7 +2601,7 @@
         window.location.href = `sura.html?${params.toString()}`;
       }
 
-      // ── Fetch & Render Surah ──
+      // ── Fetch & Display Surah ──
       function fetchSurahData(url) {
         return fetch(url)
           .then((res) => {
@@ -3216,9 +2609,7 @@
             return res.json();
           })
           .then((json) => {
-            if (!json.data || !Array.isArray(json.data.ayahs)) {
-              throw new Error("Invalid payload");
-            }
+            if (!json.data || !Array.isArray(json.data.ayahs)) throw new Error("Invalid payload");
             return json.data;
           });
       }
@@ -3226,18 +2617,15 @@
       function displaySurah(surah) {
         currentSurah = surah;
         const cleanTashkeelName = currentSurah.name
-          .replace(
-            /^\s*س[\u064B-\u065F\u0670]*و[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*[ةه][\u064B-\u065F\u0670]*\s+/u,
-            "",
-          )
+          .replace(/^\s*س[\u064B-\u065F\u0670]*و[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*[ةه][\u064B-\u065F\u0670]*\s+/u, "")
           .trim();
         const plainName = SURAH_NAMES[surahId - 1] || cleanTashkeelName;
         currentSurahHeadingText = `سُورَةُ ${cleanTashkeelName}`;
 
         document.title = `سورة ${plainName} | Quran`;
         navSurahTitle.textContent = `سورة ${plainName}`;
-        document.getElementById("sura-ayah-count").textContent =
-          `عدد الآيات: ${currentSurah.numberOfAyahs}`;
+        mobileSurahTitle.textContent = `سورة ${plainName}`;
+        document.getElementById("sura-ayah-count").textContent = `${currentSurah.numberOfAyahs} آية`;
         document.getElementById("sura-revelation").textContent =
           currentSurah.revelationType === "Meccan" ? "مكية" : "مدنية";
 
@@ -3246,15 +2634,10 @@
         initPlayer();
       }
 
-      fetchSurahData(
-        `https://api.alquran.cloud/v1/surah/${surahId}/ar.abdulbasit_mujawwad`,
-      )
-        .catch(() =>
-          fetchSurahData(`https://api.alquran.cloud/v1/surah/${surahId}`),
-        )
+      fetchSurahData(`https://api.alquran.cloud/v1/surah/${surahId}/ar.abdulbasit_mujawwad`)
+        .catch(() => fetchSurahData(`https://api.alquran.cloud/v1/surah/${surahId}`))
         .then(displaySurah)
-        .catch((err) => {
-          console.error("Failed to load surah:", err);
+        .catch(() => {
           navSurahTitle.textContent = "تعذر التحميل";
           document.getElementById("ayat-container").innerHTML =
             '<p class="error">تعذر تحميل بيانات السورة الكريمة. يرجى التحقق من اتصال الإنترنت ثم إعادة المحاولة.</p>';
@@ -3275,83 +2658,52 @@
         if (!currentSurah) return "";
         const sNum = String(currentSurah.number).padStart(3, "0");
         const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
-        if (typeof reciter.fullUrl === "function") {
-          return reciter.fullUrl(sNum);
-        }
+        if (typeof reciter.fullUrl === "function") return reciter.fullUrl(sNum);
         return `https://download.quranicaudio.com/quran/${reciter.fullPath}/${sNum}.mp3`;
       }
 
-      function releasePreloadedAyah(index, slot) {
-        slot.pause();
-        slot.removeAttribute("src");
-        slot.load();
-        preloadedAyahs.delete(index);
-      }
-
-      function clearAyahPreloads() {
-        preloadedAyahs.forEach((slot, index) => {
-          releasePreloadedAyah(index, slot);
-        });
-      }
-
-      // Keep the next five ayahs ready while one ayah is playing.
-      function preloadNextAyah(currentIdx) {
-        if (fullSurahMode || !currentSurah) {
-          clearAyahPreloads();
+      function preloadNextAyah(nextIdx) {
+        if (fullSurahMode || !currentSurah || nextIdx < 0 || nextIdx >= currentSurah.ayahs.length) {
+          preloadedIndex = -1;
           return;
         }
-
-        const firstIdx = currentIdx + 1;
-        const lastIdx = Math.min(firstIdx + 4, currentSurah.ayahs.length - 1);
-        preloadedAyahs.forEach((slot, index) => {
-          if (index < firstIdx || index > lastIdx) {
-            releasePreloadedAyah(index, slot);
-          }
-        });
-
-        const occupiedSlots = new Set([activeAudio, ...preloadedAyahs.values()]);
-        for (let index = firstIdx; index <= lastIdx; index++) {
-          if (preloadedAyahs.has(index)) continue;
-          const slot = audioSlots.find((candidate) => !occupiedSlots.has(candidate));
-          if (!slot) break;
-
-          slot.src = getAyahAudioUrl(index);
-          applyAudioProps(slot);
-          slot.load();
-          preloadedAyahs.set(index, slot);
-          occupiedSlots.add(slot);
-        }
+        const url = getAyahAudioUrl(nextIdx);
+        if (!url) return;
+        if (preloadedIndex === nextIdx && preloadedReciter === currentReciterKey) return;
+        standbyAudio.pause();
+        standbyAudio.src = url;
+        applyAudioProps(standbyAudio);
+        standbyAudio.load();
+        preloadedIndex = nextIdx;
+        preloadedReciter = currentReciterKey;
       }
 
-      // Bind events to every player in the pool.
+      function syncPlayIcons(isPlaying) {
+        const path = isPlaying
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        playBtnIcon.innerHTML = path;
+        railPlayIcon.innerHTML = path;
+        mobilePlayIcon.innerHTML = path;
+        livePulse.classList.toggle("playing", isPlaying);
+        playBtn.title = isPlaying ? "إيقاف مؤقت" : "تشغيل";
+      }
+
       function bindAudioListeners(slot) {
         slot.addEventListener("play", () => {
-          if (slot !== activeAudio) return;
-          playBtnIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-          playBtn.setAttribute("aria-label", "إيقاف مؤقت");
-          playBtn.title = "إيقاف مؤقت";
+          if (slot === activeAudio) syncPlayIcons(true);
         });
-
         slot.addEventListener("pause", () => {
-          if (slot !== activeAudio) return;
-          playBtnIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-          playBtn.setAttribute("aria-label", "تشغيل");
-          playBtn.title = "تشغيل";
+          if (slot === activeAudio) syncPlayIcons(false);
         });
-
         slot.addEventListener("timeupdate", () => {
           if (slot !== activeAudio) return;
-          if (
-            !isDragging &&
-            Number.isFinite(slot.duration) &&
-            slot.duration > 0
-          ) {
+          if (!isDragging && Number.isFinite(slot.duration) && slot.duration > 0) {
             audioProgress.value = (slot.currentTime / slot.duration) * 100 || 0;
           }
           audioCurrentTime.textContent = formatTime(slot.currentTime);
           audioDurationTime.textContent = formatTime(slot.duration);
         });
-
         slot.addEventListener("ended", () => {
           if (slot !== activeAudio) return;
           if (repeatCurrent) {
@@ -3359,37 +2711,21 @@
             slot.play().catch(() => {});
             return;
           }
-
           if (!fullSurahMode) {
             if (currentSurah && currentAyaIndex < currentSurah.ayahs.length - 1) {
               loadAudioAyah(currentAyaIndex + 1, true);
               return;
             }
-            if (autoNextSurah && surahId < 114) {
-              goToSurah(surahId + 1, true);
-              return;
-            }
-            showToast("اكتملت تلاوة السورة");
-          } else {
-            if (autoNextSurah && surahId < 114) {
-              goToSurah(surahId + 1, true);
-              return;
-            }
-            showToast("اكتملت تلاوة السورة");
           }
-        });
-
-        slot.addEventListener("error", () => {
-          if (slot !== activeAudio) {
-            for (const [index, preloadedSlot] of preloadedAyahs) {
-              if (preloadedSlot === slot) {
-                preloadedAyahs.delete(index);
-                break;
-              }
-            }
+          if (autoNextSurah && surahId < 114) {
+            goToSurah(surahId + 1, true);
             return;
           }
-          if (fullSurahMode) {
+          showToast("اكتملت تلاوة السورة");
+        });
+        slot.addEventListener("error", () => {
+          if (slot !== activeAudio) return;
+          if (fullSurahMode && RECITERS[currentReciterKey]?.ayahPath) {
             fullSurahMode = false;
             syncModeUi();
             loadAudioAyah(currentAyaIndex, true);
@@ -3398,12 +2734,11 @@
         });
       }
 
-      audioSlots.forEach(bindAudioListeners);
+      bindAudioListeners(audioSlotA);
+      bindAudioListeners(audioSlotB);
 
       function initPlayer() {
-        if (!RECITERS[currentReciterKey]?.ayahPath) {
-          fullSurahMode = true;
-        }
+        if (!RECITERS[currentReciterKey]?.ayahPath) fullSurahMode = true;
         syncModeUi();
         updateToggleStates();
         setupMediaSession();
@@ -3411,22 +2746,16 @@
         if (fullSurahMode) {
           loadFullSurah(autoplayOnLoad);
           if (initialAyahParam > 0 && currentSurah) {
-            const foundIdx = currentSurah.ayahs.findIndex(
-              (a) => a.numberInSurah === initialAyahParam,
-            );
+            const foundIdx = currentSurah.ayahs.findIndex((a) => a.numberInSurah === initialAyahParam);
             if (foundIdx !== -1) {
-              const el = document.querySelector(
-                `.aya-span[data-index="${foundIdx}"]`,
-              );
+              const el = document.querySelector(`.aya-span[data-index="${foundIdx}"]`);
               if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           }
         } else {
           let startIdx = 0;
           if (initialAyahParam > 0 && currentSurah) {
-            const foundIdx = currentSurah.ayahs.findIndex(
-              (a) => a.numberInSurah === initialAyahParam,
-            );
+            const foundIdx = currentSurah.ayahs.findIndex((a) => a.numberInSurah === initialAyahParam);
             if (foundIdx !== -1) startIdx = foundIdx;
           }
           loadAudioAyah(startIdx, autoplayOnLoad);
@@ -3435,8 +2764,7 @@
       }
 
       function loadAudioAyah(index, autoPlay = false) {
-        if (!currentSurah || index < 0 || index >= currentSurah.ayahs.length)
-          return;
+        if (!currentSurah || index < 0 || index >= currentSurah.ayahs.length) return;
         currentAyaIndex = index;
         highlightActiveAyah(currentAyaIndex);
         syncBookmarkUI();
@@ -3446,45 +2774,43 @@
         audioProgress.value = 0;
         audioCurrentTime.textContent = "0:00";
 
-        const preloadedAudio = preloadedAyahs.get(index);
-        activeAudio.pause();
-        if (preloadedAudio) {
-          preloadedAyahs.delete(index);
-          activeAudio = preloadedAudio;
+        if (preloadedIndex === index && preloadedReciter === currentReciterKey && standbyAudio.src) {
+          activeAudio.pause();
+          const temp = activeAudio;
+          activeAudio = standbyAudio;
+          standbyAudio = temp;
+          preloadedIndex = -1;
           activeAudio.currentTime = 0;
           applyAudioProps(activeAudio);
           audioDurationTime.textContent = formatTime(activeAudio.duration);
         } else {
+          activeAudio.pause();
           activeAudio.src = getAyahAudioUrl(index);
           applyAudioProps(activeAudio);
           activeAudio.load();
           audioDurationTime.textContent = "0:00";
         }
 
-        if (autoPlay) {
-          activeAudio.play().catch(() => {});
-        }
-
-        preloadNextAyah(index);
+        if (autoPlay) activeAudio.play().catch(() => {});
+        preloadNextAyah(index + 1);
       }
 
       function loadFullSurah(autoPlay = false) {
         if (!currentSurah) return;
         clearAyahHighlight();
-        clearAyahPreloads();
+        preloadedIndex = -1;
+        standbyAudio.pause();
         activeAudio.pause();
         activeAudio.src = getFullSurahAudioUrl();
         applyAudioProps(activeAudio);
         activeAudio.load();
 
-        audioStatus.textContent = `كاملة (${currentSurah.numberOfAyahs})`;
+        audioStatus.textContent = `سورة كاملة (${currentSurah.numberOfAyahs})`;
         audioProgress.value = 0;
         audioCurrentTime.textContent = "0:00";
         audioDurationTime.textContent = "0:00";
 
-        if (autoPlay) {
-          activeAudio.play().catch(() => {});
-        }
+        if (autoPlay) activeAudio.play().catch(() => {});
       }
 
       function highlightActiveAyah(index) {
@@ -3502,9 +2828,7 @@
       }
 
       function clearAyahHighlight() {
-        document.querySelectorAll(".aya-span.active-aya").forEach((el) => {
-          el.classList.remove("active-aya");
-        });
+        document.querySelectorAll(".aya-span.active-aya").forEach((el) => el.classList.remove("active-aya"));
       }
 
       function togglePlay() {
@@ -3521,26 +2845,17 @@
       }
 
       playBtn.addEventListener("click", togglePlay);
+      railPlayBtn.addEventListener("click", togglePlay);
+      mobilePlayBtn.addEventListener("click", togglePlay);
 
-      audioProgress.addEventListener("mousedown", () => {
-        isDragging = true;
-      });
-      audioProgress.addEventListener(
-        "touchstart",
-        () => {
-          isDragging = true;
-        },
-        { passive: true },
-      );
-
+      audioProgress.addEventListener("mousedown", () => { isDragging = true; });
+      audioProgress.addEventListener("touchstart", () => { isDragging = true; }, { passive: true });
       function commitSeek() {
         if (Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
-          activeAudio.currentTime =
-            (audioProgress.value / 100) * activeAudio.duration;
+          activeAudio.currentTime = (audioProgress.value / 100) * activeAudio.duration;
         }
         isDragging = false;
       }
-
       audioProgress.addEventListener("change", commitSeek);
       audioProgress.addEventListener("mouseup", commitSeek);
       audioProgress.addEventListener("touchend", commitSeek);
@@ -3548,9 +2863,7 @@
       function formatTime(sec) {
         if (!Number.isFinite(sec) || isNaN(sec)) return "0:00";
         const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60)
-          .toString()
-          .padStart(2, "0");
+        const s = Math.floor(sec % 60).toString().padStart(2, "0");
         return `${m}:${s}`;
       }
 
@@ -3559,7 +2872,6 @@
         const page = document.createElement("div");
         page.className = "quran-page";
 
-        // عنوان السورة داخل صفحة المصحف بأناقة وبساطة
         const heading = document.createElement("h1");
         heading.className = "mushaf-surah-heading";
         heading.textContent = currentSurahHeadingText;
@@ -3586,6 +2898,10 @@
           span.dataset.ayahNumber = aya.numberInSurah;
 
           span.addEventListener("click", () => {
+            if (!RECITERS[currentReciterKey]?.ayahPath) {
+              togglePlay();
+              return;
+            }
             if (fullSurahMode) {
               fullSurahMode = false;
               syncModeUi();
@@ -3594,11 +2910,7 @@
           });
           span.title = `استمع للآية ${aya.numberInSurah}`;
 
-          const cleanText = removeBismillah(
-            aya.text,
-            currentSurah.number,
-            aya.numberInSurah,
-          );
+          const cleanText = removeBismillah(aya.text, currentSurah.number, aya.numberInSurah);
           span.dataset.cleanText = cleanText;
 
           const textWrap = document.createElement("span");
@@ -3641,17 +2953,9 @@
         const ms = navigator.mediaSession;
         ms.setActionHandler("play", togglePlay);
         ms.setActionHandler("pause", togglePlay);
-        ms.setActionHandler("previoustrack", () => {
-          if (surahId > 1) goToSurah(surahId - 1, true);
-        });
-        ms.setActionHandler("nexttrack", () => {
-          if (surahId < 114) goToSurah(surahId + 1, true);
-        });
+        ms.setActionHandler("previoustrack", () => { if (surahId > 1) goToSurah(surahId - 1, true); });
+        ms.setActionHandler("nexttrack", () => { if (surahId < 114) goToSurah(surahId + 1, true); });
       }
-
-      window.addEventListener("quran:cloud-updated", () => {
-        try { syncBookmarkUI(); } catch {}
-      });
 
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker
@@ -3659,9 +2963,5 @@
           .catch(() => {});
       }
     </script>
-    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-    <script src="firebase-quran.js?v=1"></script>
   </body>
 </html>

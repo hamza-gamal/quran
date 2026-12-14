@@ -70,7 +70,11 @@
             <span class="brand-title">القرآن الكريم</span>
           </a>
           <button type="button" class="sidebar-toggle-btn" id="sidebarCollapseBtn" title="طي القائمة" aria-label="طي القائمة">
-            <i class="fa-solid fa-table-columns"></i>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="15" y1="4" x2="15" y2="20" />
+              <path d="M10 9l3 3-3 3" />
+            </svg>
           </button>
         </div>
 
@@ -98,20 +102,6 @@
           <div class="sidebar-bookmarks-list" id="sidebarBookmarksList">
             <div class="sidebar-empty-hint">لا توجد آيات محفوظة بعد</div>
           </div>
-
-          <div class="sidebar-section-label">
-            <span>مشاريع CODEV</span>
-          </div>
-          <div class="sidebar-group">
-            <a href="https://hamza-gamal.github.io/note/" class="nav-item" target="_blank" rel="noopener">
-              <i class="fa-regular fa-note-sticky"></i>
-              <span>Codev Note</span>
-            </a>
-            <a href="https://hamza-gamal.github.io/codev/" class="nav-item" target="_blank" rel="noopener">
-              <i class="fa-solid fa-code"></i>
-              <span>CODEV Studio</span>
-            </a>
-          </div>
         </div>
 
         <div class="sidebar-footer">
@@ -129,7 +119,12 @@
       <!-- Collapsed Rail (Desktop) -->
       <aside class="sidebar-rail" id="sidebarRail">
         <button type="button" class="rail-btn rail-brand-btn" id="railExpandBtn" title="فتح القائمة" aria-label="فتح القائمة">
-          <img src="images/Quran.png?v=4" alt="القرآن" />
+          <img src="images/Quran.png?v=4" alt="القرآن" class="rail-brand-img" />
+          <svg class="rail-expand-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <line x1="15" y1="4" x2="15" y2="20" />
+            <path d="M12 9l-3 3 3 3" />
+          </svg>
         </button>
         <button type="button" class="rail-btn active" data-view="all" title="جميع السور" aria-label="جميع السور">
           <i class="bi bi-grid-fill"></i>
