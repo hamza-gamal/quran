@@ -297,6 +297,88 @@ body[data-theme="light"] .profile-avatar { background: #e4e4e7; color: #3f3f46; 
   flex: 0 0 8px;
 }
 .sync-dot.online { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
+.profile-menu-dots {
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+  margin-inline-start: 2px;
+  transition: color 0.16s ease;
+}
+.profile-btn:hover .profile-menu-dots { color: var(--text-main); }
+
+/* Unified Account Popover Menu */
+.account-popover {
+  position: fixed;
+  z-index: 2200;
+  min-width: 228px;
+  max-width: calc(100vw - 20px);
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: accPopIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+body[data-theme="light"] .account-popover {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+}
+@keyframes accPopIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.account-popover-item {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.account-popover-item:hover {
+  background: var(--bg-card-hover);
+}
+.account-popover-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.account-popover-left i {
+  width: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+.account-popover-item:hover .account-popover-left i {
+  color: var(--text-main);
+}
+.account-popover-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+.account-popover-portfolio .portfolio-globe-icon {
+  color: #f87171 !important;
+  font-size: 1rem;
+}
+.account-popover-ext {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+.account-popover-portfolio:hover .account-popover-ext {
+  color: var(--text-main);
+}
 
 /* Collapsed Rail */
 .sidebar-rail {
@@ -327,7 +409,36 @@ body.sidebar-collapsed .sidebar-rail { display: flex; }
 }
 .rail-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
 .rail-btn.active { background: rgba(239, 68, 68, 0.16); color: var(--primary); }
-.rail-brand-btn img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; }
+.rail-brand-btn {
+  position: relative;
+  overflow: hidden;
+}
+.rail-brand-btn .rail-brand-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: contain;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-brand-btn .rail-expand-icon {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  color: var(--text-main);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-brand-btn:hover .rail-brand-img,
+.rail-brand-btn:focus-visible .rail-brand-img {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.rail-brand-btn:hover .rail-expand-icon,
+.rail-brand-btn:focus-visible .rail-expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
 .rail-auth-btn { margin-top: auto; }
 
 /* Main Content */
@@ -771,6 +882,16 @@ body.sidebar-collapsed .sidebar-rail { display: flex; }
     font-size: 1.05rem;
   }
   .content-body { padding: 14px 12px 36px; }
-  .search-wrap { max-width: 100%; }
+  .mushaf-title { font-size: 1.32rem; }
+  .mushaf-subtitle { font-size: 0.82rem; }
+  .search-wrap { max-width: 100%; flex: 1 1 100%; }
+  .view-tabs { width: 100%; }
+  .tab-pill { flex: 1; text-align: center; padding: 0 8px; font-size: 0.8rem; }
   .surahs-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .playlist-player-card { flex-direction: column; align-items: stretch; }
+  .playlist-controls-row { justify-content: space-between; }
+}
+
+@media (max-width: 400px) {
+  .surahs-grid { grid-template-columns: 1fr; }
 }

@@ -72,6 +72,9 @@
       noSavedAyahs: "No saved ayahs yet",
       codevApps: "CODEV Apps",
       settings: "Settings",
+      account: "Account",
+      profile: "Profile",
+      home: "Home",
       signIn: "Sign In",
       localOnly: "Local only",
       allTab: "All",
@@ -121,6 +124,9 @@
       noSavedAyahs: "لا توجد آيات محفوظة بعد",
       codevApps: "تطبيقات CODEV",
       settings: "الإعدادات",
+      account: "الحساب",
+      profile: "الملف الشخصي",
+      home: "الرئيسية",
       signIn: "تسجيل الدخول",
       localOnly: "حفظ محلي فقط",
       allTab: "الكل",
@@ -365,10 +371,131 @@
 
   // Settings Modal
   function openSettingsModal() { settingsModal.hidden = false; }
-  [document.getElementById("sidebarSettingsBtn"), document.getElementById("railSettingsBtn"), document.getElementById("mobileSettingsBtn")]
-    .forEach(btn => btn?.addEventListener("click", openSettingsModal));
   closeSettingsModalBtn?.addEventListener("click", () => { settingsModal.hidden = true; });
   settingsModal?.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.hidden = true; });
+
+  // Unified Account Popover Menu
+  const accountPopover = document.getElementById("accountPopover");
+  const accMenuProfileBtn = document.getElementById("accMenuProfileBtn");
+  const accMenuSettingsBtn = document.getElementById("accMenuSettingsBtn");
+  const accMenuHomeBtn = document.getElementById("accMenuHomeBtn");
+  const accMenuPortfolioLink = document.getElementById("accMenuPortfolioLink");
+  const authTriggers = [
+    document.getElementById("sidebarAuthBtn"),
+    document.getElementById("railAuthBtn"),
+    document.getElementById("mobileAuthBtn")
+  ].filter(Boolean);
+  let activeAccountTrigger = null;
+
+  function closeAccountPopover() {
+    if (!accountPopover || accountPopover.hidden) return;
+    accountPopover.hidden = true;
+    authTriggers.forEach(btn => btn.setAttribute("aria-expanded", "false"));
+    activeAccountTrigger = null;
+  }
+
+  function positionAccountPopover(trigger) {
+    if (!accountPopover || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const pad = 10;
+    const popW = accountPopover.offsetWidth || 228;
+    const popH = accountPopover.offsetHeight || 195;
+    const isMobileTrigger = trigger.id === "mobileAuthBtn";
+    const isRtl = document.documentElement.dir === "rtl";
+
+    let left;
+    let top;
+
+    if (isMobileTrigger) {
+      top = rect.bottom + 8;
+      left = isRtl ? rect.left : rect.right - popW;
+    } else if (trigger.id === "railAuthBtn") {
+      top = rect.bottom - popH;
+      left = isRtl ? rect.left - popW - 10 : rect.right + 10;
+    } else {
+      top = rect.top - popH - 8;
+      left = isRtl ? rect.right - popW : rect.left;
+    }
+
+    if (left + popW > window.innerWidth - pad) left = window.innerWidth - popW - pad;
+    if (left < pad) left = pad;
+    if (top + popH > window.innerHeight - pad) top = window.innerHeight - popH - pad;
+    if (top < pad) top = pad;
+
+    accountPopover.style.left = `${Math.round(left)}px`;
+    accountPopover.style.top = `${Math.round(top)}px`;
+  }
+
+  function toggleAccountPopover(trigger) {
+    if (!accountPopover) return;
+    const isSame = !accountPopover.hidden && activeAccountTrigger === trigger;
+    if (isSame) {
+      closeAccountPopover();
+      return;
+    }
+    activeAccountTrigger = trigger;
+    accountPopover.hidden = false;
+    authTriggers.forEach(btn => btn.setAttribute("aria-expanded", String(btn === trigger)));
+    positionAccountPopover(trigger);
+  }
+
+  authTriggers.forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      toggleAccountPopover(btn);
+    });
+  });
+
+  accMenuProfileBtn?.addEventListener("click", () => {
+    closeAccountPopover();
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    openAuthModal();
+  });
+
+  accMenuSettingsBtn?.addEventListener("click", () => {
+    closeAccountPopover();
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    openSettingsModal();
+  });
+
+  accMenuHomeBtn?.addEventListener("click", () => {
+    closeAccountPopover();
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    if (searchInput) {
+      searchInput.value = "";
+      searchQuery = "";
+    }
+    setView("all");
+    document.getElementById("contentBody")?.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  accMenuPortfolioLink?.addEventListener("click", () => {
+    closeAccountPopover();
+  });
+
+  document.addEventListener("click", e => {
+    if (!accountPopover || accountPopover.hidden) return;
+    if (accountPopover.contains(e.target)) return;
+    if (authTriggers.some(btn => btn.contains(e.target))) return;
+    closeAccountPopover();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeAccountPopover();
+      if (!settingsModal.hidden) settingsModal.hidden = true;
+      if (!authModal.hidden) authModal.hidden = true;
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (activeAccountTrigger && !accountPopover?.hidden) {
+      positionAccountPopover(activeAccountTrigger);
+    }
+  });
 
   document.querySelectorAll("[data-theme-choice]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -420,7 +547,7 @@
       authSignedOutView.hidden = true;
       authSignedInView.hidden = false;
     } else {
-      if (nameEl) nameEl.textContent = t("signIn");
+      if (nameEl) nameEl.textContent = t("account");
       if (statusEl) statusEl.textContent = t("localOnly");
       dotEl?.classList.remove("online");
       authSignedOutView.hidden = false;
@@ -432,9 +559,6 @@
     if (authErrorMsg) authErrorMsg.hidden = true;
     authModal.hidden = false;
   }
-
-  [document.getElementById("sidebarAuthBtn"), document.getElementById("railAuthBtn"), document.getElementById("mobileAuthBtn")]
-    .forEach(btn => btn?.addEventListener("click", openAuthModal));
 
   closeAuthModalBtn?.addEventListener("click", () => { authModal.hidden = true; });
   authModal?.addEventListener("click", e => { if (e.target === authModal) authModal.hidden = true; });
@@ -728,6 +852,10 @@
 
   applyTheme(currentTheme);
   applyLanguage(currentLang);
+  if (window.location.hash === "#auth") {
+    openAuthModal();
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
   loadPlaylistFromDB().then(tracks => {
     playlistTracks = tracks;
     renderPlaylist();
