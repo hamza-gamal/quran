@@ -827,7 +827,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        text-align: right;
+        text-align: start;
         transition: background 0.16s ease, border-color 0.16s ease;
       }
 
@@ -1076,6 +1076,7 @@
       }
 
       .quran-page {
+        direction: rtl;
         background: #0a0a0c;
         border: 1px solid #1a1a20;
         border-radius: 24px;
@@ -1517,17 +1518,20 @@
       @media (max-width: 860px) {
         .sidebar {
           position: fixed;
-          top: 0;
-          right: 0;
-          bottom: 0;
+          inset-block: 0;
+          inset-inline-start: 0;
           width: min(300px, 86vw);
-          transform: translateX(100%);
+          transform: translateX(-105%);
           display: flex !important;
           z-index: 1200;
         }
 
+        html[dir="rtl"] .sidebar {
+          transform: translateX(105%);
+        }
+
         .sidebar.open {
-          transform: translateX(0);
+          transform: translateX(0) !important;
         }
 
         .sidebar-rail {
@@ -1913,22 +1917,6 @@
                 <span class="stepper-val" id="font-val">100%</span>
                 <button type="button" class="stepper-btn" id="font-up-btn">+</button>
               </div>
-            </div>
-
-            <div class="settings-row">
-              <span class="settings-row-label">
-                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></svg>
-                <span data-i18n="themeLabel">المظهر</span>
-              </span>
-              <button type="button" class="stepper-btn" id="suraThemeToggleBtn" style="width:auto;padding:0 10px;font-size:.78rem;">Dark</button>
-            </div>
-
-            <div class="settings-row">
-              <span class="settings-row-label">
-                <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" /></svg>
-                <span data-i18n="langLabel">اللغة</span>
-              </span>
-              <button type="button" class="stepper-btn" id="suraLangToggleBtn" style="width:auto;padding:0 10px;font-size:.78rem;">EN</button>
             </div>
           </div>
         </div>
@@ -2319,17 +2307,18 @@
         const popW = accountPopover.offsetWidth || 232;
         const popH = accountPopover.offsetHeight || 195;
 
+        const isRtl = document.documentElement.dir === "rtl";
         let left;
         let top;
         if (trigger.id === "mobileAuthBtn") {
           top = rect.bottom + 8;
-          left = rect.left;
+          left = isRtl ? rect.left : rect.right - popW;
         } else if (trigger.id === "railAuthBtn") {
           top = rect.bottom - popH;
-          left = rect.left - popW - 10;
+          left = isRtl ? rect.left - popW - 10 : rect.right + 10;
         } else {
           top = rect.top - popH - 8;
-          left = rect.right - popW;
+          left = isRtl ? rect.right - popW : rect.left;
         }
 
         if (left + popW > window.innerWidth - pad) left = window.innerWidth - popW - pad;
@@ -3432,35 +3421,21 @@
       }
 
       (function initSuraThemeAndLang() {
-        const themeBtn = document.getElementById("suraThemeToggleBtn");
-        const langBtn = document.getElementById("suraLangToggleBtn");
         const i18nMap = {
-          en: { fontSize: "Font Size", themeLabel: "Theme", langLabel: "Language", profile: "Profile", settings: "Settings", home: "Home" },
-          ar: { fontSize: "حجم الخط", themeLabel: "المظهر", langLabel: "اللغة", profile: "الملف الشخصي", settings: "الإعدادات", home: "الرئيسية" }
+          en: { fontSize: "Font Size", profile: "Profile", settings: "Settings", home: "Home" },
+          ar: { fontSize: "حجم الخط", profile: "الملف الشخصي", settings: "الإعدادات", home: "الرئيسية" }
         };
         function applySuraPrefs() {
           const theme = localStorage.getItem("quran_theme") || "dark";
           const lang = localStorage.getItem("quran_lang") || "en";
           document.body.setAttribute("data-theme", theme);
-          if (themeBtn) themeBtn.textContent = theme === "light" ? (lang === "ar" ? "فاتح" : "Light") : (lang === "ar" ? "داكن" : "Dark");
-          if (langBtn) langBtn.textContent = lang === "ar" ? "AR" : "EN";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
           document.querySelectorAll("[data-i18n]").forEach(el => {
             const k = el.getAttribute("data-i18n");
             if (i18nMap[lang]?.[k]) el.textContent = i18nMap[lang][k];
           });
         }
-        themeBtn?.addEventListener("click", () => {
-          const next = (localStorage.getItem("quran_theme") || "dark") === "dark" ? "light" : "dark";
-          localStorage.setItem("quran_theme", next);
-          applySuraPrefs();
-          window.QuranCloudSync?.pushState();
-        });
-        langBtn?.addEventListener("click", () => {
-          const next = (localStorage.getItem("quran_lang") || "en") === "en" ? "ar" : "en";
-          localStorage.setItem("quran_lang", next);
-          applySuraPrefs();
-          window.QuranCloudSync?.pushState();
-        });
         window.addEventListener("quran:cloud-updated", applySuraPrefs);
         applySuraPrefs();
       })();
