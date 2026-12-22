@@ -1,20 +1,40 @@
+const CACHE_NAME = "codev-quran-v21";
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith("codev-quran-") && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
+  if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  if (
-    request.method === "GET" &&
-    url.origin === self.location.origin &&
-    (request.mode === "navigate" || url.pathname.endsWith(".css") || url.pathname.endsWith(".js") || url.pathname.endsWith(".png"))
-  ) {
-    event.respondWith(fetch(request, { cache: "no-store" }));
-  }
+  // Network-first with no-store so normal F5 always shows the latest deploy immediately
+  event.respondWith(
+    fetch(request, { cache: "no-store" })
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+        }
+        return res;
+      })
+      .catch(async () => (await caches.match(request, { ignoreSearch: true })) || Response.error())
+  );
 });
