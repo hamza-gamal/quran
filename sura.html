@@ -1444,13 +1444,15 @@
       /* ── Toast & Portfolio Scroll-to-Top Arrow ── */
       .quran-toast {
         position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%) translateY(16px);
+        bottom: 22px;
+        left: 22px;
+        right: auto;
+        overflow: hidden;
+        transform: translateY(16px);
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 18px;
+        padding: 10px 18px 12px;
         border-radius: 14px;
         background: #0e0e10;
         border: 1px solid rgba(239, 68, 68, 0.42);
@@ -1464,9 +1466,30 @@
         transition: all 0.25s ease;
       }
 
+      .quran-toast::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #f43f5e, #e11d48);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
       .quran-toast.show {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: translateY(0);
+      }
+
+      .quran-toast.show::after {
+        animation: quranToastTimer 2300ms linear forwards;
+      }
+
+      @keyframes quranToastTimer {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
       }
 
       .quran-toast svg {
@@ -2468,6 +2491,8 @@
 
       function showToast(msg) {
         quranToastText.textContent = msg;
+        quranToast.classList.remove("show");
+        void quranToast.offsetWidth;
         quranToast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => quranToast.classList.remove("show"), 2300);
