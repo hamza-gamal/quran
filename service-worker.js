@@ -1,4 +1,4 @@
-const CACHE_NAME = "codev-quran-v22";
+const CACHE_NAME = "codev-quran-v23";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
