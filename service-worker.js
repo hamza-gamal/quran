@@ -1,7 +1,31 @@
-const CACHE_NAME = "codev-quran-v23";
+const CACHE_NAME = "codev-quran-v24";
+const QURAN_ASSETS = [
+  "./",
+  "./index.html",
+  "./sura.html",
+  "./style.css",
+  "./app.js",
+  "./surahs-data.js",
+  "./firebase-quran.js",
+  "./images/Quran.png?v=4",
+  "./images/codev-brand.png",
+  "./images/favicon.png",
+  "./images/quran-calligraphy.png"
+];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        QURAN_ASSETS.map((url) =>
+          fetch(new Request(url, { cache: "no-store" }))
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -24,6 +48,20 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Instant Cache-First + background refresh for splash/brand images & fonts
+  if (/\.(png|jpg|jpeg|svg|webp|ico)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request, { ignoreSearch: true }).then((cached) => {
+        const net = fetch(request).then((res) => {
+          if (res && res.ok) caches.open(CACHE_NAME).then((c) => c.put(request, res.clone())).catch(() => {});
+          return res;
+        }).catch(() => null);
+        return cached || net;
+      })
+    );
+    return;
+  }
 
   // Network-first with no-store so normal F5 always shows the latest deploy immediately
   event.respondWith(
