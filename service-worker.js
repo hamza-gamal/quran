@@ -1,4 +1,4 @@
-const CACHE_NAME = "codev-quran-v25";
+const CACHE_NAME = "codev-quran-v26";
 const QURAN_ASSETS = [
   "./",
   "./index.html",

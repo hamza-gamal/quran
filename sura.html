@@ -1853,6 +1853,7 @@
               <option value="mahmoudbanna">الشيخ محمود علي البنا</option>
               <option value="abdullahmousa">الشيخ عبد الله الموسى</option>
               <option value="abdulrahmanmossad">الشيخ عبد الرحمن مسعد (مختارة)</option>
+              <option value="ahmedhamada">الشيخ أحمد حمادة كامل (مختارة)</option>
               <option value="maher">الشيخ ماهر المعيقلي</option>
               <option value="yasser">الشيخ ياسر الدوسري</option>
               <option value="ahmadkaseb">الشيخ أحمد كاسب</option>
@@ -2242,6 +2243,15 @@
             const f = RECITERS.abdulrahmanmossad.surahMap[Number(rawId)];
             return f ? `https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/${f}` : "";
           },
+        },
+        ahmedhamada: {
+          name: "الشيخ أحمد حمادة كامل (مختارة)",
+          ayahPath: null,
+          availableSurahs: [2, 15, 20, 28, 53],
+          fullUrl: (sNum, rawId) =>
+            RECITERS.ahmedhamada.availableSurahs.includes(Number(rawId))
+              ? `audio/ahmed-hamada/${sNum}.mp3`
+              : "",
         },
         maher: {
           name: "الشيخ ماهر المعيقلي",
