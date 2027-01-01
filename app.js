@@ -861,6 +861,142 @@
     renderPlaylist();
   });
 
+  // Resizable Sidebar Width (saved per user)
+  (function initQuranSidebarResize() {
+    const handle = document.getElementById("sidebarResizeHandle");
+    if (!sidebar || !handle) return;
+    const savedW = parseInt(localStorage.getItem("quran_sidebar_width") || "", 10);
+    if (savedW >= 220 && savedW <= 440) {
+      sidebar.style.width = `${savedW}px`;
+      sidebar.style.flexBasis = `${savedW}px`;
+    }
+    let dragging = false;
+    handle.addEventListener("pointerdown", e => {
+      if (window.innerWidth <= 730) return;
+      dragging = true;
+      handle.classList.add("dragging");
+      handle.setPointerCapture?.(e.pointerId);
+      document.body.style.userSelect = "none";
+    });
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const isRtl = document.documentElement.dir === "rtl";
+      const w = isRtl ? window.innerWidth - e.clientX : e.clientX;
+      const clamped = Math.max(220, Math.min(440, Math.round(w)));
+      sidebar.style.width = `${clamped}px`;
+      sidebar.style.flexBasis = `${clamped}px`;
+      localStorage.setItem("quran_sidebar_width", String(clamped));
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove("dragging");
+      document.body.style.userSelect = "";
+    });
+  })();
+
+  // Ad-free Live Next Prayer Countdown (cached daily in localStorage)
+  (function initNextPrayerCountdown() {
+    const card = document.getElementById("prayerCountdownCard");
+    const labelEl = document.getElementById("prayerNextLabel");
+    const timerEl = document.getElementById("prayerNextTimer");
+    if (!card || !labelEl || !timerEl) return;
+
+    const NAMES = {
+      Fajr: { en: "Fajr", ar: "الفجر" },
+      Dhuhr: { en: "Dhuhr", ar: "الظهر" },
+      Asr: { en: "Asr", ar: "العصر" },
+      Maghrib: { en: "Maghrib", ar: "المغرب" },
+      Isha: { en: "Isha", ar: "العشاء" }
+    };
+    const ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+    let timings = null;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    async function loadTimings() {
+      const dayKey = getTodayKey();
+      try {
+        const cached = JSON.parse(localStorage.getItem("quran_prayer_cache_v1") || "null");
+        if (cached && cached.dayKey === dayKey && cached.timings) {
+          timings = cached.timings;
+          card.hidden = false;
+          tick();
+          return;
+        }
+      } catch {}
+
+      const fetchCity = () =>
+        fetch("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5")
+          .then(r => r.json())
+          .then(j => j?.data?.timings || null);
+
+      let coords = null;
+      if (navigator.permissions?.query) {
+        try {
+          const st = await navigator.permissions.query({ name: "geolocation" });
+          if (st.state === "granted") {
+            coords = await new Promise(res => navigator.geolocation.getCurrentPosition(p => res(p.coords), () => res(null), { timeout: 2500 }));
+          }
+        } catch {}
+      }
+
+      try {
+        if (coords) {
+          const j = await (await fetch(`https://api.aladhan.com/v1/timings?latitude=${coords.latitude}&longitude=${coords.longitude}&method=5`)).json();
+          timings = j?.data?.timings || null;
+        }
+        if (!timings) timings = await fetchCity();
+        if (timings) {
+          localStorage.setItem("quran_prayer_cache_v1", JSON.stringify({ dayKey, timings }));
+          card.hidden = false;
+          tick();
+        }
+      } catch {}
+    }
+
+    function tick() {
+      if (!timings) return;
+      const now = new Date();
+      let nextName = null;
+      let nextDate = null;
+      for (const k of ORDER) {
+        const raw = String(timings[k] || "").split(" ")[0];
+        const m = /^(\d{1,2}):(\d{2})/.exec(raw);
+        if (!m) continue;
+        const dt = new Date(now);
+        dt.setHours(Number(m[1]), Number(m[2]), 0, 0);
+        if (dt.getTime() > now.getTime()) {
+          nextName = k;
+          nextDate = dt;
+          break;
+        }
+      }
+      if (!nextName) {
+        const raw = String(timings.Fajr || "05:00").split(" ")[0];
+        const m = /^(\d{1,2}):(\d{2})/.exec(raw) || [0, 5, 0];
+        nextName = "Fajr";
+        nextDate = new Date(now);
+        nextDate.setDate(nextDate.getDate() + 1);
+        nextDate.setHours(Number(m[1]), Number(m[2]), 0, 0);
+      }
+      const diffSec = Math.max(0, Math.floor((nextDate.getTime() - now.getTime()) / 1000));
+      const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(diffSec % 60).padStart(2, "0");
+      const lang = localStorage.getItem("quran_lang") || "en";
+      const label = NAMES[nextName]?.[lang === "ar" ? "ar" : "en"] || nextName;
+      labelEl.textContent = lang === "ar" ? `الصلاة القادمة: ${label}` : `Next: ${label}`;
+      timerEl.textContent = `${hh}:${mm}:${ss}`;
+    }
+
+    loadTimings();
+    setInterval(tick, 1000);
+  })();
+
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" }).catch(() => {});
   }

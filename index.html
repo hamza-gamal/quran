@@ -32,9 +32,11 @@
         "publisher": { "@type": "Organization", "name": "CODEV", "url": "https://hamza-gamal.github.io/codev/" }
       }
     </script>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="style.css?v=21" />
+    <link rel="stylesheet" href="style.css?v=22" />
   </head>
 
   <body class="splash-active" data-theme="dark">
@@ -51,18 +53,33 @@
       </div>
     </div>
     <script>
-      setTimeout(function () {
-        var s = document.getElementById("appSplash");
-        if (s) s.classList.add("hide");
-        document.body.classList.remove("splash-active");
-      }, 1100);
+      try {
+        if (localStorage.getItem("codev_splash_seen_quran") === "1") {
+          var qs = document.getElementById("appSplash");
+          if (qs) qs.style.display = "none";
+          document.body.classList.remove("splash-active");
+        } else {
+          localStorage.setItem("codev_splash_seen_quran", "1");
+          setTimeout(function () {
+            var s = document.getElementById("appSplash");
+            if (s) s.classList.add("hide");
+            document.body.classList.remove("splash-active");
+          }, 1100);
+        }
+      } catch {
+        setTimeout(function () {
+          var s = document.getElementById("appSplash");
+          if (s) s.classList.add("hide");
+          document.body.classList.remove("splash-active");
+        }, 1100);
+      }
     </script>
 
     <!-- Mobile Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <div class="app-layout">
-      <!-- Sidebar -->
+      <!-- Resizable Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
           <a href="index.html" class="brand" title="Quran">
@@ -120,6 +137,7 @@
           </button>
         </div>
       </aside>
+      <button type="button" class="sidebar-resize-handle" id="sidebarResizeHandle" aria-label="Resize sidebar" title="Drag to resize sidebar"></button>
 
       <!-- Collapsed Rail (Desktop) -->
       <aside class="sidebar-rail" id="sidebarRail">
@@ -163,17 +181,26 @@
         </header>
 
         <div class="content-body" id="contentBody">
-          <!-- Compact Header & Search Below Navbar -->
+        <!-- Compact Header, Next Prayer Countdown & Search -->
           <section class="mushaf-header">
             <div class="mushaf-title-row">
               <div>
                 <h1 class="mushaf-title" id="viewTitle">Holy Quran</h1>
                 <p class="mushaf-subtitle" id="viewSubtitle">114 Surahs • Read, listen & sync across devices</p>
               </div>
-              <a href="#" class="resume-pill" id="resumeBookmarkPill" hidden>
-                <i class="bi bi-bookmark-fill"></i>
-                <span id="resumeBookmarkText">Continue Reading</span>
-              </a>
+              <div class="mushaf-header-pills">
+                <div class="prayer-countdown-pill" id="prayerCountdownCard" hidden>
+                  <i class="fa-solid fa-mosque" aria-hidden="true"></i>
+                  <div class="prayer-countdown-meta">
+                    <span class="prayer-next-label" id="prayerNextLabel">Next Prayer</span>
+                    <strong class="prayer-next-timer" id="prayerNextTimer">--:--:--</strong>
+                  </div>
+                </div>
+                <a href="#" class="resume-pill" id="resumeBookmarkPill" hidden>
+                  <i class="bi bi-bookmark-fill"></i>
+                  <span id="resumeBookmarkText">Continue Reading</span>
+                </a>
+              </div>
             </div>
 
             <div class="mushaf-controls" id="surahControlsBar">
@@ -393,8 +420,8 @@
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-    <script src="surahs-data.js?v=2"></script>
-    <script src="firebase-quran.js?v=2"></script>
-    <script src="app.js?v=3"></script>
+    <script src="surahs-data.js?v=3"></script>
+    <script src="firebase-quran.js?v=3"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>

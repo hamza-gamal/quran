@@ -1,0 +1,17 @@
+{
+  "name": "Codev Quran | القرآن الكريم",
+  "short_name": "Quran",
+  "description": "Read and listen to the Holy Quran cleanly with synchronized bookmarks and next prayer countdown.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "images/Quran.png?v=4",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}

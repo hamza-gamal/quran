@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="images/Quran.png?v=4" type="image/png" />
     <link rel="apple-touch-icon" href="images/Quran.png?v=4" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
     <title>Quran | المصحف الشريف</title>
 
     <!-- Google Fonts -->
@@ -42,13 +44,18 @@
         margin: 0;
         padding: 0;
         height: 100%;
+        overflow: hidden;
         background: var(--bg-main);
         color: var(--text-main);
         font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-        direction: rtl;
         -webkit-font-smoothing: antialiased;
-        scrollbar-color: #e23b3b #0a0a0c;
+        scrollbar-color: #2b2b33 transparent;
+        scrollbar-width: thin;
       }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
 
       button,
       a,
@@ -1053,20 +1060,63 @@
         flex: 1;
         overflow-y: auto;
         padding: 28px 20px 64px;
-        scroll-behavior: smooth;
       }
 
-      body.focus-mode .sidebar,
-      body.focus-mode .sidebar-rail,
+      /* Resizable Sidebar Handle */
+      .sidebar-resize-handle {
+        width: 6px;
+        flex: 0 0 6px;
+        margin-inline-start: -3px;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: col-resize;
+        z-index: 65;
+        transition: background 0.16s ease;
+      }
+      .sidebar-resize-handle:hover,
+      .sidebar-resize-handle.dragging {
+        background: rgba(239, 68, 68, 0.45);
+      }
+      body.sidebar-collapsed .sidebar-resize-handle { display: none; }
+      @media (max-width: 860px) { .sidebar-resize-handle { display: none !important; } }
+
+      /* Prayer Countdown Pill inside Reader Sidebar */
+      .sb-prayer-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 11px;
+        border-radius: 11px;
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+        font-size: 0.78rem;
+      }
+      .sb-prayer-pill strong { color: var(--primary-light); direction: ltr; font-variant-numeric: tabular-nums; }
+
+      /* Clean Focus Mode — NEVER hides/dims mobile navbar or open drawer, zero hover dependency */
+      .mobile-focus-btn,
+      .rail-btn.is-active {
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+      .mobile-focus-btn.is-active,
+      .rail-btn.is-active {
+        background: rgba(239, 68, 68, 0.2) !important;
+        color: #f87171 !important;
+        border: 1px solid rgba(239, 68, 68, 0.45) !important;
+      }
       body.focus-mode .bottom-nav-card {
-        opacity: 0.25;
-        transition: opacity 0.3s ease;
+        opacity: 0.45;
+        transition: opacity 0.25s ease;
       }
-
-      body.focus-mode .sidebar:hover,
-      body.focus-mode .sidebar-rail:hover,
-      body.focus-mode .bottom-nav-card:hover {
-        opacity: 1;
+      @media (min-width: 861px) {
+        body.focus-mode .sidebar:not(.open) {
+          opacity: 0.55;
+        }
+        body.focus-mode .sidebar:hover {
+          opacity: 1;
+        }
       }
 
       /* ── Pure Obsidian Mushaf Page ── */
@@ -1542,15 +1592,18 @@
         .sidebar {
           position: fixed;
           inset-block: 0;
-          inset-inline-start: 0;
+          left: 0;
+          right: auto;
           width: min(300px, 86vw);
-          transform: translateX(-105%);
+          transform: translateX(-110%);
           display: flex !important;
           z-index: 1200;
         }
 
         html[dir="rtl"] .sidebar {
-          transform: translateX(105%);
+          left: auto;
+          right: 0;
+          transform: translateX(110%);
         }
 
         .sidebar.open {
@@ -1797,6 +1850,9 @@
               <option value="alafasy">الشيخ مشاري راشد العفاسي</option>
               <option value="husary">الشيخ محمود خليل الحصري</option>
               <option value="minshawi">الشيخ محمد صديق المنشاوي</option>
+              <option value="mahmoudbanna">الشيخ محمود علي البنا</option>
+              <option value="abdullahmousa">الشيخ عبد الله الموسى</option>
+              <option value="abdulrahmanmossad">الشيخ عبد الرحمن مسعد (مختارة)</option>
               <option value="maher">الشيخ ماهر المعيقلي</option>
               <option value="yasser">الشيخ ياسر الدوسري</option>
               <option value="ahmadkaseb">الشيخ أحمد كاسب</option>
@@ -1942,6 +1998,11 @@
               </div>
             </div>
           </div>
+          <!-- 5. Next Prayer Countdown -->
+          <div class="sb-prayer-pill" id="suraPrayerPill" hidden>
+            <span id="suraPrayerLabel">الصلاة القادمة</span>
+            <strong id="suraPrayerTimer">--:--:--</strong>
+          </div>
         </div>
 
         <div class="sidebar-footer">
@@ -1960,6 +2021,7 @@
           </button>
         </div>
       </aside>
+      <button type="button" class="sidebar-resize-handle" id="sidebarResizeHandle" aria-label="تغيير عرض القائمة" title="اسحب لتغيير عرض القائمة"></button>
 
       <!-- ── Collapsed Rail (Desktop) ── -->
       <aside class="sidebar-rail" id="sidebarRail">
@@ -1984,6 +2046,10 @@
           <span class="rail-count-badge" id="rail-bookmark-badge"></span>
         </button>
 
+        <button type="button" class="rail-btn" id="railFocusBtn" title="وضع التركيز" aria-label="وضع التركيز">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></svg>
+        </button>
+
         <button type="button" class="rail-btn rail-auth-btn" id="railAuthBtn" title="الحساب" aria-label="الحساب" aria-haspopup="menu" aria-expanded="false">
           <span class="profile-avatar small" id="railAvatar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
@@ -2000,6 +2066,9 @@
           </button>
           <span class="mobile-title" id="mobileSurahTitle">القرآن الكريم</span>
           <div class="mobile-topbar-actions">
+            <button type="button" class="play-btn-clean mobile-focus-btn" id="mobileFocusBtn" title="وضع التركيز" aria-label="وضع التركيز" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></svg>
+            </button>
             <button type="button" class="play-btn-clean" id="mobilePlayBtn" aria-label="تشغيل">
               <svg viewBox="0 0 24 24" id="mobile-play-icon"><path d="M8 5v14l11-7z" /></svg>
             </button>
@@ -2148,6 +2217,32 @@
           ayahPath: "Minshawy_Murattal_128kbps",
           fullPath: "muhammad_siddeeq_al-minshaawee",
         },
+        mahmoudbanna: {
+          name: "الشيخ محمود علي البنا",
+          ayahPath: null,
+          fullUrl: (sNum) => `https://cdn.mp3quran.net/audio/mahmoud-banna/r1/${sNum}.mp3`,
+        },
+        abdullahmousa: {
+          name: "الشيخ عبد الله الموسى",
+          ayahPath: null,
+          fullUrl: (sNum) => `https://cdn.mp3quran.net/audio/abdullah-mousa/r1/${sNum}.mp3`,
+        },
+        abdulrahmanmossad: {
+          name: "الشيخ عبد الرحمن مسعد (مختارة)",
+          ayahPath: null,
+          surahMap: {
+            2:"002-001.mp3",3:"003-001.mp3",5:"005-001.mp3",7:"007-001.mp3",10:"010-001.mp3",11:"011.mp3",
+            13:"013-001.mp3",14:"014-001.mp3",15:"015.mp3",16:"016-001.mp3",17:"017.mp3",19:"019-001.mp3",
+            21:"021-001.mp3",23:"023-001.mp3",24:"024-001.mp3",25:"025.mp3",27:"027-001.mp3",29:"029-001.mp3",
+            30:"030-001.mp3",32:"032.mp3",39:"039-001.mp3",49:"049.mp3",67:"067.mp3",73:"073.mp3",78:"078.mp3",
+            87:"087.mp3",88:"088.mp3",93:"093.mp3",94:"094.mp3",95:"095.mp3",100:"100.mp3",101:"101.mp3",
+            107:"107.mp3",112:"112.mp3",113:"113.mp3",114:"114.mp3"
+          },
+          fullUrl: (sNum, rawId) => {
+            const f = RECITERS.abdulrahmanmossad.surahMap[Number(rawId)];
+            return f ? `https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/${f}` : "";
+          },
+        },
         maher: {
           name: "الشيخ ماهر المعيقلي",
           ayahPath: "MaherAlMuaiqly128kbps",
@@ -2214,6 +2309,40 @@
         sidebar.classList.remove("open");
         sidebarOverlay.classList.remove("active");
       });
+
+      // Resizable Sidebar Width (synced with index.html)
+      (function initSuraSidebarResize() {
+        const handle = document.getElementById("sidebarResizeHandle");
+        if (!sidebar || !handle) return;
+        const savedW = parseInt(localStorage.getItem("quran_sidebar_width") || "", 10);
+        if (savedW >= 220 && savedW <= 440) {
+          sidebar.style.width = `${savedW}px`;
+          sidebar.style.flexBasis = `${savedW}px`;
+        }
+        let dragging = false;
+        handle.addEventListener("pointerdown", (e) => {
+          if (window.innerWidth <= 860) return;
+          dragging = true;
+          handle.classList.add("dragging");
+          handle.setPointerCapture?.(e.pointerId);
+          document.body.style.userSelect = "none";
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const isRtl = document.documentElement.dir === "rtl";
+          const w = isRtl ? window.innerWidth - e.clientX : e.clientX;
+          const clamped = Math.max(220, Math.min(440, Math.round(w)));
+          sidebar.style.width = `${clamped}px`;
+          sidebar.style.flexBasis = `${clamped}px`;
+          localStorage.setItem("quran_sidebar_width", String(clamped));
+        });
+        window.addEventListener("pointerup", () => {
+          if (!dragging) return;
+          dragging = false;
+          handle.classList.remove("dragging");
+          document.body.style.userSelect = "";
+        });
+      })();
 
       // ── Double-Buffered Gapless Audio Engine ──
       const audioSlotA = new Audio();
@@ -2510,6 +2639,9 @@
         autoNextToggle.setAttribute("aria-checked", String(autoNextSurah));
         focusModeToggle.classList.toggle("on", focusMode);
         focusModeToggle.setAttribute("aria-checked", String(focusMode));
+        document.getElementById("mobileFocusBtn")?.classList.toggle("is-active", focusMode);
+        document.getElementById("mobileFocusBtn")?.setAttribute("aria-pressed", String(focusMode));
+        document.getElementById("railFocusBtn")?.classList.toggle("is-active", focusMode);
         document.body.classList.toggle("focus-mode", focusMode);
         autoScrollToggle.classList.toggle("on", autoScrollActive);
         autoScrollToggle.setAttribute("aria-checked", String(autoScrollActive));
@@ -2669,11 +2801,15 @@
         updateToggleStates();
       });
 
-      focusModeToggle.addEventListener("click", () => {
+      function toggleFocusModeState() {
         focusMode = !focusMode;
         localStorage.setItem("quran-focus-mode", String(focusMode));
         updateToggleStates();
-      });
+        showToast(focusMode ? "تم تفعيل وضع التركيز" : "تم إيقاف وضع التركيز");
+      }
+      focusModeToggle.addEventListener("click", toggleFocusModeState);
+      document.getElementById("mobileFocusBtn")?.addEventListener("click", toggleFocusModeState);
+      document.getElementById("railFocusBtn")?.addEventListener("click", toggleFocusModeState);
 
       speedDownBtn.addEventListener("click", () => {
         const idx = SPEED_STEPS.indexOf(playbackRate);
@@ -2762,6 +2898,13 @@
         localStorage.setItem("quran-bookmarks-list", JSON.stringify(list));
         if (list.length > 0) localStorage.setItem("quran-last-bookmark", JSON.stringify(list[0]));
         else localStorage.removeItem("quran-last-bookmark");
+        const map = {};
+        for (const item of list) {
+          if (item && item.surahId && !map[String(item.surahId)]) map[String(item.surahId)] = item.ayahNumber;
+        }
+        localStorage.setItem("quran-bookmarks", JSON.stringify(map));
+        localStorage.setItem("quran_state_updated_at", String(Date.now()));
+        window.QuranCloudSync?.pushState?.();
       }
 
       function isAyahBookmarked(sId, aNum) {
@@ -2882,17 +3025,12 @@
       }
 
       function handleBookmarkAction() {
-        const list = getBookmarksList();
-        if (list.length === 0) {
-          if (!currentSurah) return;
+        if (getBookmarksList().length === 0 && currentSurah) {
           const ayah = currentSurah.ayahs[currentAyaIndex];
           if (ayah) saveBookmarkAyah(ayah.numberInSurah);
-        } else if (list.length === 1) {
-          jumpToBookmarkItem(list[0]);
-        } else {
-          renderBookmarksModalList();
-          suraBookmarksModal.classList.add("open");
         }
+        renderBookmarksModalList();
+        suraBookmarksModal.classList.add("open");
       }
 
       bookmarkAyahBtn.addEventListener("click", handleBookmarkAction);
@@ -3025,7 +3163,12 @@
         searchCountBadge.textContent = `${activeMatchIdx + 1} / ${searchMatches.length}`;
       }
 
-      surahSearchInput.addEventListener("input", (e) => runSurahSearch(e.target.value));
+      let searchDebounceTimer = null;
+      surahSearchInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => runSurahSearch(val), 160);
+      });
       surahSearchInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && searchMatches.length > 0) {
           e.preventDefault();
@@ -3146,7 +3289,7 @@
         if (!currentSurah) return "";
         const sNum = String(currentSurah.number).padStart(3, "0");
         const reciter = RECITERS[currentReciterKey] || RECITERS.abdulbasit;
-        if (typeof reciter.fullUrl === "function") return reciter.fullUrl(sNum);
+        if (typeof reciter.fullUrl === "function") return reciter.fullUrl(sNum, currentSurah.number);
         return `https://download.quranicaudio.com/quran/${reciter.fullPath}/${sNum}.mp3`;
       }
 
@@ -3285,11 +3428,18 @@
 
       function loadFullSurah(autoPlay = false) {
         if (!currentSurah) return;
+        const url = getFullSurahAudioUrl();
+        if (!url) {
+          activeAudio.pause();
+          audioStatus.textContent = "غير متوفر لهذه السورة";
+          showToast(`${RECITERS[currentReciterKey]?.name || "القارئ"}: هذه السورة غير متوفرة حالياً ضمن تلاواته`);
+          return;
+        }
         clearAyahHighlight();
         preloadedIndex = -1;
         standbyAudio.pause();
         activeAudio.pause();
-        activeAudio.src = getFullSurahAudioUrl();
+        activeAudio.src = url;
         applyAudioProps(activeAudio);
         activeAudio.load();
 
@@ -3378,24 +3528,13 @@
 
         const flow = document.createElement("div");
         flow.className = "aya-text-flow";
+        const frag = document.createDocumentFragment();
 
         currentSurah.ayahs.forEach((aya, idx) => {
           const span = document.createElement("span");
           span.className = "aya-span";
           span.dataset.index = idx;
           span.dataset.ayahNumber = aya.numberInSurah;
-
-          span.addEventListener("click", () => {
-            if (!RECITERS[currentReciterKey]?.ayahPath) {
-              togglePlay();
-              return;
-            }
-            if (fullSurahMode) {
-              fullSurahMode = false;
-              syncModeUi();
-            }
-            loadAudioAyah(idx, true);
-          });
           span.title = `استمع للآية ${aya.numberInSurah}`;
 
           const cleanText = removeBismillah(aya.text, currentSurah.number, aya.numberInSurah);
@@ -3410,17 +3549,33 @@
           num.className = "aya-number";
           num.textContent = aya.numberInSurah;
           num.title = `انقر لحفظ الآية ${aya.numberInSurah} كعلامة مرجعية`;
-          num.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (isAyahBookmarked(surahId, aya.numberInSurah)) {
-              removeBookmarkItem(surahId, aya.numberInSurah);
-            } else {
-              saveBookmarkAyah(aya.numberInSurah);
-            }
-          });
           span.appendChild(num);
 
-          flow.appendChild(span);
+          frag.appendChild(span);
+        });
+
+        flow.appendChild(frag);
+        flow.addEventListener("click", (e) => {
+          const numEl = e.target.closest(".aya-number");
+          const span = e.target.closest(".aya-span");
+          if (!span) return;
+          const idx = parseInt(span.dataset.index, 10);
+          const aNum = parseInt(span.dataset.ayahNumber, 10);
+          if (numEl) {
+            e.stopPropagation();
+            if (isAyahBookmarked(surahId, aNum)) removeBookmarkItem(surahId, aNum);
+            else saveBookmarkAyah(aNum);
+            return;
+          }
+          if (!RECITERS[currentReciterKey]?.ayahPath) {
+            togglePlay();
+            return;
+          }
+          if (fullSurahMode) {
+            fullSurahMode = false;
+            syncModeUi();
+          }
+          loadAudioAyah(idx, true);
         });
 
         page.appendChild(flow);
@@ -3470,10 +3625,66 @@
           .register("./service-worker.js", { updateViaCache: "none" })
           .catch(() => {});
       }
+
+      // Live Next Prayer Countdown inside Reader
+      (function initSuraPrayerWidget() {
+        const pill = document.getElementById("suraPrayerPill");
+        const labelEl = document.getElementById("suraPrayerLabel");
+        const timerEl = document.getElementById("suraPrayerTimer");
+        if (!pill || !labelEl || !timerEl) return;
+        const NAMES = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+        const ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        let timings = null;
+        const todayKey = () => {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        };
+        function tick() {
+          if (!timings) return;
+          const now = new Date();
+          let nextName = null, nextDate = null;
+          for (const k of ORDER) {
+            const m = /^(\d{1,2}):(\d{2})/.exec(String(timings[k] || "").split(" ")[0]);
+            if (!m) continue;
+            const dt = new Date(now);
+            dt.setHours(Number(m[1]), Number(m[2]), 0, 0);
+            if (dt.getTime() > now.getTime()) { nextName = k; nextDate = dt; break; }
+          }
+          if (!nextName) {
+            const m = /^(\d{1,2}):(\d{2})/.exec(String(timings.Fajr || "05:00").split(" ")[0]) || [0, 5, 0];
+            nextName = "Fajr";
+            nextDate = new Date(now);
+            nextDate.setDate(nextDate.getDate() + 1);
+            nextDate.setHours(Number(m[1]), Number(m[2]), 0, 0);
+          }
+          const sec = Math.max(0, Math.floor((nextDate.getTime() - now.getTime()) / 1000));
+          labelEl.textContent = `الصلاة القادمة: ${NAMES[nextName] || nextName}`;
+          timerEl.textContent = `${String(Math.floor(sec / 3600)).padStart(2, "0")}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+        }
+        try {
+          const c = JSON.parse(localStorage.getItem("quran_prayer_cache_v1") || "null");
+          if (c && c.dayKey === todayKey() && c.timings) {
+            timings = c.timings; pill.hidden = false; tick();
+          }
+        } catch {}
+        if (!timings) {
+          fetch("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5")
+            .then(r => r.json())
+            .then(j => {
+              timings = j?.data?.timings || null;
+              if (timings) {
+                try { localStorage.setItem("quran_prayer_cache_v1", JSON.stringify({ dayKey: todayKey(), timings })); } catch {}
+                pill.hidden = false;
+                tick();
+              }
+            }).catch(() => {});
+        }
+        setInterval(tick, 1000);
+      })();
     </script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-    <script src="firebase-quran.js?v=2"></script>
+    <script src="firebase-quran.js?v=3"></script>
   </body>
 </html>
