@@ -107,7 +107,12 @@
               <span class="nav-badge" id="sidebarBookmarksCount">0</span>
             </button>
             <button type="button" class="nav-item" data-view="playlist">
-              <i class="fa-solid fa-headphones"></i>
+              <svg class="codev-audio-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 13a8 8 0 0 1 16 0"/>
+                <rect x="3" y="13" width="4" height="7" rx="2"/>
+                <rect x="17" y="13" width="4" height="7" rx="2"/>
+                <path d="M10 15v4M12 13v6M14 15v4" stroke="#ef4444"/>
+              </svg>
               <span data-i18n="myPlaylist">My Playlist</span>
               <span class="nav-badge" id="sidebarPlaylistCount">0</span>
             </button>
@@ -155,7 +160,12 @@
           <i class="bi bi-bookmark-fill"></i>
         </button>
         <button type="button" class="rail-btn" data-view="playlist" title="My Playlist" aria-label="My Playlist">
-          <i class="fa-solid fa-headphones"></i>
+          <svg class="codev-audio-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 13a8 8 0 0 1 16 0"/>
+            <rect x="3" y="13" width="4" height="7" rx="2"/>
+            <rect x="17" y="13" width="4" height="7" rx="2"/>
+            <path d="M10 15v4M12 13v6M14 15v4" stroke="#ef4444"/>
+          </svg>
         </button>
         <button type="button" class="rail-btn" id="railSearchBtn" title="Search" aria-label="Search">
           <i class="bi bi-search"></i>
@@ -236,14 +246,23 @@
 
               <div class="playlist-url-wrap">
                 <input type="url" id="playlistUrlInput" class="search-input playlist-url-input" placeholder="Paste direct .mp3 / .mp4 link..." />
-                <button type="button" class="secondary-btn" id="playlistAddUrlBtn" data-i18n="addUrl">Add URL</button>
+                <button type="button" class="playlist-url-icon-btn" id="playlistAddUrlBtn" title="Add URL" aria-label="Add URL">
+                  <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
 
             <!-- Active Background Audio Player Bar -->
             <div class="playlist-player-card" id="playlistPlayerCard" hidden>
               <div class="playlist-now-playing">
-                <img src="images/Quran.png?v=4" alt="" class="playlist-cover" />
+                <div class="codev-audio-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 13a8 8 0 0 1 16 0"/>
+                    <rect x="3" y="13" width="4" height="7" rx="2"/>
+                    <rect x="17" y="13" width="4" height="7" rx="2"/>
+                    <path d="M10 14.5v5M12 12v7.5M14 14.5v5" stroke="#ef4444"/>
+                  </svg>
+                </div>
                 <div class="playlist-track-meta">
                   <strong id="plNowTitle">—</strong>
                   <small id="plNowStatus" data-i18n="readyToPlay">Ready</small>
@@ -260,22 +279,37 @@
                   <option value="60">60 min</option>
                   <option value="end" data-i18n="sleepEnd">End of track</option>
                 </select>
+                <button type="button" class="pl-ctrl-btn" id="plHideBarBtn" title="Hide" aria-label="Hide player"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <audio id="playlistAudio" preload="metadata"></audio>
             </div>
 
             <div class="playlist-list" id="playlistList"></div>
 
-            <!-- Dedicated Headphones Section: Selected Recitations (Abdulrahman Mossad, Ahmed Hamada Kamel, etc.) -->
+            <!-- Dedicated Studio Section: Curated + Full Reciters Catalog -->
             <div class="curated-reciters-card" id="curatedRecitersWrap">
               <div class="curated-reciters-head">
-                <div>
-                  <h3 data-i18n="curatedRecitersTitle">Audio Recitations</h3>
-                  <p data-i18n="curatedRecitersSub">Listen directly to curated recitations by Sheikh Abdulrahman Mossad &amp; Sheikh Ahmed Hamada Kamel</p>
+                <div class="curated-head-brand">
+                  <span class="codev-audio-emblem sm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 13a8 8 0 0 1 16 0"/>
+                      <rect x="3" y="13" width="4" height="7" rx="2"/>
+                      <rect x="17" y="13" width="4" height="7" rx="2"/>
+                      <path d="M10 14.5v5M12 12v7.5M14 14.5v5" stroke="#ef4444"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 data-i18n="curatedRecitersTitle">Audio Recitations</h3>
+                    <p data-i18n="curatedRecitersSub">Listen directly across all CODEV apps with lock-screen controls</p>
+                  </div>
                 </div>
                 <div class="curated-reciter-tabs" id="curatedReciterTabs">
-                  <button type="button" class="curated-tab active" data-curated-rec="ahmedhamada" data-i18n="recAhmedHamada">Ahmed Hamada Kamel (5)</button>
-                  <button type="button" class="curated-tab" data-curated-rec="mossad" data-i18n="recMossad">Abdulrahman Mossad (36)</button>
+                  <button type="button" class="curated-tab active" data-curated-rec="ahmedhamada"><span class="rec-dot-badge">أح</span><span data-i18n="recAhmedHamada">Ahmed Hamada (5)</span></button>
+                  <button type="button" class="curated-tab" data-curated-rec="mossad"><span class="rec-dot-badge">ع</span><span data-i18n="recMossad">Abdulrahman Mossad (36)</span></button>
+                  <button type="button" class="curated-tab" data-curated-rec="alafasy"><span class="rec-dot-badge">مش</span><span>العفاسي (114)</span></button>
+                  <button type="button" class="curated-tab" data-curated-rec="abdulbasit"><span class="rec-dot-badge">عب</span><span>عبد الباسط (114)</span></button>
+                  <button type="button" class="curated-tab" data-curated-rec="husary"><span class="rec-dot-badge">حص</span><span>الحصري (114)</span></button>
+                  <button type="button" class="curated-tab" data-curated-rec="minshawi"><span class="rec-dot-badge">من</span><span>المنشاوي (114)</span></button>
                 </div>
               </div>
               <div class="curated-tracks-grid" id="curatedTracksGrid"></div>
@@ -432,11 +466,26 @@
       </div>
     </div>
 
+    <!-- Global Persistent Floating Audio Dock (visible across views when playing, dismissible with X) -->
+    <div class="quran-floating-dock" id="quranFloatingDock" hidden>
+      <div class="codev-audio-emblem sm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13a8 8 0 0 1 16 0"/>
+          <rect x="3" y="13" width="4" height="7" rx="2"/>
+          <rect x="17" y="13" width="4" height="7" rx="2"/>
+          <path d="M10 14.5v5M12 12v7.5M14 14.5v5" stroke="#ef4444"/>
+        </svg>
+      </div>
+      <span class="qfd-title" id="qfdTitle">—</span>
+      <button type="button" class="pl-ctrl-btn sm" id="qfdPlayBtn" aria-label="Play/Pause"><i class="fa-solid fa-pause"></i></button>
+      <button type="button" class="pl-ctrl-btn sm" id="qfdCloseBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
     <script src="surahs-data.js?v=3"></script>
-    <script src="firebase-quran.js?v=3"></script>
-    <script src="app.js?v=4"></script>
+    <script src="firebase-quran.js?v=4"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>

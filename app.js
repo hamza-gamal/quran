@@ -854,11 +854,62 @@
       mossad: Object.entries(MOSSAD_MAP).map(([s, file]) => {
         const info = surahs.find(x => Number(x[0]) === Number(s));
         return { id: `cur_ms_${s}`, title: `${info ? info[1] : `سورة ${s}`} — عبد الرحمن مسعد`, url: `https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/${file}` };
-      })
+      }),
+      alafasy: surahs.map(x => ({ id: `cur_af_${x[0]}`, title: `${x[1]} — العفاسي`, url: `https://server8.mp3quran.net/afs/${String(x[0]).padStart(3, "0")}.mp3` })),
+      abdulbasit: surahs.map(x => ({ id: `cur_ab_${x[0]}`, title: `${x[1]} — عبد الباسط`, url: `https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/${String(x[0]).padStart(3, "0")}.mp3` })),
+      husary: surahs.map(x => ({ id: `cur_hs_${x[0]}`, title: `${x[1]} — الحصري`, url: `https://server13.mp3quran.net/husr/${String(x[0]).padStart(3, "0")}.mp3` })),
+      minshawi: surahs.map(x => ({ id: `cur_mn_${x[0]}`, title: `${x[1]} — المنشاوي`, url: `https://server10.mp3quran.net/minsh/${String(x[0]).padStart(3, "0")}.mp3` }))
     };
+
+    const dock = document.getElementById("quranFloatingDock");
+    const qfdTitle = document.getElementById("qfdTitle");
+    const qfdPlayBtn = document.getElementById("qfdPlayBtn");
+    const qfdCloseBtn = document.getElementById("qfdCloseBtn");
+    const hideBarBtn = document.getElementById("plHideBarBtn");
+    const audioHubChan = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("codev_audio_hub") : null;
 
     let activeRec = "ahmedhamada";
     let activeCurUrl = "";
+    let dockDismissed = false;
+
+    function syncFloatingDock() {
+      const hasSrc = Boolean(playlistAudio?.src);
+      const isPlaylistView = !document.getElementById("playlistSection")?.hidden;
+      const titleTxt = plNowTitle?.textContent || "Quran Audio";
+      if (dock) {
+        dock.hidden = dockDismissed || !hasSrc || isPlaylistView;
+        if (qfdTitle) qfdTitle.textContent = titleTxt;
+        const ico = qfdPlayBtn?.querySelector("i");
+        if (ico) ico.className = playlistAudio.paused ? "fa-solid fa-play" : "fa-solid fa-pause";
+      }
+      try {
+        localStorage.setItem("codev_quran_active_track", JSON.stringify({
+          title: titleTxt, playing: hasSrc && !playlistAudio.paused, src: playlistAudio?.src || "", ts: Date.now()
+        }));
+      } catch {}
+      audioHubChan?.postMessage({ type: "state", title: titleTxt, playing: hasSrc && !playlistAudio.paused });
+    }
+
+    qfdPlayBtn?.addEventListener("click", () => {
+      if (!playlistAudio?.src) return;
+      if (playlistAudio.paused) playlistAudio.play().catch(() => {});
+      else playlistAudio.pause();
+      syncFloatingDock();
+    });
+    qfdCloseBtn?.addEventListener("click", () => {
+      dockDismissed = true;
+      playlistAudio?.pause();
+      if (dock) dock.hidden = true;
+    });
+    hideBarBtn?.addEventListener("click", () => {
+      playlistAudio?.pause();
+      if (playlistPlayerCard) playlistPlayerCard.hidden = true;
+      if (dock) dock.hidden = true;
+    });
+    audioHubChan?.addEventListener("message", (e) => {
+      if (e.data?.type === "toggle") qfdPlayBtn?.click();
+    });
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setTimeout(syncFloatingDock, 30)));
 
     function renderCurated() {
       const list = CATALOG[activeRec] || [];
@@ -868,6 +919,7 @@
           <span>${item.title}</span>
         </button>
       `).join("");
+      syncFloatingDock();
     }
 
     tabsEl.addEventListener("click", e => {
@@ -881,6 +933,7 @@
     gridEl.addEventListener("click", e => {
       const btn = e.target.closest("[data-cur-url]");
       if (!btn) return;
+      dockDismissed = false;
       const url = btn.dataset.curUrl;
       const title = btn.dataset.curTitle;
       if (activeCurUrl === url && playlistAudio.src) {

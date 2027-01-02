@@ -1,4 +1,4 @@
-const CACHE_NAME = "codev-quran-v27";
+const CACHE_NAME = "codev-quran-v28";
 const QURAN_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,12 @@ const QURAN_ASSETS = [
   "./images/Quran.png?v=4",
   "./images/codev-brand.png",
   "./images/favicon.png",
-  "./images/quran-calligraphy.png"
+  "./images/quran-calligraphy.png",
+  "./audio/ahmed-hamada/002.mp3",
+  "./audio/ahmed-hamada/015.mp3",
+  "./audio/ahmed-hamada/020.mp3",
+  "./audio/ahmed-hamada/028.mp3",
+  "./audio/ahmed-hamada/053.mp3"
 ];
 
 self.addEventListener("install", (event) => {

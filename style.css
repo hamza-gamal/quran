@@ -466,46 +466,106 @@ body.sidebar-collapsed .sidebar-resize-handle { display: none; }
   direction: ltr;
 }
 
-/* Curated Headphones Reciters Section */
+/* Studio Audio Reciters Section & Floating Dock */
+.codev-audio-svg { flex-shrink: 0; }
+.codev-audio-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #17080b, #0c0c10);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.18);
+}
+.codev-audio-emblem.sm { width: 34px; height: 34px; border-radius: 10px; }
+.curated-head-brand { display: flex; align-items: center; gap: 12px; }
+.rec-dot-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  color: #fda4af;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
 .curated-reciters-card {
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(24, 24, 29, 0.96), rgba(14, 14, 18, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .curated-reciters-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
-.curated-reciters-head h3 { margin: 0 0 3px; font-size: 1rem; }
+.curated-reciters-head h3 { margin: 0 0 3px; font-size: 1.05rem; }
 .curated-reciters-head p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 .curated-reciter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .curated-tab {
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-main);
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 600;
+  transition: all 0.16s ease;
 }
 .curated-tab.active {
   background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: #fda4af;
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fff;
 }
 .curated-tracks-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
 }
+.quran-floating-dock[hidden] { display: none !important; }
+.quran-floating-dock {
+  position: fixed;
+  bottom: 18px;
+  inset-inline-end: 18px;
+  z-index: 9300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(350px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(15, 15, 20, 0.94);
+  border: 1px solid rgba(239, 68, 68, 0.48);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+}
+.qfd-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+.pl-ctrl-btn.sm { width: 30px; height: 30px; font-size: 0.78rem; }
 .curated-track-btn {
   display: flex;
   align-items: center;
@@ -750,8 +810,32 @@ body.sidebar-collapsed .sidebar-resize-handle { display: none; }
   align-items: center;
 }
 .playlist-upload-btn { flex: 0 0 auto; padding: 0 16px; }
-.playlist-url-wrap { flex: 1 1 260px; display: flex; gap: 8px; }
-.playlist-url-input { padding-inline-start: 12px !important; }
+.playlist-url-wrap {
+  flex: 1 1 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.playlist-url-input {
+  width: 100%;
+  padding-inline-start: 14px !important;
+  padding-inline-end: 44px !important;
+}
+.playlist-url-icon-btn {
+  position: absolute;
+  inset-inline-end: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 0;
+  background: rgba(239, 68, 68, 0.16);
+  color: #fda4af;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.playlist-url-icon-btn:hover { background: var(--primary); color: #fff; }
 .playlist-player-card {
   padding: 14px 16px;
   border-radius: 14px;
