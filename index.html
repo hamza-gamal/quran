@@ -36,7 +36,7 @@
     <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="style.css?v=22" />
+    <link rel="stylesheet" href="style.css?v=23" />
   </head>
 
   <body class="splash-active" data-theme="dark">
@@ -53,26 +53,11 @@
       </div>
     </div>
     <script>
-      try {
-        if (localStorage.getItem("codev_splash_seen_quran") === "1") {
-          var qs = document.getElementById("appSplash");
-          if (qs) qs.style.display = "none";
-          document.body.classList.remove("splash-active");
-        } else {
-          localStorage.setItem("codev_splash_seen_quran", "1");
-          setTimeout(function () {
-            var s = document.getElementById("appSplash");
-            if (s) s.classList.add("hide");
-            document.body.classList.remove("splash-active");
-          }, 1100);
-        }
-      } catch {
-        setTimeout(function () {
-          var s = document.getElementById("appSplash");
-          if (s) s.classList.add("hide");
-          document.body.classList.remove("splash-active");
-        }, 1100);
-      }
+      setTimeout(function () {
+        var s = document.getElementById("appSplash");
+        if (s) s.classList.add("hide");
+        document.body.classList.remove("splash-active");
+      }, 900);
     </script>
 
     <!-- Mobile Sidebar Overlay -->
@@ -268,6 +253,7 @@
                   <small id="plNowStatus" data-i18n="readyToPlay">Ready</small>
                 </div>
               </div>
+              <video id="playlistAudio" class="playlist-player-media" preload="metadata" playsinline></video>
               <div class="playlist-controls-row">
                 <button type="button" class="pl-ctrl-btn" id="plPrevBtn" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
                 <button type="button" class="pl-ctrl-btn pl-play-btn" id="plPlayPauseBtn" aria-label="Play/Pause"><i class="fa-solid fa-play" id="plPlayIcon"></i></button>
@@ -279,9 +265,30 @@
                   <option value="60">60 min</option>
                   <option value="end" data-i18n="sleepEnd">End of track</option>
                 </select>
+                <div class="pl-media-settings-wrap">
+                  <button type="button" class="pl-ctrl-btn" id="plMediaSettingsBtn" title="Playback settings" aria-label="Playback settings" aria-expanded="false">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                  </button>
+                  <div class="pl-media-settings-menu" id="plMediaSettingsMenu" hidden>
+                    <span class="pl-media-settings-label" data-i18n="playbackSpeed">Playback speed</span>
+                    <div class="pl-speed-pills">
+                      <button type="button" data-pl-speed="0.5">0.5x</button>
+                      <button type="button" data-pl-speed="0.75">0.75x</button>
+                      <button type="button" data-pl-speed="1" class="active">1x</button>
+                      <button type="button" data-pl-speed="1.25">1.25x</button>
+                      <button type="button" data-pl-speed="1.5">1.5x</button>
+                      <button type="button" data-pl-speed="2">2x</button>
+                    </div>
+                    <button type="button" class="pl-media-setting-row" id="plLoopBtn" aria-pressed="false">
+                      <span data-i18n="loopLabel">Loop</span>
+                      <strong id="plLoopState" data-i18n="offLabel">Off</strong>
+                    </button>
+                    <button type="button" class="pl-media-setting-row" id="plPipBtn" data-i18n="pictureInPicture">Picture in picture</button>
+                    <button type="button" class="pl-media-setting-row" id="plFullscreenBtn" data-i18n="fullscreen">Full screen</button>
+                  </div>
+                </div>
                 <button type="button" class="pl-ctrl-btn" id="plHideBarBtn" title="Hide" aria-label="Hide player"><i class="fa-solid fa-xmark"></i></button>
               </div>
-              <audio id="playlistAudio" preload="metadata"></audio>
             </div>
 
             <div class="playlist-list" id="playlistList"></div>
@@ -486,6 +493,6 @@
     <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
     <script src="surahs-data.js?v=3"></script>
     <script src="firebase-quran.js?v=4"></script>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

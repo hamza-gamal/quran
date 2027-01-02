@@ -56,6 +56,12 @@
   const plPrevBtn = document.getElementById("plPrevBtn");
   const plNextBtn = document.getElementById("plNextBtn");
   const plSleepSelect = document.getElementById("plSleepSelect");
+  const plMediaSettingsBtn = document.getElementById("plMediaSettingsBtn");
+  const plMediaSettingsMenu = document.getElementById("plMediaSettingsMenu");
+  const plLoopBtn = document.getElementById("plLoopBtn");
+  const plLoopState = document.getElementById("plLoopState");
+  const plPipBtn = document.getElementById("plPipBtn");
+  const plFullscreenBtn = document.getElementById("plFullscreenBtn");
 
   let currentView = "all";
   let searchQuery = "";
@@ -91,6 +97,12 @@
       readyToPlay: "Ready",
       playing: "Playing",
       paused: "Paused",
+      playbackSpeed: "Playback speed",
+      loopLabel: "Loop",
+      onLabel: "On",
+      offLabel: "Off",
+      pictureInPicture: "Picture in picture",
+      fullscreen: "Full screen",
       sleepOff: "Sleep Timer: Off",
       sleepEnd: "End of track",
       noResultsTitle: "No results",
@@ -147,6 +159,12 @@
       readyToPlay: "جاهز",
       playing: "قيد التشغيل",
       paused: "متوقف مؤقتًا",
+      playbackSpeed: "سرعة التشغيل",
+      loopLabel: "تكرار",
+      onLabel: "مفعّل",
+      offLabel: "إيقاف",
+      pictureInPicture: "صورة داخل صورة",
+      fullscreen: "ملء الشاشة",
       sleepOff: "مؤقت النوم: إيقاف",
       sleepEnd: "نهاية المقطع",
       noResultsTitle: "لا توجد نتائج",
@@ -681,6 +699,39 @@
     });
   }
 
+  const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  function currentPlaybackSpeed() {
+    const saved = Number(localStorage.getItem("quran-player-speed"));
+    return PLAYBACK_SPEEDS.includes(saved) ? saved : 1;
+  }
+
+  function showPlayerMessage(message) {
+    if (!plNowStatus) return;
+    const oldText = plNowStatus.textContent;
+    plNowStatus.textContent = message;
+    setTimeout(() => {
+      if (plNowStatus.textContent === message) plNowStatus.textContent = oldText;
+    }, 3200);
+  }
+
+  function syncPlaylistSettings() {
+    const speed = currentPlaybackSpeed();
+    if (playlistAudio) playlistAudio.playbackRate = speed;
+    plMediaSettingsMenu?.querySelectorAll("[data-pl-speed]").forEach(button => {
+      button.classList.toggle("active", Number(button.dataset.plSpeed) === speed);
+    });
+    const loopEnabled = localStorage.getItem("quran-player-loop") === "true";
+    if (playlistAudio) playlistAudio.loop = loopEnabled;
+    if (plLoopBtn) plLoopBtn.setAttribute("aria-pressed", String(loopEnabled));
+    if (plLoopState) plLoopState.textContent = t(loopEnabled ? "onLabel" : "offLabel");
+  }
+
+  function getTrackMediaType(track) {
+    if (track.mediaType === "video" || track.blob?.type?.startsWith("video/")) return "video";
+    const sourceName = `${track.blob?.name || ""} ${track.title || ""} ${track.url || ""}`;
+    return /\.(?:mp4|webm|mov|m4v|ogv)(?:[?#\s]|$)/i.test(sourceName) ? "video" : "audio";
+  }
+
   function updateMediaSession(track) {
     if (!("mediaSession" in navigator) || !track) return;
     try {
@@ -703,6 +754,7 @@
     if (idx >= playlistTracks.length) idx = 0;
     currentTrackIndex = idx;
     const track = playlistTracks[idx];
+    const isVideo = getTrackMediaType(track) === "video";
     if (currentObjectUrl) {
       URL.revokeObjectURL(currentObjectUrl);
       currentObjectUrl = null;
@@ -713,7 +765,17 @@
     } else if (track.url) {
       playlistAudio.src = track.url;
     }
-    if (playlistPlayerCard) playlistPlayerCard.hidden = false;
+    playlistAudio.controls = isVideo;
+    playlistAudio.classList.toggle("is-video", isVideo);
+    playlistAudio.loop = false;
+    if (playlistPlayerCard) {
+      playlistPlayerCard.hidden = false;
+      playlistPlayerCard.classList.toggle("has-video", isVideo);
+    }
+    if (plMediaSettingsMenu) plMediaSettingsMenu.hidden = true;
+    plMediaSettingsBtn?.setAttribute("aria-expanded", "false");
+    if (plPipBtn) plPipBtn.hidden = !isVideo || !document.pictureInPictureEnabled;
+    syncPlaylistSettings();
     if (plNowTitle) plNowTitle.textContent = track.title;
     updateMediaSession(track);
     playlistAudio.play().catch(() => {});
@@ -777,6 +839,7 @@
         id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         title: file.name.replace(/\.[^.]+$/, ""),
         blob: file,
+        mediaType: file.type.startsWith("video/") || /\.(?:mp4|webm|mov|m4v|ogv)$/i.test(file.name) ? "video" : "audio",
         createdAt: Date.now()
       };
       await saveTrackToDB(track);
@@ -795,6 +858,7 @@
       id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       title,
       url,
+      mediaType: getTrackMediaType({ url }),
       createdAt: Date.now()
     };
     await saveTrackToDB(track);
@@ -811,6 +875,51 @@
   });
   plPrevBtn?.addEventListener("click", () => playTrackAt(currentTrackIndex - 1));
   plNextBtn?.addEventListener("click", () => playTrackAt(currentTrackIndex + 1));
+  plMediaSettingsBtn?.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!plMediaSettingsMenu) return;
+    plMediaSettingsMenu.hidden = !plMediaSettingsMenu.hidden;
+    plMediaSettingsBtn.setAttribute("aria-expanded", String(!plMediaSettingsMenu.hidden));
+  });
+  plMediaSettingsMenu?.querySelectorAll("[data-pl-speed]").forEach(button => {
+    button.addEventListener("click", () => {
+      const speed = Number(button.dataset.plSpeed);
+      if (!PLAYBACK_SPEEDS.includes(speed)) return;
+      localStorage.setItem("quran-player-speed", String(speed));
+      syncPlaylistSettings();
+    });
+  });
+  plLoopBtn?.addEventListener("click", () => {
+    const loopEnabled = !(playlistAudio?.loop || false);
+    localStorage.setItem("quran-player-loop", String(loopEnabled));
+    syncPlaylistSettings();
+  });
+  plPipBtn?.addEventListener("click", async () => {
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else if (document.pictureInPictureEnabled && playlistAudio?.requestPictureInPicture) {
+        await playlistAudio.requestPictureInPicture();
+      }
+    } catch {
+      showPlayerMessage(currentLang === "ar" ? "تعذر فتح صورة داخل صورة في هذا المتصفح." : "Picture in picture is unavailable in this browser.");
+    }
+  });
+  plFullscreenBtn?.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (playlistAudio?.requestFullscreen) await playlistAudio.requestFullscreen();
+      else if (playlistPlayerCard?.requestFullscreen) await playlistPlayerCard.requestFullscreen();
+    } catch {
+      showPlayerMessage(currentLang === "ar" ? "تعذر فتح وضع ملء الشاشة." : "Could not enter full screen.");
+    }
+  });
+  document.addEventListener("click", e => {
+    if (plMediaSettingsMenu && !plMediaSettingsMenu.hidden &&
+        !plMediaSettingsMenu.contains(e.target) && !plMediaSettingsBtn?.contains(e.target)) {
+      plMediaSettingsMenu.hidden = true;
+      plMediaSettingsBtn?.setAttribute("aria-expanded", "false");
+    }
+  });
 
   playlistAudio?.addEventListener("play", () => {
     if (plPlayIcon) plPlayIcon.className = "fa-solid fa-pause";
@@ -944,6 +1053,13 @@
       }
       activeCurUrl = url;
       if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+      playlistAudio.controls = false;
+      playlistAudio.classList.remove("is-video");
+      playlistPlayerCard?.classList.remove("has-video");
+      if (plPipBtn) plPipBtn.hidden = true;
+      if (plMediaSettingsMenu) plMediaSettingsMenu.hidden = true;
+      plMediaSettingsBtn?.setAttribute("aria-expanded", "false");
+      syncPlaylistSettings();
       playlistAudio.src = url;
       if (playlistPlayerCard) playlistPlayerCard.hidden = false;
       if (plNowTitle) plNowTitle.textContent = title;

@@ -1,11 +1,11 @@
-const CACHE_NAME = "codev-quran-v28";
+const CACHE_NAME = "codev-quran-v30";
 const QURAN_ASSETS = [
   "./",
   "./index.html",
   "./sura.html",
   "./manifest.json",
   "./style.css",
-  "./app.js",
+  "./app.js?v=6",
   "./surahs-data.js",
   "./firebase-quran.js",
   "./images/Quran.png?v=4",

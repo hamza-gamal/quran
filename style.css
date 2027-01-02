@@ -847,12 +847,17 @@ body.sidebar-collapsed .sidebar-resize-handle { display: none; }
   flex-wrap: wrap;
   gap: 12px;
 }
+.playlist-player-card.has-video { align-items: stretch; }
 .playlist-now-playing { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.playlist-player-card.has-video .playlist-now-playing { flex-basis: 100%; }
+.playlist-player-media { display: none; width: 100%; max-height: min(56vw, 420px); background: #050609; border-radius: 12px; object-fit: contain; }
+.playlist-player-media.is-video { display: block; }
+.playlist-player-card.has-video .playlist-controls-row { justify-content: flex-start; }
 .playlist-cover { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; }
 .playlist-track-meta { display: flex; flex-direction: column; min-width: 0; }
 .playlist-track-meta strong { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .playlist-track-meta small { font-size: 0.76rem; color: var(--text-muted); }
-.playlist-controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.playlist-controls-row { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pl-ctrl-btn {
   width: 36px;
   height: 36px;
@@ -874,6 +879,51 @@ body.sidebar-collapsed .sidebar-resize-handle { display: none; }
   color: var(--text-main);
   font-size: 0.8rem;
 }
+.pl-media-settings-wrap { position: relative; }
+.pl-media-settings-menu[hidden] { display: none !important; }
+.pl-media-settings-menu {
+  position: absolute;
+  z-index: 30;
+  inset-inline-end: 0;
+  bottom: calc(100% + 8px);
+  width: 230px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.pl-media-settings-label { display: block; margin-bottom: 9px; color: var(--text-muted); font-size: 0.78rem; }
+.pl-speed-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pl-speed-pills button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 7px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.pl-speed-pills button.active { border-color: var(--primary); background: rgba(239, 68, 68, 0.14); color: var(--primary); }
+.pl-media-setting-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 2px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-main);
+  text-align: start;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.pl-media-setting-row strong { color: var(--text-muted); font-size: 0.74rem; }
 .playlist-list { display: flex; flex-direction: column; gap: 8px; }
 .playlist-item {
   padding: 12px 14px;
