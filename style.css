@@ -466,6 +466,66 @@ body.sidebar-collapsed .sidebar-resize-handle { display: none; }
   direction: ltr;
 }
 
+/* Curated Headphones Reciters Section */
+.curated-reciters-card {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.curated-reciters-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.curated-reciters-head h3 { margin: 0 0 3px; font-size: 1rem; }
+.curated-reciters-head p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.curated-reciter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.curated-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.curated-tab.active {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fda4af;
+}
+.curated-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+.curated-track-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  text-align: start;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.curated-track-btn:hover,
+.curated-track-btn.playing {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.1);
+}
+.curated-track-btn i { color: var(--primary); font-size: 0.9rem; flex-shrink: 0; }
+.curated-track-btn span { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .rail-btn {
   width: 40px;
   height: 40px;

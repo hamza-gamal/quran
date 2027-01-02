@@ -113,7 +113,11 @@
       syncing: "Syncing...",
       verses: "verses",
       ayahWord: "Ayah",
-      continueWord: "Continue"
+      continueWord: "Continue",
+      curatedRecitersTitle: "Reciters Audio",
+      curatedRecitersSub: "Play selected Surah recitations directly in the background player",
+      recAhmedHamada: "Ahmed Hamada Kamel (5)",
+      recMossad: "Abdulrahman Mossad (36)"
     },
     ar: {
       appName: "القرآن الكريم",
@@ -165,7 +169,11 @@
       syncing: "جاري المزامنة...",
       verses: "آية",
       ayahWord: "آية",
-      continueWord: "متابعة"
+      continueWord: "متابعة",
+      curatedRecitersTitle: "تلاوات القراء",
+      curatedRecitersSub: "استمع مباشرة للتلاوات المختارة بصوت القراء في المشغل الخلفي",
+      recAhmedHamada: "الشيخ أحمد حمادة كامل (5)",
+      recMossad: "الشيخ عبد الرحمن مسعد (36)"
     }
   };
 
@@ -822,6 +830,79 @@
     }
     if (playlistTracks.length) playTrackAt(currentTrackIndex + 1);
   });
+
+  // Curated Headphones Reciters (Ahmed Hamada Kamel + Abdulrahman Mossad)
+  (function initCuratedRecitersSection() {
+    const tabsEl = document.getElementById("curatedReciterTabs");
+    const gridEl = document.getElementById("curatedTracksGrid");
+    if (!tabsEl || !gridEl) return;
+
+    const MOSSAD_MAP = {
+      2:"002-001.mp3",3:"003-001.mp3",5:"005-001.mp3",7:"007-001.mp3",10:"010-001.mp3",11:"011.mp3",
+      13:"013-001.mp3",14:"014-001.mp3",15:"015.mp3",16:"016-001.mp3",17:"017.mp3",19:"019-001.mp3",
+      21:"021-001.mp3",23:"023-001.mp3",24:"024-001.mp3",25:"025.mp3",27:"027-001.mp3",29:"029-001.mp3",
+      30:"030-001.mp3",32:"032.mp3",39:"039-001.mp3",49:"049.mp3",67:"067.mp3",73:"073.mp3",78:"078.mp3",
+      87:"087.mp3",88:"088.mp3",93:"093.mp3",94:"094.mp3",95:"095.mp3",100:"100.mp3",101:"101.mp3",
+      107:"107.mp3",112:"112.mp3",113:"113.mp3",114:"114.mp3"
+    };
+    const CATALOG = {
+      ahmedhamada: [2, 15, 20, 28, 53].map(s => {
+        const info = surahs.find(x => Number(x[0]) === s);
+        const sNum = String(s).padStart(3, "0");
+        return { id: `cur_ah_${s}`, title: `${info ? info[1] : `سورة ${s}`} — أحمد حمادة كامل`, url: `audio/ahmed-hamada/${sNum}.mp3` };
+      }),
+      mossad: Object.entries(MOSSAD_MAP).map(([s, file]) => {
+        const info = surahs.find(x => Number(x[0]) === Number(s));
+        return { id: `cur_ms_${s}`, title: `${info ? info[1] : `سورة ${s}`} — عبد الرحمن مسعد`, url: `https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/${file}` };
+      })
+    };
+
+    let activeRec = "ahmedhamada";
+    let activeCurUrl = "";
+
+    function renderCurated() {
+      const list = CATALOG[activeRec] || [];
+      gridEl.innerHTML = list.map(item => `
+        <button type="button" class="curated-track-btn ${playlistAudio?.src === new URL(item.url, location.href).href ? "playing" : ""}" data-cur-url="${item.url}" data-cur-title="${item.title}">
+          <i class="fa-solid ${activeCurUrl === item.url && !playlistAudio.paused ? "fa-pause" : "fa-play"}"></i>
+          <span>${item.title}</span>
+        </button>
+      `).join("");
+    }
+
+    tabsEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-curated-rec]");
+      if (!btn) return;
+      activeRec = btn.dataset.curatedRec;
+      tabsEl.querySelectorAll(".curated-tab").forEach(b => b.classList.toggle("active", b === btn));
+      renderCurated();
+    });
+
+    gridEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cur-url]");
+      if (!btn) return;
+      const url = btn.dataset.curUrl;
+      const title = btn.dataset.curTitle;
+      if (activeCurUrl === url && playlistAudio.src) {
+        if (playlistAudio.paused) playlistAudio.play().catch(() => {});
+        else playlistAudio.pause();
+        renderCurated();
+        return;
+      }
+      activeCurUrl = url;
+      if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+      playlistAudio.src = url;
+      if (playlistPlayerCard) playlistPlayerCard.hidden = false;
+      if (plNowTitle) plNowTitle.textContent = title;
+      updateMediaSession({ title });
+      playlistAudio.play().catch(() => {});
+      renderCurated();
+    });
+
+    playlistAudio?.addEventListener("play", renderCurated);
+    playlistAudio?.addEventListener("pause", renderCurated);
+    renderCurated();
+  })();
 
   plSleepSelect?.addEventListener("change", () => {
     clearTimeout(sleepTimerId);
